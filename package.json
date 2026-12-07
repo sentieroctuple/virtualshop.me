@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev --host 127.0.0.1",
+    "prebuild": "npm run test:contact",
     "build": "astro build",
     "preview": "wrangler dev --local --ip 127.0.0.1",
     "test:contact": "node --test tests/contact.test.mjs"
