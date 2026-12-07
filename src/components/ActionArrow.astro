@@ -1,0 +1,16 @@
+---
+interface Props { back?: boolean }
+const { back = false } = Astro.props;
+---
+<span class:list={['action-arrow', { back }]} aria-hidden="true"></span>
+<style>
+  .action-arrow {
+    display: inline-block;
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    background: currentColor;
+    mask: var(--arrow-icon, url('/media/arrow-up-right.svg')) center / contain no-repeat;
+  }
+  .back { --arrow-icon: url('/media/arrow-left.svg'); }
+</style>

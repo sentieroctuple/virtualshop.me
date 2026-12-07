@@ -1,0 +1,177 @@
+---
+import ActionArrow from './ActionArrow.astro';
+import type { Language } from '../lib/site';
+
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const labels = {
+  fr: {
+    title: 'Formulaire de contact',
+    name: 'Votre nom', email: 'Adresse e-mail', company: 'Entreprise', optional: 'facultatif',
+    message: 'Votre projet', send: 'Envoyer ma demande', sending: 'Envoi en cours…',
+    use: 'Vos coordonnées permettent à notre équipe de répondre à votre demande.',
+    recipient: 'Destinataire', website: 'Laisser ce champ vide',
+    failure: 'La confirmation n’a pas pu être obtenue. Votre texte est conservé ci-dessus. Vous pouvez réessayer.',
+  },
+  en: {
+    title: 'Project enquiry form',
+    name: 'Your name', email: 'Email address', company: 'Company', optional: 'optional',
+    message: 'Tell us about your project', send: 'Send enquiry', sending: 'Sending…',
+    use: 'Our team uses your contact details to respond to your enquiry.',
+    recipient: 'Recipient', website: 'Leave this field empty',
+    failure: 'We could not confirm delivery. Your message is still in the form. You can try again.',
+  },
+  ja: {
+    title: 'お問い合わせフォーム',
+    name: 'お名前', email: 'メールアドレス', company: '会社名', optional: '任意',
+    message: 'ご相談内容', send: '問い合わせを送信する', sending: '送信中…',
+    use: 'ご入力いただいた連絡先は、お問い合わせへの返信に使用します。',
+    recipient: '送信先', website: 'この欄は空欄のままにしてください',
+    failure: '送信結果を確認できませんでした。入力内容はフォームに残っています。もう一度お試しいただけます。',
+  },
+};
+const t = labels[lang];
+---
+<form
+  class="enquiry"
+  aria-label={t.title}
+  action={`/api/contact?lang=${lang}`}
+  method="post"
+  enctype="application/x-www-form-urlencoded"
+  data-contact-form
+  data-sending={t.sending}
+  data-failure={t.failure}
+>
+  <input type="hidden" name="lang" value={lang} />
+  <div class="contact-trap" aria-hidden="true" inert>
+    <label for="contact-website">{t.website}</label>
+    <input id="contact-website" type="text" name="website" value="" tabindex="-1" autocomplete="off" />
+  </div>
+  <fieldset class="contact-fields">
+    <div class="field">
+      <label for="contact-name">{t.name}</label>
+      <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="100" />
+    </div>
+    <div class="field">
+      <label for="contact-email">{t.email}</label>
+      <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254" />
+    </div>
+    <div class="field field-full">
+      <label for="contact-company">{t.company} <span>({t.optional})</span></label>
+      <input id="contact-company" name="company" type="text" autocomplete="organization" maxlength="150" />
+    </div>
+    <div class="field field-full">
+      <label for="contact-message">{t.message}</label>
+      <textarea id="contact-message" name="message" rows="6" required maxlength="3000"></textarea>
+    </div>
+  </fieldset>
+  <div class="form-foot">
+    <p class="privacy">{t.use}<br />{t.recipient} · info@virtualshop.me</p>
+    <button class="button" type="submit"><span class="send-label">{t.send}</span><ActionArrow /></button>
+  </div>
+  <p class="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (form) {
+    const fields = form.querySelector<HTMLFieldSetElement>('fieldset')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const label = button.querySelector<HTMLElement>('.send-label')!;
+    const status = form.querySelector<HTMLElement>('[role="status"]')!;
+    const originalLabel = label.textContent;
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (button.disabled) return;
+
+      const payload = new URLSearchParams();
+      new FormData(form).forEach((value, key) => {
+        if (typeof value === 'string') payload.append(key, value);
+      });
+      fields.disabled = true;
+      button.disabled = true;
+      form.setAttribute('aria-busy', 'true');
+      label.textContent = form.dataset.sending!;
+      status.textContent = '';
+      delete status.dataset.state;
+
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 30000);
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: payload,
+          signal: controller.signal,
+        });
+        const result = await response.json();
+        if (typeof result?.message !== 'string' || !result.message.trim()) {
+          throw new Error('Missing contact response');
+        }
+        const sent = response.ok && result.status === 'sent';
+        const preview = response.ok && result.status === 'preview';
+        const rejection = ['invalid', 'rate_limited', 'unavailable', 'blocked', 'too_large', 'method'].includes(result.status);
+        if (!sent && !preview && !rejection) throw new Error('Unexpected contact response');
+        if (sent) form.reset();
+        status.dataset.state = sent ? 'sent' : preview ? 'preview' : 'error';
+        status.textContent = result.message;
+      } catch {
+        status.dataset.state = 'error';
+        status.textContent = form.dataset.failure!;
+      } finally {
+        window.clearTimeout(timeout);
+        fields.disabled = false;
+        button.disabled = false;
+        label.textContent = originalLabel;
+        form.removeAttribute('aria-busy');
+      }
+    });
+  }
+</script>
+
+<style>
+  .enquiry {
+    position: relative;
+    max-width: 55rem;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+  .contact-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 1.5rem;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+  }
+  .field { display: grid; gap: .5rem; align-content: start; min-width: 0; }
+  .field-full { grid-column: 1 / -1; }
+  .field label { font-size: .875rem; font-weight: 600; line-height: 1.25rem; }
+  .field label span, .privacy { color: var(--body); font-weight: 400; }
+  .field input, .field textarea {
+    width: 100%;
+    min-height: 47px;
+    padding: .6rem .875rem;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid #89838b;
+    border-radius: 6px;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .field textarea { resize: vertical; height: 8rem; min-height: 8rem; }
+  .contact-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .form-foot { display: flex; justify-content: space-between; align-items: center; gap: 1.25rem; margin-top: 1.25rem; }
+  .form-foot button { border: 0; cursor: pointer; }
+  .form-foot button:disabled { opacity: .65; cursor: wait; }
+  .privacy { line-height: 1.5; font-size: .75rem; }
+  .form-status:not(:empty) { margin: 1rem 0 0; padding: .85rem 1rem; border-radius: .25rem; background: var(--pale); line-height: 1.55; }
+  .form-status[data-state="error"] { background: #fff1ec; color: #732d24; }
+  @media (max-width: 40rem) {
+    .contact-fields { grid-template-columns: 1fr; gap: 1.25rem; }
+    .form-foot { align-items: flex-start; flex-direction: column; }
+  }
+</style>

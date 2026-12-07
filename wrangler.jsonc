@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "virtualshop-me",
+  "main": "worker/contact.mjs",
+  "compatibility_date": "2026-12-05",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "virtualshop.me", "custom_domain": true },
+    { "pattern": "www.virtualshop.me", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/contact"]
+  },
+  "send_email": [{ "name": "EMAIL", "destination_address": "info@virtualshop.me" }],
+  "ratelimits": [{
+    "name": "CONTACT_LIMIT",
+    "namespace_id": "1750309265",
+    "simple": { "limit": 5, "period": 60 }
+  }]
+}

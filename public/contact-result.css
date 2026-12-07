@@ -1,0 +1,38 @@
+/* The Worker serves this document directly after a form submission without JavaScript. */
+@font-face {
+  font-family: Inter;
+  src: url('/fonts/InterVariable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f8f7f3;
+  color: #1b1920;
+  font: 1rem/1.55 Inter, system-ui, sans-serif;
+}
+main {
+  width: min(36rem, calc(100% - 2.5rem));
+  margin: 12vh auto;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  background: white;
+  border: 1px solid #dcd8d5;
+  border-radius: 4px;
+}
+h1 { margin: 0; }
+h1 img { display: block; width: 10rem; max-width: 100%; height: auto; }
+p { margin: 1.5rem 0; color: #514e55; }
+a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .6rem 1.2rem;
+  border-radius: 3rem;
+  background: #1b1920;
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+}
+a:focus-visible { outline: 3px solid #6541b4; outline-offset: 3px; }

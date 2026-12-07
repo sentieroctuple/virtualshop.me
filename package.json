@@ -1,0 +1,19 @@
+{
+  "name": "virtualshop-me",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "build": "astro build",
+    "preview": "wrangler dev --local --ip 127.0.0.1",
+    "test:contact": "node --test tests/contact.test.mjs"
+  },
+  "devDependencies": {
+    "astro": "7.4.14",
+    "wrangler": "4.171.0"
+  }
+}

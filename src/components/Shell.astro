@@ -1,0 +1,82 @@
+---
+import ActionArrow from './ActionArrow.astro';
+import { coat, content, languageNames, languages, url, type Language, type Page } from '../lib/site';
+import '../styles/site.css';
+
+interface Props { lang: Language; page: Page }
+const { lang, page } = Astro.props;
+const t = content[lang];
+const navPages = ['expertise', 'demo', 'company'] as const;
+const title = page === 'home' ? `Virtualshop.me — ${t.home.kicker}` : `${t.nav[page]} · Virtualshop.me`;
+const description = page === 'home' ? t.home.intro : t[page].lead;
+const canonical = new URL(url(lang, page), Astro.site);
+const socialPhoto = new URL(page === 'product' ? coat.views[0] : '/media/boutique-hero.webp', Astro.site);
+const locales = { en: 'en_US', fr: 'fr_FR', ja: 'ja_JP' };
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1c1b33" />
+    <link rel="icon" type="image/svg+xml" href="/media/virtualshop-mark.svg" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {languages.map((other) => <link rel="alternate" hreflang={other} href={new URL(url(other, page), Astro.site)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(page === 'home' ? '/' : url('en', page), Astro.site)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={socialPhoto} />
+    <meta property="og:image:alt" content={page === 'product' ? coat.name : t.home.photo} />
+    <meta property="og:locale" content={locales[lang]} />
+    {languages.filter((other) => other !== lang).map((other) => <meta property="og:locale:alternate" content={locales[other]} />)}
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Virtualshop.me" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <header class="site-head">
+      <div class="head-inner wrap">
+        <a class="brand" href={url(lang, 'home')} aria-label={t.homeLabel}>
+          <img src="/media/virtualshop-logo-dark.svg" alt="Virtualshop.me" width="1174" height="260" />
+        </a>
+        <nav class="desktop-nav" aria-label={t.navLabel}>
+          {navPages.map((item) => <a href={url(lang, item)} aria-current={page === item ? 'page' : undefined}>{t.nav[item]}</a>)}
+        </nav>
+        <div class="head-actions">
+          <details class="dropdown langs">
+            <summary aria-label={`${t.language} · ${languageNames[lang]}`}><span lang="en">{lang.toUpperCase()}</span><span class="chev" aria-hidden="true"></span></summary>
+            <ul>{languages.map((other) => <li><a href={url(other, page)} lang={other} hreflang={other} aria-current={other === lang ? 'true' : undefined}>{languageNames[other]}</a></li>)}</ul>
+          </details>
+          <a class="head-contact" href={url(lang, 'contact')} aria-current={page === 'contact' ? 'page' : undefined}>{t.nav.contact}<ActionArrow /></a>
+          <details class="dropdown mobile-menu">
+            <summary aria-label={t.menu}><span class="bars" aria-hidden="true"></span></summary>
+            <nav aria-label={t.navLabel}>
+              {(['home', ...navPages, 'contact'] as const).map((item) => <a href={url(lang, item)} aria-current={page === item ? 'page' : undefined}>{t.nav[item]}</a>)}
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="footer">
+      <div class="wrap foot-inner">
+        <div class="foot-brand"><a href={url(lang, 'home')} aria-label={t.homeLabel}><img src="/media/virtualshop-logo.webp" alt="Virtualshop.me" width="650" height="144" loading="lazy" /></a><p>{t.signature}</p></div>
+        <nav aria-label={t.navLabel}>{(['expertise','demo','company','contact'] as const).map((item) => <a href={url(lang,item)}>{t.nav[item]}</a>)}</nav>
+      </div>
+    </footer>
+    <script>
+      const menus = [...document.querySelectorAll<HTMLDetailsElement>('.dropdown')];
+      document.addEventListener('click', (event) => {
+        menus.forEach((menu) => { if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false; });
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape') return;
+        const active = menus.find((menu) => menu.open && menu.contains(document.activeElement));
+        if (active) { active.open = false; active.querySelector('summary')?.focus(); }
+      });
+    </script>
+  </body>
+</html>

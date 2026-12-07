@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recherche documentaire · krpano 1.24</title>
+<style>
+  :root { color-scheme: light dark; font: 100%/1.55 Inter, system-ui, sans-serif; }
+  body { max-width: 56rem; margin: 2rem auto; padding: 0 1rem; }
+  h1 { line-height: 1.15; font-size: clamp(1.8rem, 5vw, 2.5rem); }
+  nav, form { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.4rem 0; }
+  label { display: grid; gap: .3rem; }
+  label:first-child { flex: 1 1 20rem; }
+  input, select { font: inherit; padding: .55rem; }
+  a { text-underline-offset: .17em; }
+  ol { padding-left: 1.5rem; }
+  li { margin-block: 1rem; }
+  small { display: block; overflow-wrap: anywhere; opacity: .8; }
+  li p { margin: .2rem 0; overflow-wrap: anywhere; }
+</style>
+<main>
+  <h1>Recherche dans krpano 1.24</h1>
+  <nav aria-label="Accès direct">
+    <a href=".krpano-1.24/docu/xml.html">Référence XML</a>
+    <a href=".krpano-1.24/docu/actions.html">Actions</a>
+    <a href=".krpano-1.24/docu/js_api.html">API JavaScript</a>
+    <a href=".krpano-1.24/docu/examples.html">Catalogue des exemples</a>
+  </nav>
+  <form role="search">
+    <label for="query">Terme anglais ou nom d’API
+      <input id="query" type="search" placeholder="set3dtransition" autocomplete="off">
+    </label>
+    <label for="kind">Documents
+      <select id="kind">
+        <option value="">Tous</option><option>Manuel</option><option>Source XML</option>
+        <option>Annexe web</option><option>Licence</option>
+      </select>
+    </label>
+  </form>
+  <p id="status" role="status"></p>
+  <ol id="results"></ol>
+  <noscript>Activez JavaScript pour cette recherche, ou utilisez la commande PowerShell indiquée dans le guide.</noscript>
+</main>
+<script src=".krpano-1.24/index.js"></script>
+<script>
+  const status = document.querySelector('#status');
+  const results = document.querySelector('#results');
+  const query = document.querySelector('#query');
+  const kind = document.querySelector('#kind');
+  const corpus = window.krpanoReference;
+  const records = corpus ? corpus.sections.map(([page, anchor, aliases, text]) => {
+    const [path, title, category] = corpus.pages[page];
+    const fields = [aliases, title, text].map(value => value.toLowerCase());
+    return { path, title, category, anchor, aliases, text, fields };
+  }) : [];
+
+  function render() {
+    results.replaceChildren();
+    if (!corpus) {
+      status.textContent = 'Index local absent. Le guide KRPANO-1.24.md indique comment le reconstruire.';
+      return;
+    }
+    const phrase = query.value.toLowerCase().trim();
+    if (!phrase) {
+      status.textContent = corpus.pages.length + ' documents consultables hors ligne.';
+      return;
+    }
+    const terms = phrase.split(/\s+/);
+    const matches = [];
+    for (const record of records) {
+      if (kind.value && kind.value !== record.category) continue;
+      const [aliases, title, body] = record.fields;
+      if (!terms.every(term => record.fields.some(field => field.includes(term)))) continue;
+      let score = aliases.split(' ').includes(phrase) ? 200 : 0;
+      if (aliases.includes(phrase)) score += 80;
+      if (title.includes(phrase)) score += 25;
+      if (body.includes(phrase)) score += 15;
+      if (record.category === 'Manuel') score += 3;
+      matches.push([score, record]);
+    }
+    matches.sort((a, b) => b[0] - a[0]);
+    const shown = matches.slice(0, 40);
+    status.textContent = matches.length + ' passage(s) trouvé(s)' +
+      (matches.length > shown.length ? ', les 40 premiers sont affichés.' : '.');
+    for (const [, record] of shown) {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = '.krpano-1.24/' + record.path +
+        (record.anchor ? '#' + encodeURIComponent(record.anchor) : '');
+      link.textContent = record.anchor ? record.title + ' · ' + record.anchor : record.title;
+      const meta = document.createElement('small');
+      meta.textContent = record.category + ' · ' + record.path;
+      const snippet = document.createElement('p');
+      const index = record.fields[2].indexOf(terms[0]);
+      const start = Math.max(0, index - 55);
+      const extract = record.text.slice(start, start + 230).replace(/\s+/g, ' ');
+      snippet.textContent = (start ? '…' : '') + extract + (start + 230 < record.text.length ? '…' : '');
+      item.append(link, meta, snippet);
+      results.append(item);
+    }
+  }
+  document.querySelector('form').addEventListener('submit', event => { event.preventDefault(); render(); });
+  query.addEventListener('input', render);
+  kind.addEventListener('change', render);
+  render();
+</script>
+</html>

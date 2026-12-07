@@ -1,0 +1,38 @@
+---
+import ActionArrow from './ActionArrow.astro';
+import { coat, content, url, type Language } from '../lib/site';
+const { lang } = Astro.props as { lang: Language };
+const t = content[lang];
+---
+<section class="home-lead">
+  <div class="wrap">
+    <header class="hero-heading">
+      <div>
+        <p class="eyebrow studio-label">{t.home.kicker}</p>
+        <h1>{t.home.title}<br /><em>{t.home.accent}</em></h1>
+      </div>
+      <div class="hero-side">
+        <p>{t.home.intro}</p>
+        <a class="text-link" href={url(lang, 'demo')}>{t.visit}<ActionArrow /></a>
+      </div>
+    </header>
+    <figure class="hero-figure">
+      <a class="hero-image" href={url(lang, 'demo')}>
+        <img src="/media/boutique-hero.webp" width="1700" height="1060" alt={t.home.photo} fetchpriority="high" />
+        <span class="hero-cta"><span class="orbit" aria-hidden="true">360°</span>{t.home.action}<ActionArrow /></span>
+      </a>
+      <figcaption><span>{t.home.caption}</span><span>{t.home.captionDetail}</span></figcaption>
+    </figure>
+  </div>
+</section>
+<div class="wrap">
+  <section class="editorial-block">
+    <div class="copy-block"><p class="eyebrow">{t.home.focus}</p><h2>{t.home.focusTitle}</h2><p>{t.home.focusBody}</p><a class="text-link" href={url(lang, 'expertise')}>{t.home.focusLink}<ActionArrow /></a></div>
+    <a class="detail-image" href={url(lang, 'demo')} aria-label={t.visit}><img src="/media/boutique-detail.webp" width="1050" height="890" alt={t.home.caption} loading="lazy" /></a>
+  </section>
+  <section class="home-piece">
+    <div class="piece-description"><p class="eyebrow">{t.home.feature}</p><h2>{coat.name}</h2><a class="text-link" href={url(lang,'product')}>{t.home.productLink}<ActionArrow /></a></div>
+    <a class="piece-photo" href={url(lang,'product')} aria-label={`${t.home.productLink} · ${coat.name}`}><img src={coat.views[0]} width="900" height="900" loading="lazy" alt={coat.name} /></a>
+  </section>
+</div>
+<section class="cta-band"><div class="wrap"><div><h2>{t.home.ending}</h2><p>{t.home.endText}</p></div><a class="button" href={url(lang,'contact')}>{t.talk}<ActionArrow /></a></div></section>

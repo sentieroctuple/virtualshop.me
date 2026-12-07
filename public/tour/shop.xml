@@ -1,0 +1,206 @@
+<krpano version="1.24" onstart="if(!xml.scene, loadscene(p01, null, MERGE, NOBLEND));">
+  <control mouse="drag" touch="drag" mousefovchange="1.0" disablewheel="false"
+           touchzoom="true" trackpadzoom="true" capturetouch="true"
+           keycodesleft="" keycodesright="" keycodesup="" keycodesdown="" keycodesin="" keycodesout=""/>
+  <layer name="store_brand" type="container" parent="OVERLAY" keep="true" align="lefttop"
+         x="13" y="13" width="116" height="34" zorder="100"
+         bgcolor="0xF8F7F3" bgalpha="1" bgroundedge="6" enabled="false" enablechildren="false">
+    <layer name="store_brand_image" url="/media/virtualshop-logo.webp" keep="true" align="center"
+           width="98" height="prop" enabled="false"/>
+  </layer>
+  <style name="walk" type="html" renderer="css3d" width="64" height="48" flying="0"
+         htmloverflow="visible" bgalpha="0" capture="false" capturewheel="false" capturefocus="false" zorder="2"/>
+  <hotspot name="walk_cursor" keep="true" url="walk-chevron.svg" renderer="webgl" visible="false"
+           enabled="false" distorted="true" depth="0" torigin="world" rotationorder="xyz" rx="-90"
+           width="22" height="19" ty="160" zorder="1"/>
+  <style name="walk_zone" fillalpha="0" borderalpha="0" capture="false" zorder="0"/>
+  <!-- Project the mouse ray onto a virtual floor 160 cm below the panorama camera. -->
+  <action name="track_walk_cursor" scope="local" args="zone,heading">
+    copy(marker, hotspot[walk_cursor]);
+    copy(marker.zone, zone);
+    set(marker.ry, get(heading));
+    asyncloop(marker.zone == zone AND hotspot[get(zone)].hovering,
+      screentosphere(mouse.x, mouse.y, h, v);
+      spheretospace(h, v, 1, px, py, pz);
+      if(py GT 0.05,
+        calc(distance, (marker.ty - view.ty) / py);
+        calc(marker.tx, view.tx + px * distance);
+        calc(marker.tz, view.tz + pz * distance);
+        set(marker.visible, true);
+      ,
+        set(marker.visible, false);
+      );
+    );
+  </action>
+  <!-- Survey and all 78 pair decisions: sources/fashion-store-passages.csv.
+       ath/atv place the control on a visible surface; bearing is the initial travel direction.
+       Every declared destination is available from its floor marker. -->
+  <!-- Existing product measured at (4922, 2475) on the 10000 × 5000 entrance view. -->
+  <style name="coat_anchor" type="html" renderer="css3d" ath="-2.81" atv="-0.90"
+         flying="0" bgalpha="0" capture="false" capturewheel="false" capturefocus="false"/>
+  <action name="show_coat">set(hotspot[coat_card].visible, true);</action>
+  <action name="hide_coat">set(hotspot[coat_card].visible, false);</action>
+
+  <scene name="p01" label_fr="Entrée de la boutique" label_en="Store entrance" label_ja="ブティック入口">
+    <view hlookat="0" vlookat="7" fovtype="VFOV" fov="80" fovmin="24" fovmax="100"/>
+    <preview type="CUBESTRIP" url="scenes/p01/preview.jpg"/>
+    <image><cube url="scenes/p01/tiles/%s/%l/%v-%h.jpg" multires="512,512,1024,2048"/></image>
+    <hotspot name="walk_p03" style="walk" linkedscene="p03" ath="-31" atv="26" bearing="-35" walkarea="0.85"/>
+    <hotspot name="walk_p04" style="walk" linkedscene="p04" ath="-38" atv="17" bearing="-32" reach="far" movement="turn" walkarea="0.4"/>
+    <hotspot name="walk_p05" style="walk" linkedscene="p05" ath="-49" atv="23" reach="far" walkarea="0.7"/>
+    <hotspot name="walk_p07" style="walk" linkedscene="p07" ath="-54" atv="15" bearing="-56" reach="far" movement="view" walkarea="0.15"/>
+    <hotspot name="walk_p08" style="walk" linkedscene="p08" ath="32" atv="26" bearing="43"/>
+    <hotspot name="walk_p09" style="walk" linkedscene="p09" ath="27" atv="17" bearing="25" reach="far" movement="turn" walkarea="0.15"/>
+    <hotspot name="coat_pin" style="coat_anchor" width="44" height="44" capture="true" zorder="2"/>
+    <hotspot name="coat_card" style="coat_anchor" distorted="true" edge="left" ox="24"
+             width="420" height="232" visible="false" capture="true" zorder="3"/>
+  </scene>
+
+  <scene name="p02" label_fr="Autour de l’îlot des sacs" label_en="Handbag island" label_ja="バッグの中央什器">
+    <view hlookat="0" vlookat="7" fovtype="VFOV" fov="80" fovmin="24" fovmax="100"/>
+    <preview type="CUBESTRIP" url="scenes/p02/preview.jpg"/>
+    <image><cube url="scenes/p02/tiles/%s/%l/%v-%h.jpg" multires="512,512,1024,2048"/></image>
+    <hotspot name="walk_p03" style="walk" linkedscene="p03" ath="58" atv="37" movement="turn" walkarea="0.7"/>
+    <hotspot name="walk_p04" style="walk" linkedscene="p04" ath="76" atv="47"/>
+    <hotspot name="walk_p05" style="walk" linkedscene="p05" ath="57" atv="21" walkarea="0.55"/>
+    <hotspot name="walk_p06" style="walk" linkedscene="p06" ath="71" atv="19" bearing="63" reach="far" movement="view" walkarea="0.15"/>
+    <hotspot name="walk_p08" style="walk" linkedscene="p08" ath="-68" atv="33" movement="turn"/>
+    <hotspot name="walk_p09" style="walk" linkedscene="p09" ath="-98" atv="43"/>
+    <hotspot name="walk_p10" style="walk" linkedscene="p10" ath="-97" atv="23" reach="far" walkarea="0.85"/>
+    <hotspot name="walk_p11" style="walk" linkedscene="p11" ath="-94" atv="11" bearing="-92" reach="far" movement="view" walkarea="0.15"/>
+    <hotspot name="walk_p13" style="walk" linkedscene="p13" ath="-62" atv="17" reach="far" walkarea="0.55"/>
+  </scene>
+
+  <scene name="p03" label_fr="Banquette des sacs" label_en="Handbag seating area" label_ja="バッグ売り場のベンチ">
+    <view hlookat="0" vlookat="7" fovtype="VFOV" fov="80" fovmin="24" fovmax="100"/>
+    <preview type="CUBESTRIP" url="scenes/p03/preview.jpg"/>
+    <image><cube url="scenes/p03/tiles/%s/%l/%v-%h.jpg" multires="512,512,1024,2048"/></image>
+    <hotspot name="walk_p01" style="walk" linkedscene="p01" ath="145" atv="33" walkarea="0.55"/>
+    <hotspot name="walk_p02" style="walk" linkedscene="p02" ath="-27" atv="25" bearing="-19" movement="turn" walkarea="0.55"/>
+    <hotspot name="walk_p04" style="walk" linkedscene="p04" ath="-17" atv="39" walkarea="0.85"/>
+    <hotspot name="walk_p05" style="walk" linkedscene="p05" ath="-69" atv="45"/>
+    <hotspot name="walk_p06" style="walk" linkedscene="p06" ath="-87" atv="21" reach="far" movement="view"/>
+    <hotspot name="walk_p07" style="walk" linkedscene="p07" ath="-69" atv="17" reach="far" movement="view" walkarea="0.3"/>
+    <hotspot name="walk_p08" style="walk" linkedscene="p08" ath="90" atv="25" bearing="86" walkarea="0.55"/>
+    <hotspot name="walk_p13" style="walk" linkedscene="p13" ath="92" atv="13" reach="far" walkarea="0.4"/>
+  </scene>
+
+  <scene name="p04" label_fr="Allée du prêt-à-porter" label_en="Ready-to-wear aisle" label_ja="ウェア売り場の通路">
+    <view hlookat="0" vlookat="7" fovtype="VFOV" fov="80" fovmin="24" fovmax="100"/>
+    <preview type="CUBESTRIP" url="scenes/p04/preview.jpg"/>
+    <image><cube url="scenes/p04/tiles/%s/%l/%v-%h.jpg" multires="512,512,1024,2048"/></image>
+    <hotspot name="walk_p01" style="walk" linkedscene="p01" ath="-12" atv="19" reach="far" movement="turn" walkarea="0.55"/>
+    <hotspot name="walk_p02" style="walk" linkedscene="p02" ath="-104" atv="47"/>
+    <hotspot name="walk_p03" style="walk" linkedscene="p03" ath="-17" atv="45"/>
+    <hotspot name="walk_p05" style="walk" linkedscene="p05" ath="36" atv="47"/>
+    <hotspot name="walk_p06" style="walk" linkedscene="p06" ath="56" atv="27" reach="far" movement="view"/>
+    <hotspot name="walk_p09" style="walk" linkedscene="p09" ath="-101" atv="21" reach="far" walkarea="0.3"/>
+    <hotspot name="walk_p10" style="walk" linkedscene="p10" ath="-94" atv="29" bearing="-100" reach="far" walkarea="0.4"/>
+    <hotspot name="walk_p11" style="walk" linkedscene="p11" ath="-115" atv="17" bearing="-95" reach="far" movement="view" walkarea="0.3"/>
+  </scene>
+
+  <scene name="p05" label_fr="Vitrine de maroquinerie" label_en="Leather goods display" label_ja="レザーグッズの棚">
+    <view hlookat="0" vlookat="7" fovtype="VFOV" fov="80" fovmin="24" fovmax="100"/>
+    <preview type="CUBESTRIP" url="scenes/p05/preview.jpg"/>
+    <image><cube url="scenes/p05/tiles/%s/%l/%v-%h.jpg" multires="512,512,1024,2048"/></image>
+    <hotspot name="walk_p01" style="walk" linkedscene="p01" ath="131" atv="23" reach="far" walkarea="0.4"/>
+    <hotspot name="walk_p02" style="walk" linkedscene="p02" ath="57" atv="33" walkarea="0.85"/>
+    <hotspot name="walk_p03" style="walk" linkedscene="p03" ath="111" atv="47"/>
+    <hotspot name="walk_p04" style="walk" linkedscene="p04" ath="36" atv="47"/>
+    <hotspot name="walk_p06" style="walk" linkedscene="p06" ath="-105" atv="47" movement="view"/>
+    <hotspot name="walk_p07" style="walk" linkedscene="p07" ath="-69" atv="39" movement="view"/>
+    <hotspot name="walk_p09" style="walk" linkedscene="p09" ath="61" atv="21" reach="far" movement="turn" walkarea="0.4"/>
+    <hotspot name="walk_p13" style="walk" linkedscene="p13" ath="102" atv="15" reach="far" movement="turn" walkarea="0.3"/>
+  </scene>
+
+  <scene name="p06" label_fr="Estrade des sacs" label_en="Handbag platform" label_ja="バッグ展示ステージ">
+    <view hlookat="0" vlookat="7" fovtype="VFOV" fov="80" fovmin="24" fovmax="100"/>
+    <preview type="CUBESTRIP" url="scenes/p06/preview.jpg"/>
+    <image><cube url="scenes/p06/tiles/%s/%l/%v-%h.jpg" multires="512,512,1024,2048"/></image>
+    <hotspot name="walk_p02" style="walk" linkedscene="p02" ath="-27" atv="17" reach="far" movement="view" walkarea="0.4"/>
+    <hotspot name="walk_p03" style="walk" linkedscene="p03" ath="3" atv="27" reach="far" movement="view" walkarea="0.85"/>
+    <hotspot name="walk_p04" style="walk" linkedscene="p04" ath="-34" atv="27" reach="far" movement="view" walkarea="0.85"/>
+    <hotspot name="walk_p05" style="walk" linkedscene="p05" ath="-15" atv="47" movement="view"/>
+    <hotspot name="walk_p07" style="walk" linkedscene="p07" ath="-119" atv="47"/>
+    <hotspot name="walk_p08" style="walk" linkedscene="p08" ath="4" atv="13" bearing="2" reach="far" movement="view" walkarea="0.4"/>
+    <hotspot name="walk_p09" style="walk" linkedscene="p09" ath="-42" atv="17" bearing="-24" reach="far" movement="view" walkarea="0.2"/>
+    <hotspot name="walk_p13" style="walk" linkedscene="p13" ath="14" atv="21" bearing="2" reach="far" movement="view" walkarea="0.4"/>
+  </scene>
+
+  <scene name="p07" label_fr="Estrade des robes" label_en="Dress platform" label_ja="ドレス展示ステージ">
+    <view hlookat="0" vlookat="7" fovtype="VFOV" fov="80" fovmin="24" fovmax="100"/>
+    <preview type="CUBESTRIP" url="scenes/p07/preview.jpg"/>
+    <image><cube url="scenes/p07/tiles/%s/%l/%v-%h.jpg" multires="512,512,1024,2048"/></image>
+    <hotspot name="walk_p01" style="walk" linkedscene="p01" ath="32" atv="15" bearing="34" reach="far" movement="view" walkarea="0.2"/>
+    <hotspot name="walk_p03" style="walk" linkedscene="p03" ath="21" atv="23" reach="far" movement="view" walkarea="0.85"/>
+    <hotspot name="walk_p05" style="walk" linkedscene="p05" ath="21" atv="41" movement="view" walkarea="0.85"/>
+    <hotspot name="walk_p06" style="walk" linkedscene="p06" ath="61" atv="47"/>
+  </scene>
+
+  <scene name="p08" label_fr="Passage central" label_en="Central passage" label_ja="中央通路">
+    <view hlookat="0" vlookat="7" fovtype="VFOV" fov="80" fovmin="24" fovmax="100"/>
+    <preview type="CUBESTRIP" url="scenes/p08/preview.jpg"/>
+    <image><cube url="scenes/p08/tiles/%s/%l/%v-%h.jpg" multires="512,512,1024,2048"/></image>
+    <hotspot name="walk_p01" style="walk" linkedscene="p01" ath="-47" atv="27" walkarea="0.3"/>
+    <hotspot name="walk_p02" style="walk" linkedscene="p02" ath="52" atv="27" bearing="38" movement="turn" walkarea="0.3"/>
+    <hotspot name="walk_p03" style="walk" linkedscene="p03" ath="-8" atv="25" bearing="-4" walkarea="0.7"/>
+    <hotspot name="walk_p06" style="walk" linkedscene="p06" ath="-6" atv="13" bearing="-8" reach="far" movement="view" walkarea="0.2"/>
+    <hotspot name="walk_p09" style="walk" linkedscene="p09" ath="88" atv="33"/>
+    <hotspot name="walk_p13" style="walk" linkedscene="p13" ath="-170" atv="31"/>
+  </scene>
+
+  <scene name="p09" label_fr="Entrée du rayon chaussures" label_en="Footwear entrance" label_ja="シューズ売り場入口">
+    <view hlookat="0" vlookat="7" fovtype="VFOV" fov="80" fovmin="24" fovmax="100"/>
+    <preview type="CUBESTRIP" url="scenes/p09/preview.jpg"/>
+    <image><cube url="scenes/p09/tiles/%s/%l/%v-%h.jpg" multires="512,512,1024,2048"/></image>
+    <hotspot name="walk_p01" style="walk" linkedscene="p01" ath="20" atv="17" reach="far" movement="turn" walkarea="0.2"/>
+    <hotspot name="walk_p02" style="walk" linkedscene="p02" ath="82" atv="41"/>
+    <hotspot name="walk_p04" style="walk" linkedscene="p04" ath="79" atv="21" reach="far" walkarea="0.55"/>
+    <hotspot name="walk_p05" style="walk" linkedscene="p05" ath="71" atv="15" bearing="73" reach="far" movement="turn" walkarea="0.3"/>
+    <hotspot name="walk_p06" style="walk" linkedscene="p06" ath="92" atv="25" bearing="74" reach="far" movement="view" walkarea="0.15"/>
+    <hotspot name="walk_p08" style="walk" linkedscene="p08" ath="-2" atv="41"/>
+    <hotspot name="walk_p10" style="walk" linkedscene="p10" ath="-97" atv="47"/>
+    <hotspot name="walk_p11" style="walk" linkedscene="p11" ath="-89" atv="21" reach="far" movement="view" walkarea="0.2"/>
+  </scene>
+
+  <scene name="p10" label_fr="Présentoir de chaussures" label_en="Footwear display" label_ja="シューズの展示台">
+    <view hlookat="0" vlookat="7" fovtype="VFOV" fov="80" fovmin="24" fovmax="100"/>
+    <preview type="CUBESTRIP" url="scenes/p10/preview.jpg"/>
+    <image><cube url="scenes/p10/tiles/%s/%l/%v-%h.jpg" multires="512,512,1024,2048"/></image>
+    <hotspot name="walk_p02" style="walk" linkedscene="p02" ath="83" atv="23" reach="far" walkarea="0.85"/>
+    <hotspot name="walk_p04" style="walk" linkedscene="p04" ath="80" atv="13" reach="far" walkarea="0.4"/>
+    <hotspot name="walk_p09" style="walk" linkedscene="p09" ath="83" atv="47"/>
+    <hotspot name="walk_p11" style="walk" linkedscene="p11" ath="-84" atv="39" movement="view"/>
+  </scene>
+
+  <scene name="p11" label_fr="Bord du rayon chaussures" label_en="Edge of the footwear display" label_ja="シューズ展示台の脇">
+    <view hlookat="0" vlookat="7" fovtype="VFOV" fov="80" fovmin="24" fovmax="100"/>
+    <preview type="CUBESTRIP" url="scenes/p11/preview.jpg"/>
+    <image><cube url="scenes/p11/tiles/%s/%l/%v-%h.jpg" multires="512,512,1024,2048"/></image>
+    <hotspot name="walk_p02" style="walk" linkedscene="p02" ath="14" atv="13" bearing="-2" reach="far" movement="view" walkarea="0.55"/>
+    <hotspot name="walk_p04" style="walk" linkedscene="p04" ath="-7" atv="27" bearing="-5" reach="far" movement="view" walkarea="0.3"/>
+    <hotspot name="walk_p09" style="walk" linkedscene="p09" ath="1" atv="17" reach="far" movement="view" walkarea="0.4"/>
+    <hotspot name="walk_p10" style="walk" linkedscene="p10" ath="6" atv="33" movement="view"/>
+    <hotspot name="walk_p12" style="walk" linkedscene="p12" ath="-109" atv="47" movement="view"/>
+  </scene>
+
+  <scene name="p12" label_fr="Salon des chaussures" label_en="Footwear lounge" label_ja="シューズラウンジ">
+    <view hlookat="0" vlookat="7" fovtype="VFOV" fov="80" fovmin="24" fovmax="100"/>
+    <preview type="CUBESTRIP" url="scenes/p12/preview.jpg"/>
+    <image><cube url="scenes/p12/tiles/%s/%l/%v-%h.jpg" multires="512,512,1024,2048"/></image>
+    <hotspot name="walk_p11" style="walk" linkedscene="p11" ath="71" atv="47" movement="view" walkarea="0.85"/>
+    <hotspot name="walk_p13" style="walk" linkedscene="p13" ath="-63" atv="33" movement="turn"/>
+  </scene>
+
+  <scene name="p13" label_fr="Fond de la galerie" label_en="Back of the gallery" label_ja="ギャラリー奥">
+    <view hlookat="0" vlookat="7" fovtype="VFOV" fov="80" fovmin="24" fovmax="100"/>
+    <preview type="CUBESTRIP" url="scenes/p13/preview.jpg"/>
+    <image><cube url="scenes/p13/tiles/%s/%l/%v-%h.jpg" multires="512,512,1024,2048"/></image>
+    <hotspot name="walk_p02" style="walk" linkedscene="p02" ath="28" atv="13" reach="far" walkarea="0.55"/>
+    <hotspot name="walk_p03" style="walk" linkedscene="p03" ath="2" atv="13" reach="far" walkarea="0.4"/>
+    <hotspot name="walk_p05" style="walk" linkedscene="p05" ath="14" atv="19" bearing="2" reach="far" movement="turn" walkarea="0.4"/>
+    <hotspot name="walk_p06" style="walk" linkedscene="p06" ath="-6" atv="23" bearing="2" reach="far" movement="view" walkarea="0.55"/>
+    <hotspot name="walk_p08" style="walk" linkedscene="p08" ath="10" atv="31"/>
+    <hotspot name="walk_p12" style="walk" linkedscene="p12" ath="155" atv="33" movement="turn"/>
+  </scene>
+</krpano>

@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+# Local planning, mail administration and source media inventories
+/DOMAINE_ET_MESSAGERIE.md
+/PLANS.md
+/PROJECT_BRIEF.md
+/sources/*
+!/sources/fashion-store-passages.csv
+!/sources/KRPANO-1.24.md
+!/sources/krpano-recherche.html

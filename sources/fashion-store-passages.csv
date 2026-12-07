@@ -1,0 +1,79 @@
+origine,destination,decision,trajet_par,observation,fraction_sol_principal_ligne_droite,virages_xz_p01_p03,cap_depart_local_deg,cap_retour_local_deg
+p01,p02,via,p03,Ligne directe obstruée dans le secteur sacs,0.489,,,
+p01,p03,proche,,Passage du seuil de la boutique,0.545,,-35.3,144.7
+p01,p04,eloigne,,Décalage côté gauche du mannequin de l’îlot sacs,0.754,-0.721 1.135,-32.4,-11.6
+p01,p05,eloigne,,Passage du seuil de la boutique,0.649,,-48.5,131.5
+p01,p06,via,p03 p05,Angle du seuil et retour du présentoir de maroquinerie,0.108,,,
+p01,p07,eloigne,,Seuil de la boutique puis point de présentation sur estrade,0.521,,-56.4,33.6
+p01,p08,proche,,Passage du seuil de la boutique,0.595,,42.8,-47.2
+p01,p09,eloigne,,Décalage côté droit du mannequin de l’îlot sacs,0.800,0.587 1.269,24.8,20.1
+p01,p10,via,p08 p09,Ligne directe obstruée dans le secteur chaussures,0.745,,,
+p01,p11,via,p08 p13 p12,Ligne directe obstruée dans le secteur chaussures,0.595,,,
+p01,p12,via,p08 p13,Ligne directe obstruée dans le secteur chaussures,0.573,,,
+p01,p13,via,p08,Montant droit de l’entrée entre les deux points,0.455,,,
+p02,p03,proche,,Contournement du mannequin assis à gauche de l’îlot sacs,0.924,-0.570 1.472 | -0.709 1.275 | -0.674 1.094,58.0,-19.0
+p02,p04,proche,,Allée dégagée dans les deux sens,1.000,,75.7,-104.3
+p02,p05,proche,,Allée dégagée dans les deux sens,1.000,,57.0,57.0
+p02,p06,eloigne,,Accès visuel entre allée et estrade,0.904,,63.2,-26.8
+p02,p07,via,p05,Mannequins devant le passage de l’estrade des robes,0.687,,,
+p02,p08,proche,,Contournement du mannequin à droite de l’îlot sacs,0.974,0.367 1.583 | 0.605 1.344 | 0.617 1.100,-67.9,38.4
+p02,p09,proche,,Allée dégagée dans les deux sens,1.000,,-97.9,82.1
+p02,p10,eloigne,,Allée dégagée dans les deux sens,1.000,,-97.5,82.5
+p02,p11,eloigne,,Accès visuel entre allée et estrade,0.994,,-92.3,-2.3
+p02,p12,via,p09 p10 p11,Ligne directe obstruée dans le secteur chaussures,0.553,,,
+p02,p13,eloigne,,Allée dégagée dans les deux sens,1.000,,-62.4,27.6
+p03,p04,proche,,Allée dégagée dans les deux sens,1.000,,-17.0,-17.0
+p03,p05,proche,,Allée dégagée dans les deux sens,1.000,,-68.7,111.3
+p03,p06,eloigne,,Accès visuel entre allée et estrade,0.836,,-87.2,2.8
+p03,p07,eloigne,,Accès visuel entre allée et estrade,0.693,,-68.6,21.4
+p03,p08,proche,,Allée dégagée dans les deux sens,1.000,,86.0,-4.0
+p03,p09,via,p02,Ligne directe obstruée dans le secteur sacs,0.677,,,
+p03,p10,via,p02 p09,Ligne directe obstruée dans le secteur sacs,0.760,,,
+p03,p11,via,p02 p09 p10,Ligne directe obstruée dans le secteur sacs et chaussures,0.545,,,
+p03,p12,via,p08 p13,Îlot de présentation des chaussures entre les deux vues,0.810,,,
+p03,p13,eloigne,,Allée dégagée dans les deux sens,1.000,,92.1,2.1
+p04,p05,proche,,Allée dégagée dans les deux sens,1.000,,35.6,35.6
+p04,p06,eloigne,,Accès visuel entre allée et estrade,0.850,,55.9,-34.1
+p04,p07,via,p05,Mannequins devant le passage de l’estrade des robes,0.517,,,
+p04,p08,via,p02,Ligne directe obstruée dans le secteur sacs,0.689,,,
+p04,p09,eloigne,,Allée dégagée dans les deux sens,1.000,,-100.8,79.2
+p04,p10,eloigne,,Allée dégagée dans les deux sens,1.000,,-99.7,80.3
+p04,p11,eloigne,,Accès visuel entre allée et estrade,0.996,,-95.0,-5.0
+p04,p12,via,p02 p09 p10 p11,Îlot de présentation des chaussures entre les deux vues,0.635,,,
+p04,p13,via,p02 p08,Ligne directe obstruée dans le secteur sacs,0.770,,,
+p05,p06,proche,,Accès visuel entre allée et estrade,0.739,,-104.9,-14.9
+p05,p07,proche,,Accès visuel entre allée et estrade,0.501,,-68.5,21.5
+p05,p08,via,p03,Ligne directe obstruée dans le secteur sacs,0.878,,,
+p05,p09,eloigne,,Longue allée en longeant le côté nord de l’îlot sacs,1.000,-0.256 1.571,61.2,73.2
+p05,p10,via,p02 p09,Ligne directe obstruée dans le secteur sacs,0.882,,,
+p05,p11,via,p02 p09 p10,Ligne directe obstruée dans le secteur sacs et chaussures,0.766,,,
+p05,p12,via,p03 p08 p13,Ligne directe obstruée dans le secteur sacs et chaussures,0.631,,,
+p05,p13,eloigne,,Longue allée en longeant le côté sud de l’îlot sacs,1.000,0.041 0.798,101.8,2.2
+p06,p07,proche,,Points de vue de la même estrade,0.000,,-119.3,60.7
+p06,p08,eloigne,,Sortie de l’estrade puis bord sud de l’îlot sacs,0.926,0.018 0.804,2.3,-7.7
+p06,p09,eloigne,,Sortie de l’estrade puis bord nord de l’îlot sacs,0.934,-0.256 1.583,-23.7,73.7
+p06,p10,via,p05 p02 p09,Ligne directe obstruée dans le secteur sacs,0.876,,,
+p06,p11,via,p05 p02 p09 p10,Ligne directe obstruée dans le secteur sacs et chaussures,0.758,,,
+p06,p12,via,p05 p03 p08 p13,Ligne directe obstruée dans le secteur sacs et chaussures,0.671,,,
+p06,p13,eloigne,,Accès visuel entre allée et estrade,0.946,,2.3,2.3
+p07,p08,via,p05 p03,Ligne directe obstruée dans le secteur sacs,0.659,,,
+p07,p09,via,p05 p02,Départ de l’estrade masqué par les mannequins,0.784,,,
+p07,p10,via,p05 p02 p09,Départ de l’estrade masqué par les mannequins,0.822,,,
+p07,p11,via,p05 p02 p09 p10,Départ de l’estrade masqué par les mannequins,0.852,,,
+p07,p12,via,p05 p03 p08 p13,Ligne directe obstruée dans le secteur sacs et chaussures,0.525,,,
+p07,p13,via,p05 p03 p08,Ligne directe obstruée dans le secteur sacs,0.749,,,
+p08,p09,proche,,Allée dégagée dans les deux sens,1.000,,88.2,-1.8
+p08,p10,via,p09,Ligne directe obstruée dans le secteur chaussures,0.772,,,
+p08,p11,via,p13 p12,Ligne directe obstruée dans le secteur chaussures,0.619,,,
+p08,p12,via,p13,Ligne directe obstruée dans le secteur chaussures,0.701,,,
+p08,p13,proche,,Allée dégagée dans les deux sens,1.000,,-169.8,10.2
+p09,p10,proche,,Allée dégagée dans les deux sens,1.000,,-96.9,83.1
+p09,p11,eloigne,,Accès visuel entre allée et estrade,0.992,,-89.1,0.9
+p09,p12,via,p10 p11,Ligne directe obstruée dans le secteur chaussures,0.673,,,
+p09,p13,via,p08,Ligne directe obstruée dans le secteur chaussures,0.826,,,
+p10,p11,proche,,Accès visuel entre allée et estrade,0.986,,-84.1,5.9
+p10,p12,via,p11,Ligne directe obstruée dans le secteur chaussures,0.713,,,
+p10,p13,via,p11 p12,Ligne directe obstruée dans le secteur chaussures,0.745,,,
+p11,p12,proche,,Accès visuel entre allée et estrade,0.948,,-108.9,71.1
+p11,p13,via,p12,Ligne directe obstruée dans le secteur chaussures,0.491,,,
+p12,p13,proche,,Contournement de la pointe sud-est du présentoir chaussures,0.737,2.401 1.013 | 2.308 0.920,-62.6,154.8

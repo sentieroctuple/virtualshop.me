@@ -1,0 +1,40 @@
+---
+import ActionArrow from './ActionArrow.astro';
+import { coat, content, type Language } from '../lib/site';
+
+interface Props { lang: Language; inDialog?: boolean }
+const { lang, inDialog = false } = Astro.props;
+const t = content[lang].product;
+const Heading = inDialog ? 'h2' : 'h1';
+---
+<div class="product-grid">
+  <div class="product-info">
+    <p class="eyebrow">{t.kicker}</p>
+    <Heading id="coat-title" lang="en">{coat.name}</Heading>
+    <p class="lead">{t.lead}</p>
+    <dl class="spec"><dt>{t.reference}</dt><dd>{coat.reference}</dd></dl>
+    <p>{t.demo}</p>
+    {coat.merchantUrl && <a class="button" href={coat.merchantUrl}>{t.link}<ActionArrow /></a>}
+  </div>
+  <fieldset class="product-gallery">
+    <legend class="sr">{t.gallery}</legend>
+    {coat.views.map((_, i) => (
+      <input class="view-select sr" type="radio" name="product-view" id={`view-${i}`} checked={i === 0} aria-label={t.views[i]} />
+    ))}
+    <div class="gallery-photos">
+      {coat.views.map((src, i) => (
+        <figure class={`gallery-photo photo-${i}`}>
+          <img src={src} width="900" height="900" alt={`${coat.name} · ${t.views[i]}`} loading={!inDialog && i === 0 ? 'eager' : 'lazy'} />
+          <figcaption>{t.views[i]}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <div class="gallery-options">
+      {coat.views.map((src, i) => (
+        <label for={`view-${i}`} class={`option-${i}`}>
+          <img src={src} alt="" width="64" height="64" loading="lazy" /><span>{t.views[i]}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+</div>

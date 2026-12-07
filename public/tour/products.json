@@ -1,0 +1,1342 @@
+{
+  "products": {
+    "DRESS002": {
+      "name": "Long sleeve silk-blend midi dress",
+      "sku": "DRESS002100",
+      "image": "/tour/products/dress002.webp",
+      "description": "This plain white long-sleeved midi dress from French label features gathered detailing that combines the brands' carefree approach to style.",
+      "translations": {
+        "fr": {
+          "name": "Robe midi à manches longues en soie mélangée",
+          "description": "Cette robe midi blanche unie à manches longues est signée par une marque française. Ses fronces traduisent l’allure décontractée de la maison."
+        },
+        "ja": {
+          "name": "シルク混の長袖ミディワンピース",
+          "description": "フランスのブランドが手がけた、白無地の長袖ミディワンピース。ギャザーに、肩の力を抜いたブランドらしさが表れています。"
+        }
+      }
+    },
+    "DRESS009": {
+      "name": "Floral print tie strap slip dress",
+      "sku": "DRESS009100",
+      "image": "/tour/products/dress009.webp",
+      "description": "Made from a silk-blend, this slip dress is printed with florals. It has slim spaghetti straps, and falls to a softly pleated skirt.",
+      "translations": {
+        "fr": {
+          "name": "Robe nuisette fleurie à bretelles à nouer",
+          "description": "Confectionnée en soie mélangée, cette robe nuisette à imprimé fleuri présente de fines bretelles et une jupe souplement plissée."
+        },
+        "ja": {
+          "name": "花柄リボンストラップのスリップワンピース",
+          "description": "シルク混の生地に花柄をあしらったスリップワンピース。細い肩ひもと、やわらかなプリーツを寄せたスカートが特徴です。"
+        }
+      }
+    },
+    "DRESS011": {
+      "name": "Floral print mini dress",
+      "sku": "DRESS011100",
+      "image": "/tour/products/dress011.webp",
+      "description": "Slip into summertime. This bright floral print mini dress brings a relaxed bodice flows. Pair with strappy sandals for a vacay-worthy look.",
+      "translations": {
+        "fr": {
+          "name": "Robe courte à imprimé fleuri",
+          "description": "Place à l’été avec cette robe courte à l’imprimé fleuri éclatant et au corsage souple. Portez-la avec des sandales à brides pour une tenue de vacances."
+        },
+        "ja": {
+          "name": "花柄ミニワンピース",
+          "description": "夏に映える、鮮やかな花柄のミニワンピース。身頃はゆったりとしていて、ストラップサンダルを合わせるとリゾート気分を楽しめます。"
+        }
+      }
+    },
+    "DRESS021": {
+      "name": "Floral print pleated dress",
+      "sku": "DRESS021100",
+      "image": "/tour/products/dress021.webp",
+      "description": "Loved for its draped design, a pleated midi dress provides a slimming, flattering fit.",
+      "translations": {
+        "fr": {
+          "name": "Robe plissée à imprimé fleuri",
+          "description": "Le drapé de cette robe midi plissée allonge et met en valeur la silhouette."
+        },
+        "ja": {
+          "name": "花柄プリーツワンピース",
+          "description": "ドレープが流れるように落ちるミディ丈のプリーツワンピース。すっきりとしたシルエットで、体のラインをきれいに見せます。"
+        }
+      }
+    },
+    "DRESS022": {
+      "name": "Slim-fit pencil dress",
+      "sku": "DRESS022100",
+      "image": "/tour/products/dress022.webp",
+      "description": "Simple and well-tailored pencil dress for everyday work.",
+      "translations": {
+        "fr": {
+          "name": "Robe fourreau ajustée",
+          "description": "Une robe fourreau sobre et bien coupée, à porter au bureau au quotidien."
+        },
+        "ja": {
+          "name": "スリムフィットのペンシルワンピース",
+          "description": "シンプルで仕立てのよいペンシルワンピース。毎日の通勤に取り入れやすい一着です。"
+        }
+      }
+    },
+    "DRESS027": {
+      "name": "Slim-fit mini dress",
+      "sku": "DRESS023450",
+      "image": "/tour/products/dress027.webp",
+      "description": "Sleeveless slim-fit mini dress in classic pattern for a perfect night out with friends.",
+      "translations": {
+        "fr": {
+          "name": "Robe courte ajustée",
+          "description": "Cette robe courte sans manches, à la coupe ajustée et au motif classique, se prête aux soirées entre amis."
+        },
+        "ja": {
+          "name": "スリムフィットのミニワンピース",
+          "description": "クラシックな柄のノースリーブミニワンピース。体に沿うシルエットで、友人との夜のお出かけにもぴったりです。"
+        }
+      }
+    },
+    "DRESS028": {
+      "name": "Slim-fit scuba dress",
+      "sku": "DRESS020430",
+      "image": "/tour/products/dress028.webp",
+      "description": "Made from scuba fabric with a slim fit, this timeless mini length dress features a mock neck and raw hems for a modern finish.",
+      "translations": {
+        "fr": {
+          "name": "Robe ajustée en tissu scuba",
+          "description": "Cette robe courte intemporelle en tissu scuba épouse la silhouette. Son col montant et ses bords francs lui donnent une finition moderne."
+        },
+        "ja": {
+          "name": "スキューバ素材のスリムワンピース",
+          "description": "スキューバ素材を使い、体に沿うミニ丈に仕立てました。モックネックと切りっぱなしの裾が、定番のシルエットにモダンな表情を添えます。"
+        }
+      }
+    },
+    "DRESS030": {
+      "name": "Sleeveless puff dress",
+      "sku": "DRESS024210",
+      "image": "/tour/products/dress030.webp",
+      "description": "A playful puff dress in dynamic colour with a touch of professionalism.",
+      "translations": {
+        "fr": {
+          "name": "Robe boule sans manches",
+          "description": "Sa forme boule et sa couleur vive donnent à cette robe un air enjoué, tout en gardant une allure soignée."
+        },
+        "ja": {
+          "name": "ノースリーブのパフワンピース",
+          "description": "ふんわりとしたシルエットと生き生きとした色づかいが印象的。遊び心がありながら、きちんとした雰囲気も漂うワンピースです。"
+        }
+      }
+    },
+    "DRESS037": {
+      "name": "Floral print mini dress",
+      "sku": "DRESS011300",
+      "image": "/tour/products/dress037.webp",
+      "description": "Slip into summertime. This bright floral print mini dress brings a relaxed bodice flows. Pair with strappy sandals for a vacay-worthy look.",
+      "translations": {
+        "fr": {
+          "name": "Robe courte à imprimé fleuri",
+          "description": "Place à l’été avec cette robe courte à l’imprimé fleuri éclatant et au corsage souple. Portez-la avec des sandales à brides pour une tenue de vacances."
+        },
+        "ja": {
+          "name": "花柄ミニワンピース",
+          "description": "夏に映える、鮮やかな花柄のミニワンピース。身頃はゆったりとしていて、ストラップサンダルを合わせるとリゾート気分を楽しめます。"
+        }
+      }
+    },
+    "HBAG001": {
+      "name": "Leather belted handle bag",
+      "sku": "HBAG001100",
+      "image": "/tour/products/hbag001.webp",
+      "description": "Lightweighted and easy to carry red leather handle bag with belt decoration for perfect every day look.",
+      "translations": {
+        "fr": {
+          "name": "Sac à main en cuir à ceinture décorative",
+          "description": "Léger et facile à porter, ce sac à main en cuir rouge s’orne d’une ceinture décorative et accompagne les tenues du quotidien."
+        },
+        "ja": {
+          "name": "ベルト付きレザーハンドバッグ",
+          "description": "ベルトの装飾がアクセントになった赤のレザーハンドバッグ。軽くて持ち歩きやすく、普段の装いによく合います。"
+        }
+      }
+    },
+    "HBAG004": {
+      "name": "Leather belted handle bag",
+      "sku": "HBAG004100",
+      "image": "/tour/products/hbag004.webp",
+      "description": "Lightweighted and easy to carry leather handle bag with belt decoration for perfect every day look.",
+      "translations": {
+        "fr": {
+          "name": "Sac à main en cuir à ceinture décorative",
+          "description": "Léger et facile à porter, ce sac à main en cuir s’orne d’une ceinture décorative et accompagne les tenues du quotidien."
+        },
+        "ja": {
+          "name": "ベルト付きレザーハンドバッグ",
+          "description": "ベルトの装飾がアクセントになったレザーハンドバッグ。軽くて持ち歩きやすく、普段の装いによく合います。"
+        }
+      }
+    },
+    "HBAG007": {
+      "name": "Leather belted clutch bag",
+      "sku": "HBAG007100",
+      "image": "/tour/products/hbag007.webp",
+      "description": "Lightweighted and easy to carry green leather clutch bag for perfect every day look.",
+      "translations": {
+        "fr": {
+          "name": "Pochette en cuir à ceinture décorative",
+          "description": "Légère et facile à porter, cette pochette en cuir vert accompagne les tenues du quotidien."
+        },
+        "ja": {
+          "name": "ベルト付きレザークラッチバッグ",
+          "description": "軽くて持ち歩きやすい、グリーンのレザークラッチ。普段の装いに合わせやすいバッグです。"
+        }
+      }
+    },
+    "HBAG008": {
+      "name": "Leather embossed tote bag",
+      "sku": "HBAG006200",
+      "image": "/tour/products/hbag008.webp",
+      "description": "Tote bags are always a worthwhile investment – they're an ideal companion for busy days in the city or even just a quick grocery run. This one is made from supple leather and suspended on sturdy curved top handles and secures with convenient snap fastenings.",
+      "translations": {
+        "fr": {
+          "name": "Cabas en cuir embossé",
+          "description": "Un cabas se révèle vite indispensable, des journées chargées en ville aux courses de dernière minute. Ce modèle en cuir souple se porte par ses anses arrondies et solides. Il se ferme par boutons-pression."
+        },
+        "ja": {
+          "name": "型押しレザートートバッグ",
+          "description": "街で忙しく過ごす日にも、近所への買い物にも頼れるトート。しなやかなレザーに、弧を描く丈夫な持ち手を合わせました。開口部はスナップボタンで留められます。"
+        }
+      }
+    },
+    "HBAG009": {
+      "name": "Rayon belted handle bag",
+      "sku": "HBAG009100",
+      "image": "/tour/products/hbag009.webp",
+      "description": "Lightweighted and easy to carry rayon handle bag with multicolour belt decoration for perfect every day look.",
+      "translations": {
+        "fr": {
+          "name": "Sac à main en rayonne à ceinture décorative",
+          "description": "Léger et facile à porter, ce sac à main en rayonne se distingue par sa ceinture décorative multicolore. Il accompagne les tenues du quotidien."
+        },
+        "ja": {
+          "name": "ベルト付きレーヨンハンドバッグ",
+          "description": "マルチカラーのベルトが目を引くレーヨンのハンドバッグ。軽くて持ち歩きやすく、普段使いにぴったりです。"
+        }
+      }
+    },
+    "HBAG013": {
+      "name": "Croc-effect leather handle bag",
+      "sku": "HBAG013100",
+      "image": "/tour/products/hbag013.webp",
+      "description": "Made from croc-effect bovine leather, a handle bag that is classy and eco-friendly at the same time.",
+      "translations": {
+        "fr": {
+          "name": "Sac à main en cuir façon crocodile",
+          "description": "Ce sac à main en cuir bovin façon crocodile associe élégance et respect de l’environnement."
+        },
+        "ja": {
+          "name": "クロコ型押しレザーハンドバッグ",
+          "description": "クロコ柄を型押しした牛革のハンドバッグ。上品な佇まいと環境への配慮を兼ね備えています。"
+        }
+      }
+    },
+    "HBAG014": {
+      "name": "Curved leather shoulder bag",
+      "sku": "HBAG014100",
+      "image": "/tour/products/hbag014.webp",
+      "description": "This modern shoulder bag has been made from soft, slouchy leather in a curved shape that'll tuck neatly beside your waist.",
+      "translations": {
+        "fr": {
+          "name": "Sac porté épaule en cuir arrondi",
+          "description": "En cuir souple au tombé décontracté, ce sac porté épaule se glisse au creux de la taille grâce à sa forme arrondie."
+        },
+        "ja": {
+          "name": "カーブシルエットのレザーショルダーバッグ",
+          "description": "やわらかく、くったりとしたレザーを使ったモダンなショルダーバッグ。曲線を描くフォルムが腰の脇にすっきりと収まります。"
+        }
+      }
+    },
+    "HBAG023": {
+      "name": "Rivet decor clutch bag",
+      "sku": "HBAG023100",
+      "image": "/tour/products/hbag023.webp",
+      "description": "This Rivet clutch is a fine examplar of minimalistic designs. Boasting an immaculate leather construction with rivets at the edge and on the strap, this carryall will channel a touch of elegance to your evening ensembles.",
+      "translations": {
+        "fr": {
+          "name": "Pochette ornée de rivets",
+          "description": "Cette pochette en cuir mise sur des lignes minimalistes et une finition soignée. Des rivets soulignent son pourtour et sa lanière pour apporter une touche d’élégance aux tenues de soirée."
+        },
+        "ja": {
+          "name": "リベット付きクラッチバッグ",
+          "description": "ミニマルなフォルムに仕立てたレザークラッチ。縁とストラップに並ぶリベットが、夜の装いにさりげない華やぎを添えます。"
+        }
+      }
+    },
+    "HBAG024": {
+      "name": "Embossed heart chain bag",
+      "sku": "HBAG024100",
+      "image": "/tour/products/hbag024.webp",
+      "description": "Sophisticated and sleek, this beige underarm is embellished with a slender chain shoulder strap, while the embossed heart logo gives the accessory personality.",
+      "translations": {
+        "fr": {
+          "name": "Sac à chaîne et cœur embossé",
+          "description": "Ce sac beige aux lignes épurées se porte sous le bras grâce à sa fine bandoulière en chaîne. Son logo en forme de cœur embossé lui donne du caractère."
+        },
+        "ja": {
+          "name": "ハートの型押しチェーンバッグ",
+          "description": "脇に収まる、すっきりとしたベージュのバッグ。細身のチェーンストラップとハート形の型押しロゴがアクセントです。"
+        }
+      }
+    },
+    "MHBAG011": {
+      "name": "Classic black briefcase",
+      "sku": "MHBAG011100",
+      "image": "/tour/products/mhbag011.webp",
+      "description": "A classic black briefcase that is ideal for days spent on-the-go.",
+      "translations": {
+        "fr": {
+          "name": "Porte-documents noir classique",
+          "description": "Un porte-documents noir de style classique pour les journées passées en déplacement."
+        },
+        "ja": {
+          "name": "クラシックな黒のブリーフケース",
+          "description": "外出や移動の多い日に活躍する、クラシックな黒のブリーフケースです。"
+        }
+      }
+    },
+    "MSWEATER006": {
+      "name": "Relaxed-fit sweatshirt",
+      "sku": "MSWEATER006100",
+      "image": "/tour/products/msweater006.webp",
+      "translations": {
+        "fr": {
+          "name": "Sweat-shirt à coupe décontractée"
+        },
+        "ja": {
+          "name": "リラックスフィットのスウェットシャツ"
+        }
+      }
+    },
+    "MSWEATER007": {
+      "name": "V-neck striped sweatshirt",
+      "sku": "MSWEATER007100",
+      "image": "/tour/products/msweater007.webp",
+      "translations": {
+        "fr": {
+          "name": "Sweat-shirt rayé à col V"
+        },
+        "ja": {
+          "name": "Vネックのボーダースウェットシャツ"
+        }
+      }
+    },
+    "SHOES001": {
+      "name": "Classic black high heels",
+      "sku": "SHOES001100",
+      "image": "/tour/products/shoes001.webp",
+      "description": "Crafted in Italy, these black heels are made from buttery chrome-free leather.",
+      "translations": {
+        "fr": {
+          "name": "Escarpins noirs classiques à talons hauts",
+          "description": "Fabriqués en Italie, ces escarpins noirs sont confectionnés dans un cuir sans chrome particulièrement souple."
+        },
+        "ja": {
+          "name": "クラシックな黒のハイヒール",
+          "description": "しっとりとやわらかなクロムフリーレザーで仕立てた、イタリア製の黒のハイヒールです。"
+        }
+      }
+    },
+    "SHOES002": {
+      "name": "Chunky penny loafers",
+      "sku": "SHOES002100",
+      "image": "/tour/products/shoes002.webp",
+      "description": "These chunky loafers are made in Portugal and are crafted from pure leather using an environmentally friendly chrome-free dying process.",
+      "translations": {
+        "fr": {
+          "name": "Mocassins à barrette et à semelle épaisse",
+          "description": "Fabriqués au Portugal, ces mocassins à semelle épaisse sont confectionnés en pur cuir. Leur teinture fait appel à un procédé sans chrome, respectueux de l’environnement."
+        },
+        "ja": {
+          "name": "厚底ペニーローファー",
+          "description": "本革を使ったポルトガル製の厚底ローファー。環境に配慮し、クロムを使わない工程で革を染めています。"
+        }
+      }
+    },
+    "SHOES006": {
+      "name": "Dip dyed driving shoes",
+      "sku": "SHOES006100",
+      "image": "/tour/products/shoes006.webp",
+      "translations": {
+        "fr": {
+          "name": "Chaussures de conduite teintes par immersion"
+        },
+        "ja": {
+          "name": "ディップダイのドライビングシューズ"
+        }
+      }
+    },
+    "SHOES013": {
+      "name": "Ankle strap sandal heels",
+      "sku": "SHOES013100",
+      "image": "/tour/products/shoes013.webp",
+      "translations": {
+        "fr": {
+          "name": "Sandales à talons et bride à la cheville"
+        },
+        "ja": {
+          "name": "アンクルストラップのヒールサンダル"
+        }
+      }
+    },
+    "SHOES018": {
+      "name": "Ivory floral print low heels",
+      "sku": "SHOES018100",
+      "image": "/tour/products/shoes018.webp",
+      "translations": {
+        "fr": {
+          "name": "Chaussures ivoire à petits talons et imprimé fleuri"
+        },
+        "ja": {
+          "name": "アイボリーの花柄ローヒール"
+        }
+      }
+    },
+    "SHOES024": {
+      "name": "Leopard print heels",
+      "sku": "SHOES024100",
+      "image": "/tour/products/shoes024.webp",
+      "translations": {
+        "fr": {
+          "name": "Chaussures à talons à imprimé léopard"
+        },
+        "ja": {
+          "name": "レオパード柄ヒール"
+        }
+      }
+    },
+    "SHOES026": {
+      "name": "Black ankle strap high heels",
+      "sku": "SHOES026100",
+      "image": "/tour/products/shoes026.webp",
+      "translations": {
+        "fr": {
+          "name": "Chaussures noires à talons hauts et bride à la cheville"
+        },
+        "ja": {
+          "name": "黒のアンクルストラップハイヒール"
+        }
+      }
+    },
+    "SHOES033": {
+      "name": "Yellow ankle boots",
+      "sku": "SHOES033400",
+      "image": "/tour/products/shoes033.webp",
+      "description": "Crafted in Italy, these yellow ankle boots are made from buttery chrome-free leather.",
+      "translations": {
+        "fr": {
+          "name": "Bottines jaunes",
+          "description": "Fabriquées en Italie, ces bottines jaunes sont confectionnées dans un cuir sans chrome particulièrement souple."
+        },
+        "ja": {
+          "name": "イエローのショートブーツ",
+          "description": "しっとりとやわらかなクロムフリーレザーで仕立てた、イタリア製のイエローのショートブーツです。"
+        }
+      }
+    },
+    "SHOES045": {
+      "name": "Blue ankle strap high heels",
+      "sku": "SHOES045100",
+      "image": "/tour/products/shoes045.webp",
+      "translations": {
+        "fr": {
+          "name": "Chaussures bleues à talons hauts et bride à la cheville"
+        },
+        "ja": {
+          "name": "ブルーのアンクルストラップハイヒール"
+        }
+      }
+    },
+    "SHOES048": {
+      "name": "Platform heeled sandals",
+      "sku": "SHOES048100",
+      "image": "/tour/products/shoes048.webp",
+      "description": "These sandals characterized by a simple and feminine design. The ankle strap and thick heel complete the style with refined elegance.",
+      "translations": {
+        "fr": {
+          "name": "Sandales à talons et à plateforme",
+          "description": "Ces sandales aux lignes simples et féminines se distinguent par leur bride à la cheville et leur talon épais, qui apportent une touche d’élégance."
+        },
+        "ja": {
+          "name": "厚底ヒールサンダル",
+          "description": "シンプルでフェミニンなサンダル。足首のストラップと太めのヒールが、装いを上品に仕上げます。"
+        }
+      }
+    },
+    "WCOAT001": {
+      "name": "Double breasted coat",
+      "sku": "WCOAT001100",
+      "image": "/tour/products/wcoat001.webp",
+      "description": "Got your arms and legs covered. This double breasted coat features a button down front closure with functional inner and front pockets.",
+      "translations": {
+        "fr": {
+          "name": "Manteau à double boutonnage",
+          "description": "Ce manteau à double boutonnage couvre les bras et les jambes. Il se ferme sur le devant et possède des poches intérieures ainsi que des poches à l’avant."
+        },
+        "ja": {
+          "name": "ダブルブレストコート",
+          "description": "腕から脚まで包み込むダブルブレストコート。フロントはボタン留めで、内側と前面に使い勝手のよいポケットを備えています。"
+        }
+      }
+    },
+    "WCOAT002": {
+      "name": "Double breasted coat",
+      "sku": "WCOAT001200",
+      "image": "/tour/products/wcoat002.webp",
+      "description": "Got your arms and legs covered. This double breasted coat features a button down front closure with functional inner and front pockets.",
+      "translations": {
+        "fr": {
+          "name": "Manteau à double boutonnage",
+          "description": "Ce manteau à double boutonnage couvre les bras et les jambes. Il se ferme sur le devant et possède des poches intérieures ainsi que des poches à l’avant."
+        },
+        "ja": {
+          "name": "ダブルブレストコート",
+          "description": "腕から脚まで包み込むダブルブレストコート。フロントはボタン留めで、内側と前面に使い勝手のよいポケットを備えています。"
+        }
+      }
+    },
+    "WCOAT009": {
+      "name": "Double breasted belt coat",
+      "sku": "WCOAT009100",
+      "image": "/tour/products/wcoat009.webp",
+      "description": "Got your arms and legs covered. This double breasted coat features a button down front closure with functional inner, front pockets, and an adjustable belt.",
+      "translations": {
+        "fr": {
+          "name": "Manteau ceinturé à double boutonnage",
+          "description": "Ce manteau à double boutonnage couvre les bras et les jambes. Il se ferme sur le devant et possède des poches intérieures, des poches à l’avant et une ceinture réglable."
+        },
+        "ja": {
+          "name": "ベルト付きダブルブレストコート",
+          "description": "腕から脚まで包み込む、フロントボタンのダブルブレストコート。内側と前面にポケットを備え、ベルトでフィット感を調節できます。"
+        }
+      }
+    },
+    "WCOAT015": {
+      "name": "Oversized knit cardigan",
+      "sku": "WCOAT015100",
+      "image": "/tour/products/wcoat015.webp",
+      "translations": {
+        "fr": {
+          "name": "Cardigan en maille à coupe oversize"
+        },
+        "ja": {
+          "name": "オーバーサイズのニットカーディガン"
+        }
+      }
+    },
+    "WCOAT024": {
+      "name": "Draped panel coat",
+      "sku": "WCOAT023200",
+      "image": "/tour/products/wcoat024.webp",
+      "description": "Our brand adds a unique twist to its refined offering as showcased on this classically cut coat that draws the eye with its distinct draped panels.",
+      "translations": {
+        "fr": {
+          "name": "Manteau à pans drapés",
+          "description": "Ce manteau à la coupe classique illustre la manière dont la marque revisite ses modèles habillés. Ses pans drapés attirent le regard."
+        },
+        "ja": {
+          "name": "ドレープパネルコート",
+          "description": "クラシックな仕立てに、流れるようなドレープのパネルを合わせたコート。洗練されたラインに、ひと味違う表情が生まれます。"
+        }
+      }
+    },
+    "WCOAT028": {
+      "name": "Stretch-crepe blazer",
+      "sku": "WCOAT027660",
+      "image": "/tour/products/wcoat028.webp",
+      "description": "Constructed into a non-restrictive fit, this double-breasted blazer is designed in a minimal allure.",
+      "translations": {
+        "fr": {
+          "name": "Blazer en crêpe extensible",
+          "description": "Ce blazer à double boutonnage présente des lignes épurées et une coupe qui laisse une grande liberté de mouvement."
+        },
+        "ja": {
+          "name": "ストレッチクレープのブレザー",
+          "description": "動きを妨げにくい、ゆとりのあるダブルブレストのブレザー。装飾を抑えたミニマルなデザインです。"
+        }
+      }
+    },
+    "WCOAT029": {
+      "name": "Stretch-crepe blazer",
+      "sku": "WCOAT027680",
+      "image": "/tour/products/wcoat029.webp",
+      "description": "Constructed into a non-restrictive fit, this double-breasted blazer is designed in a minimal allure.",
+      "translations": {
+        "fr": {
+          "name": "Blazer en crêpe extensible",
+          "description": "Ce blazer à double boutonnage présente des lignes épurées et une coupe qui laisse une grande liberté de mouvement."
+        },
+        "ja": {
+          "name": "ストレッチクレープのブレザー",
+          "description": "動きを妨げにくい、ゆとりのあるダブルブレストのブレザー。装飾を抑えたミニマルなデザインです。"
+        }
+      }
+    },
+    "WCOAT030": {
+      "name": "Single blade wool coat",
+      "sku": "WCOAT030100",
+      "image": "/tour/products/wcoat030.webp",
+      "description": "Made from a traceable wool-mix in classic brown, this tailored coat is cut for a relaxed fit with a single blade design.",
+      "translations": {
+        "fr": {
+          "name": "Manteau en laine Single Blade",
+          "description": "Ce manteau brun de coupe tailleur est confectionné dans un mélange de laine traçable. Il présente une coupe décontractée et le dessin caractéristique du modèle Single Blade."
+        },
+        "ja": {
+          "name": "シングルブレード ウールコート",
+          "description": "原料の由来をたどれるウール混素材を使った、クラシックなブラウンのテーラードコート。ゆったりとしたシルエットに、シングルブレードのデザインを合わせました。"
+        }
+      }
+    },
+    "WPANTS001": {
+      "name": "Brown pleated trousers",
+      "sku": "WPANTS001100",
+      "image": "/tour/products/wpants001.webp",
+      "description": "The pleated trousers are the perfect smart-casual option - you can dress them up or down to your liking.",
+      "translations": {
+        "fr": {
+          "name": "Pantalon brun à plis",
+          "description": "Ce pantalon à plis se prête aussi bien à une tenue habillée qu’à un look décontracté, selon vos envies."
+        },
+        "ja": {
+          "name": "ブラウンのタックパンツ",
+          "description": "スマートカジュアルにぴったりのタックパンツ。合わせるアイテム次第で、きれいめにもカジュアルにも着こなせます。"
+        }
+      }
+    },
+    "WPANTS004": {
+      "name": "Green pleated trousers",
+      "sku": "WPANTS004100",
+      "image": "/tour/products/wpants004.webp",
+      "description": "The pleated trousers are the perfect smart-casual option - you can dress them up or down to your liking.",
+      "translations": {
+        "fr": {
+          "name": "Pantalon vert à plis",
+          "description": "Ce pantalon à plis se prête aussi bien à une tenue habillée qu’à un look décontracté, selon vos envies."
+        },
+        "ja": {
+          "name": "グリーンのタックパンツ",
+          "description": "スマートカジュアルにぴったりのタックパンツ。合わせるアイテム次第で、きれいめにもカジュアルにも着こなせます。"
+        }
+      }
+    },
+    "WPANTS006": {
+      "name": "Dark red pleated trousers",
+      "sku": "WPANTS006100",
+      "image": "/tour/products/wpants006.webp",
+      "description": "The pleated trousers are the perfect smart-casual option - you can dress them up or down to your liking.",
+      "translations": {
+        "fr": {
+          "name": "Pantalon rouge foncé à plis",
+          "description": "Ce pantalon à plis se prête aussi bien à une tenue habillée qu’à un look décontracté, selon vos envies."
+        },
+        "ja": {
+          "name": "ダークレッドのタックパンツ",
+          "description": "スマートカジュアルにぴったりのタックパンツ。合わせるアイテム次第で、きれいめにもカジュアルにも着こなせます。"
+        }
+      }
+    },
+    "WSHIRT011": {
+      "name": "Classic button down shirt",
+      "sku": "WSHIRT011100",
+      "image": "/tour/products/wshirt011.webp",
+      "translations": {
+        "fr": {
+          "name": "Chemise classique à col boutonné"
+        },
+        "ja": {
+          "name": "クラシックなフロントボタンシャツ"
+        }
+      }
+    },
+    "WSHIRT012": {
+      "name": "V-neck silk shirt",
+      "sku": "WSHIRT012560",
+      "image": "/tour/products/wshirt012.webp",
+      "description": "The ultra comfy silk shirt is a must-have item for everyday office wear.",
+      "translations": {
+        "fr": {
+          "name": "Chemise en soie à encolure en V",
+          "description": "Très confortable, cette chemise en soie est un indispensable du quotidien au bureau."
+        },
+        "ja": {
+          "name": "Vネックのシルクシャツ",
+          "description": "着心地のよいシルクシャツ。毎日のオフィススタイルに活躍する一着です。"
+        }
+      }
+    },
+    "WSHIRT013": {
+      "name": "V-neck silk shirt",
+      "sku": "WSHIRT012660",
+      "image": "/tour/products/wshirt013.webp",
+      "description": "The ultra comfy silk shirt is a must-have item for everyday office wear.",
+      "translations": {
+        "fr": {
+          "name": "Chemise en soie à encolure en V",
+          "description": "Très confortable, cette chemise en soie est un indispensable du quotidien au bureau."
+        },
+        "ja": {
+          "name": "Vネックのシルクシャツ",
+          "description": "着心地のよいシルクシャツ。毎日のオフィススタイルに活躍する一着です。"
+        }
+      }
+    }
+  },
+  "scenes": {
+    "p01": [
+      {
+        "refid": "DRESS028",
+        "ath": -47.68,
+        "atv": -1.57
+      },
+      {
+        "refid": "DRESS030",
+        "ath": -52.25,
+        "atv": 3.15
+      },
+      {
+        "refid": "WCOAT030",
+        "ath": -2.81,
+        "atv": -0.9
+      }
+    ],
+    "p02": [
+      {
+        "refid": "DRESS002",
+        "ath": 111.29,
+        "atv": 12.58
+      },
+      {
+        "refid": "HBAG004",
+        "ath": 9.11,
+        "atv": 23.51
+      },
+      {
+        "refid": "HBAG008",
+        "ath": 0.34,
+        "atv": 31.61
+      },
+      {
+        "refid": "HBAG023",
+        "ath": -42.86,
+        "atv": 52.09
+      },
+      {
+        "refid": "HBAG023",
+        "ath": 51.64,
+        "atv": -1.91
+      },
+      {
+        "refid": "MSWEATER006",
+        "ath": -122.27,
+        "atv": 9.59
+      },
+      {
+        "refid": "MSWEATER007",
+        "ath": -124.76,
+        "atv": 5.53
+      },
+      {
+        "refid": "SHOES033",
+        "ath": 16.31,
+        "atv": 29.81
+      },
+      {
+        "refid": "WCOAT009",
+        "ath": 100.75,
+        "atv": 7.15
+      },
+      {
+        "refid": "WCOAT024",
+        "ath": 103.84,
+        "atv": 23.31
+      },
+      {
+        "refid": "WCOAT030",
+        "ath": -173.25,
+        "atv": -5.42
+      },
+      {
+        "refid": "WPANTS001",
+        "ath": 176.74,
+        "atv": 20.61
+      },
+      {
+        "refid": "WPANTS006",
+        "ath": -149.85,
+        "atv": 15.46
+      },
+      {
+        "refid": "WSHIRT012",
+        "ath": -130.27,
+        "atv": 5.74
+      },
+      {
+        "refid": "WSHIRT013",
+        "ath": -135.27,
+        "atv": 8.44
+      }
+    ],
+    "p03": [
+      {
+        "refid": "DRESS002",
+        "ath": 2.57,
+        "atv": 5.02
+      },
+      {
+        "refid": "HBAG001",
+        "ath": -105.41,
+        "atv": -15.19
+      },
+      {
+        "refid": "HBAG004",
+        "ath": 59.74,
+        "atv": 26.21
+      },
+      {
+        "refid": "HBAG014",
+        "ath": -111.04,
+        "atv": 8.89
+      },
+      {
+        "refid": "SHOES024",
+        "ath": 78.86,
+        "atv": 22.16
+      },
+      {
+        "refid": "SHOES033",
+        "ath": 42.64,
+        "atv": 28.01
+      },
+      {
+        "refid": "WCOAT009",
+        "ath": -7.4,
+        "atv": 0.02
+      },
+      {
+        "refid": "WSHIRT011",
+        "ath": -27.13,
+        "atv": -2.39
+      }
+    ],
+    "p04": [
+      {
+        "refid": "DRESS002",
+        "ath": -140.27,
+        "atv": 13.73
+      },
+      {
+        "refid": "HBAG013",
+        "ath": 98.44,
+        "atv": -16.31
+      },
+      {
+        "refid": "WCOAT009",
+        "ath": -161.12,
+        "atv": 9.16
+      },
+      {
+        "refid": "WCOAT024",
+        "ath": -172.46,
+        "atv": 38.83
+      },
+      {
+        "refid": "WCOAT029",
+        "ath": 106.11,
+        "atv": 3.04
+      },
+      {
+        "refid": "WCOAT030",
+        "ath": -127.13,
+        "atv": -3.4
+      },
+      {
+        "refid": "WPANTS001",
+        "ath": -124.76,
+        "atv": 9.59
+      },
+      {
+        "refid": "WPANTS006",
+        "ath": -119.83,
+        "atv": 8.3
+      },
+      {
+        "refid": "WSHIRT011",
+        "ath": 136.89,
+        "atv": 10.03
+      }
+    ],
+    "p05": [
+      {
+        "refid": "DRESS028",
+        "ath": -45.99,
+        "atv": -7.11
+      },
+      {
+        "refid": "HBAG001",
+        "ath": -152.89,
+        "atv": -10.24
+      },
+      {
+        "refid": "HBAG004",
+        "ath": 91.46,
+        "atv": 19.24
+      },
+      {
+        "refid": "HBAG007",
+        "ath": -85.61,
+        "atv": -7.76
+      },
+      {
+        "refid": "HBAG013",
+        "ath": -57.04,
+        "atv": -18.34
+      },
+      {
+        "refid": "HBAG014",
+        "ath": -167.96,
+        "atv": 24.64
+      },
+      {
+        "refid": "HBAG023",
+        "ath": -141.86,
+        "atv": -7.31
+      },
+      {
+        "refid": "HBAG024",
+        "ath": -94.16,
+        "atv": 13.16
+      },
+      {
+        "refid": "WCOAT024",
+        "ath": 26.91,
+        "atv": 16.79
+      },
+      {
+        "refid": "WCOAT029",
+        "ath": -28.67,
+        "atv": 1.71
+      },
+      {
+        "refid": "WSHIRT011",
+        "ath": 4.45,
+        "atv": 5.45
+      }
+    ],
+    "p06": [
+      {
+        "refid": "DRESS030",
+        "ath": -90.27,
+        "atv": 7.43
+      },
+      {
+        "refid": "HBAG001",
+        "ath": 40.61,
+        "atv": -12.94
+      },
+      {
+        "refid": "HBAG007",
+        "ath": -157.61,
+        "atv": -14.51
+      },
+      {
+        "refid": "HBAG008",
+        "ath": -176.29,
+        "atv": 27.56
+      },
+      {
+        "refid": "HBAG009",
+        "ath": 121.39,
+        "atv": -12.04
+      },
+      {
+        "refid": "HBAG013",
+        "ath": -117.11,
+        "atv": -23.96
+      },
+      {
+        "refid": "HBAG014",
+        "ath": 36.11,
+        "atv": 22.84
+      },
+      {
+        "refid": "HBAG023",
+        "ath": 34.09,
+        "atv": -9.79
+      },
+      {
+        "refid": "HBAG024",
+        "ath": -167.06,
+        "atv": 30.71
+      },
+      {
+        "refid": "MHBAG011",
+        "ath": -120.26,
+        "atv": -4.61
+      },
+      {
+        "refid": "WCOAT029",
+        "ath": -80.66,
+        "atv": 3.29
+      }
+    ],
+    "p07": [
+      {
+        "refid": "DRESS028",
+        "ath": -37.13,
+        "atv": -0.7
+      },
+      {
+        "refid": "DRESS030",
+        "ath": -4.99,
+        "atv": 11.29
+      },
+      {
+        "refid": "HBAG007",
+        "ath": 142.31,
+        "atv": -14.29
+      },
+      {
+        "refid": "HBAG008",
+        "ath": 103.39,
+        "atv": 27.79
+      },
+      {
+        "refid": "HBAG009",
+        "ath": 82.91,
+        "atv": -0.34
+      },
+      {
+        "refid": "HBAG024",
+        "ath": 102.94,
+        "atv": 34.76
+      },
+      {
+        "refid": "MHBAG011",
+        "ath": -122.29,
+        "atv": -1.46
+      }
+    ],
+    "p08": [
+      {
+        "refid": "DRESS009",
+        "ath": 94.73,
+        "atv": 0.88
+      },
+      {
+        "refid": "HBAG009",
+        "ath": 7.76,
+        "atv": 18.56
+      },
+      {
+        "refid": "WCOAT015",
+        "ath": 106.04,
+        "atv": 0.67
+      },
+      {
+        "refid": "WSHIRT012",
+        "ath": 67.73,
+        "atv": -1.85
+      }
+    ],
+    "p09": [
+      {
+        "refid": "DRESS009",
+        "ath": -161.98,
+        "atv": 15.32
+      },
+      {
+        "refid": "MSWEATER006",
+        "ath": 152.44,
+        "atv": 17.01
+      },
+      {
+        "refid": "MSWEATER007",
+        "ath": 161.01,
+        "atv": -2.79
+      },
+      {
+        "refid": "SHOES024",
+        "ath": -44.89,
+        "atv": 32.74
+      },
+      {
+        "refid": "WCOAT015",
+        "ath": -137.75,
+        "atv": 8.48
+      },
+      {
+        "refid": "WPANTS001",
+        "ath": 104.53,
+        "atv": 14.53
+      },
+      {
+        "refid": "WPANTS006",
+        "ath": 108.45,
+        "atv": 16.87
+      },
+      {
+        "refid": "WSHIRT012",
+        "ath": 117.59,
+        "atv": 8.73
+      },
+      {
+        "refid": "WSHIRT013",
+        "ath": 121.59,
+        "atv": 6.03
+      }
+    ],
+    "p10": [
+      {
+        "refid": "DRESS009",
+        "ath": 127.17,
+        "atv": 15.17
+      },
+      {
+        "refid": "DRESS011",
+        "ath": 134.01,
+        "atv": 12.29
+      },
+      {
+        "refid": "DRESS022",
+        "ath": -92.14,
+        "atv": 0.16
+      },
+      {
+        "refid": "MSWEATER006",
+        "ath": 107.01,
+        "atv": 8.23
+      },
+      {
+        "refid": "MSWEATER007",
+        "ath": 110.83,
+        "atv": 5.53
+      },
+      {
+        "refid": "SHOES001",
+        "ath": -38.36,
+        "atv": 43.09
+      },
+      {
+        "refid": "SHOES018",
+        "ath": -61.99,
+        "atv": 35.44
+      },
+      {
+        "refid": "SHOES024",
+        "ath": 31.39,
+        "atv": 32.96
+      },
+      {
+        "refid": "SHOES048",
+        "ath": -34.76,
+        "atv": 31.16
+      },
+      {
+        "refid": "WCOAT001",
+        "ath": -108.85,
+        "atv": 6.75
+      },
+      {
+        "refid": "WCOAT002",
+        "ath": -131.27,
+        "atv": -2.54
+      },
+      {
+        "refid": "WCOAT015",
+        "ath": 160.65,
+        "atv": 13.05
+      },
+      {
+        "refid": "WCOAT028",
+        "ath": -40.59,
+        "atv": -6.17
+      },
+      {
+        "refid": "WSHIRT013",
+        "ath": 99.59,
+        "atv": 6.03
+      }
+    ],
+    "p11": [
+      {
+        "refid": "DRESS011",
+        "ath": 20.72,
+        "atv": 1.17
+      },
+      {
+        "refid": "DRESS021",
+        "ath": -174.55,
+        "atv": -10.85
+      },
+      {
+        "refid": "DRESS022",
+        "ath": 165.15,
+        "atv": -2.97
+      },
+      {
+        "refid": "DRESS027",
+        "ath": -110.68,
+        "atv": -7.54
+      },
+      {
+        "refid": "DRESS037",
+        "ath": -118.13,
+        "atv": -10.71
+      },
+      {
+        "refid": "SHOES001",
+        "ath": -20.14,
+        "atv": 22.39
+      },
+      {
+        "refid": "SHOES018",
+        "ath": -22.39,
+        "atv": 31.84
+      },
+      {
+        "refid": "SHOES026",
+        "ath": -58.61,
+        "atv": 24.19
+      },
+      {
+        "refid": "SHOES045",
+        "ath": -53.89,
+        "atv": 43.76
+      },
+      {
+        "refid": "WCOAT001",
+        "ath": 45.88,
+        "atv": 4.45
+      },
+      {
+        "refid": "WCOAT002",
+        "ath": 38.86,
+        "atv": -3.4
+      },
+      {
+        "refid": "WCOAT028",
+        "ath": -39.69,
+        "atv": -17.87
+      },
+      {
+        "refid": "WPANTS004",
+        "ath": -130.7,
+        "atv": -1.13
+      }
+    ],
+    "p12": [
+      {
+        "refid": "DRESS011",
+        "ath": 31.91,
+        "atv": 1.42
+      },
+      {
+        "refid": "DRESS021",
+        "ath": 140.31,
+        "atv": -9.41
+      },
+      {
+        "refid": "DRESS022",
+        "ath": 122.6,
+        "atv": -5.13
+      },
+      {
+        "refid": "DRESS027",
+        "ath": -111.4,
+        "atv": -10.57
+      },
+      {
+        "refid": "DRESS037",
+        "ath": -125.12,
+        "atv": -13.7
+      },
+      {
+        "refid": "SHOES002",
+        "ath": -42.19,
+        "atv": 33.64
+      },
+      {
+        "refid": "SHOES026",
+        "ath": 7.09,
+        "atv": 27.79
+      },
+      {
+        "refid": "SHOES045",
+        "ath": 31.16,
+        "atv": 36.56
+      },
+      {
+        "refid": "WCOAT001",
+        "ath": 59.89,
+        "atv": 0.74
+      },
+      {
+        "refid": "WCOAT002",
+        "ath": 52.87,
+        "atv": -3.69
+      },
+      {
+        "refid": "WCOAT028",
+        "ath": 2.39,
+        "atv": -18.09
+      },
+      {
+        "refid": "WPANTS004",
+        "ath": -153.41,
+        "atv": -0.13
+      }
+    ],
+    "p13": [
+      {
+        "refid": "DRESS021",
+        "ath": 138.73,
+        "atv": -6.97
+      },
+      {
+        "refid": "DRESS027",
+        "ath": 176.89,
+        "atv": -7.11
+      },
+      {
+        "refid": "DRESS037",
+        "ath": 169.72,
+        "atv": -10.85
+      },
+      {
+        "refid": "SHOES002",
+        "ath": 132.41,
+        "atv": 31.61
+      },
+      {
+        "refid": "SHOES006",
+        "ath": 106.54,
+        "atv": 35.44
+      },
+      {
+        "refid": "SHOES013",
+        "ath": 96.5,
+        "atv": 22.4
+      },
+      {
+        "refid": "SHOES033",
+        "ath": 86.51,
+        "atv": 39.49
+      },
+      {
+        "refid": "WPANTS004",
+        "ath": 158.17,
+        "atv": 0.74
+      }
+    ]
+  }
+}
