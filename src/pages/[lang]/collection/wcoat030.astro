@@ -9,7 +9,7 @@ const t = content[lang];
 ---
 <Shell lang={lang} page="product">
   <div class="wrap product-page">
-    <a class="back-link" href={`${url(lang,'demo')}#collection`}><ActionArrow back />{t.demo.back}</a>
+    <a class="back-link" href={url(lang,'demo')}><ActionArrow back />{t.demo.back}</a>
     <CoatDetails lang={lang} />
   </div>
 </Shell>

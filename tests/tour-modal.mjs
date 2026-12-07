@@ -7,9 +7,9 @@ const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const preview = process.env.TOUR_PREVIEW_URL || 'http://127.0.0.1:8788';
 const translations = {
-  fr: { views: ['Vue de face', 'Vue de profil', 'Vue de dos'], reference: 'Référence', close: 'Fermer la fiche du manteau' },
-  en: { views: ['Front view', 'Side view', 'Back view'], reference: 'Style reference', close: 'Close coat details' },
-  ja: { views: ['正面', '側面', '背面'], reference: '品番', close: 'コートの商品詳細を閉じる' },
+  fr: { views: ['Vue de face', 'Vue de profil', 'Vue de dos'], reference: 'Référence', close: 'Fermer la fiche du manteau', collection: 'La collection' },
+  en: { views: ['Front view', 'Side view', 'Back view'], reference: 'Style reference', close: 'Close coat details', collection: 'The collection' },
+  ja: { views: ['正面', '側面', '背面'], reference: '品番', close: 'コートの商品詳細を閉じる', collection: 'コレクション' },
 };
 const introCopy = {
   fr: { open: 'Visiter la démo', enter: 'Entrer dans la boutique', statements: ['produits fictifs', 'propriété intellectuelle', 'purement fortuite', 'une petite partie'] },
@@ -254,7 +254,8 @@ for (const lang of Object.keys(translations)) {
     try {
       await page.goto(demoURL);
       const trigger = page.locator('[data-open]');
-      const collection = page.locator('.collection-card');
+      assert.equal(await page.getByRole('heading', { name: translations[lang].collection, exact: true }).count(), 0);
+      assert.equal(await page.locator('#collection, .collection-card').count(), 0);
       const intro = page.locator('dialog[data-demo-intro]');
       const enter = intro.getByRole('button', { name: introCopy[lang].enter, exact: true });
       await trigger.waitFor();
@@ -290,13 +291,12 @@ for (const lang of Object.keys(translations)) {
       await intro.waitFor({ state: 'hidden' });
       assert.ok(await trigger.evaluate(node => node === document.activeElement));
 
-      await collection.click();
+      await trigger.click();
       await checkIntro();
       await page.keyboard.press('Escape');
       await intro.waitFor({ state: 'hidden' });
-      assert.ok(await collection.evaluate(node => node === document.activeElement));
+      assert.ok(await trigger.evaluate(node => node === document.activeElement));
 
-      // Cancelling the collection request must not leave a product queued for the next ordinary entry.
       await trigger.press('Enter');
       await checkIntro();
       await enter.press('Enter');
@@ -392,18 +392,17 @@ for (const lang of Object.keys(translations)) {
         await assertNoPageScroll(page, pageScroll);
         assert.equal(page.url(), demoURL);
 
-        // Also enter from outside the viewer when the scene is closed.
         assert.equal(await page.locator('[data-close]').count(), 0);
         await page.locator('[data-area]').press('Escape');
         await page.locator('[data-panel]').waitFor({ state: 'hidden' });
         assert.equal(await page.locator('[data-product-link]').count(), 0);
-        await page.locator('.collection-card').click();
+        await page.locator('[data-open]').click();
         const intro = page.locator('dialog[data-demo-intro]:modal');
         await intro.waitFor();
         assert.equal(await page.locator('#virtualshop-krpano').count(), 0);
         await intro.locator('[data-enter-demo]').click();
         await page.locator('[data-tools]').waitFor({ timeout: 35_000 });
-        await projection(page, true);
+        assert.equal(await page.locator('#virtualshop-krpano').evaluate(player => player.get('hotspot[coat_card].visible')), false);
         assert.equal(page.url(), demoURL);
       } finally {
         await page.close();
@@ -424,15 +423,12 @@ for (const lang of Object.keys(translations)) {
       await page.waitForURL(productURL);
       assert.match(await productInfo.innerText(), productNotice[lang]);
 
-      await page.goto(demoURL);
-      assert.equal(await page.locator('[data-product-link]').count(), 0);
-      const entry = page.locator('.collection-card');
-      assert.equal(await entry.evaluate(node => node.href), productURL);
-      await entry.click();
-      await page.waitForURL(productURL);
       assert.match(await page.getByRole('heading', { level: 1 }).innerText(), /Single Blade Wool Coat/);
       assert.match(await page.locator('main').innerText(), /WCOAT030/);
       await checkGallery(page.locator('main'), lang);
+      await page.locator('.back-link').click();
+      await page.waitForURL(demoURL);
+      assert.equal(await page.locator('#collection, .collection-card').count(), 0);
     } finally {
       await page.close();
     }

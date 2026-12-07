@@ -1,5 +1,5 @@
 ---
-import type { Language } from '../lib/site';
+import { content, type Language } from '../lib/site';
 import CoatDetails from './CoatDetails.astro';
 
 interface Props { lang: Language }
@@ -13,7 +13,7 @@ const copy = {
     introScope: 'La visite à 360° et les fiches produits illustrent une petite partie de ce que Virtualshop.me permet de créer pour votre boutique.',
     enter: 'Entrer dans la boutique', closeIntro: 'Fermer la présentation', detail: 'Voir le manteau',
     dismiss: 'Fermer la fiche du manteau', closeProduct: 'Fermer la fiche produit', product: 'Fiche produit', reference: 'Référence',
-    loading: 'Ouverture de la visite…', failed: 'La visite ne s’est pas chargée. Vous pouvez réessayer ou consulter la collection ci-dessous.',
+    loading: 'Ouverture de la visite…', failed: 'La visite ne s’est pas chargée. Vous pouvez réessayer.',
     help: 'Faites glisser la vue pour regarder autour de vous. Zoomez avec la molette ou en écartant et en pinçant deux doigts. Les chevrons au sol vous font avancer. Touchez un repère + pour voir l’article.',
     location: 'Catégorie d’article', chooseCategory: 'Aller à un rayon',
     guideStart: 'Visite guidée', guideStop: 'Arrêter la visite',
@@ -30,7 +30,7 @@ const copy = {
     introScope: 'The 360° tour and product cards show a small part of what you can create for your store with Virtualshop.me.',
     enter: 'Enter the boutique', closeIntro: 'Close introduction', detail: 'View coat',
     dismiss: 'Close coat details', closeProduct: 'Close product details', product: 'Product details', reference: 'Style reference',
-    loading: 'Opening the tour…', failed: 'The tour could not load. Try again or browse the collection below.',
+    loading: 'Opening the tour…', failed: 'The tour could not load. Please try again.',
     help: 'Drag to look around. Use the mouse wheel or pinch with two fingers to zoom. Select a floor chevron to move through the shop, or a + marker to view a product.',
     location: 'Shop by category', chooseCategory: 'Go to a department',
     guideStart: 'Guided tour', guideStop: 'Stop tour',
@@ -47,7 +47,7 @@ const copy = {
     introScope: '360°ツアーと商品紹介は、Virtualshop.meでお客様の店舗向けに実現できることのごく一部です。',
     enter: 'ブティックに入る', closeIntro: '案内を閉じる', detail: 'コートを見る',
     dismiss: 'コートの商品詳細を閉じる', closeProduct: '商品詳細を閉じる', product: '商品詳細', reference: '品番',
-    loading: 'ツアーを開いています…', failed: 'ツアーを読み込めませんでした。もう一度お試しいただくか、下のコレクションをご覧ください。',
+    loading: 'ツアーを開いています…', failed: 'ツアーを読み込めませんでした。もう一度お試しください。',
     help: 'ドラッグして店内を見回せます。マウスホイールを回すか、2本の指を広げたり閉じたりすると拡大・縮小できます。床の矢印を選ぶと移動し、＋マークを選ぶと商品の詳細が開きます。',
     location: '商品カテゴリー', chooseCategory: '売り場へ移動',
     guideStart: 'ガイドツアー', guideStop: 'ツアーを停止',
@@ -100,7 +100,10 @@ const destinations = [
       <section class="scene-coat catalog-card" role="dialog" id="catalog-dialog" aria-labelledby="catalog-product-name">
         <div class="product-brand"><img src="/media/virtualshop-logo.webp" alt="Virtualshop.me" width="650" height="144" /></div>
         <div class="coat-scroll catalog-scroll">
-          <img class="catalog-photo" data-product-image alt="" lang="en" draggable="false" />
+          <div class="catalog-image">
+            <img class="catalog-photo" data-product-image alt="" lang="en" draggable="false" />
+            <button type="button" data-photo-expand aria-expanded="false" aria-label={content[lang].product.enlargePhoto} title={content[lang].product.enlargePhoto}></button>
+          </div>
           <div class="catalog-copy">
             <p class="eyebrow">{t.product}</p>
             <h2 id="catalog-product-name" data-product-name lang="en"></h2>
@@ -118,6 +121,12 @@ const destinations = [
       <button class="tour-walk" type="button" data-walk>
         <img data-walk-arrow src="/tour/walk-chevron.svg" width="52" height="45" alt="" draggable="false" />
         <span data-walk-label aria-hidden="true"></span>
+      </button>
+    </template>
+    <template data-photo-template>
+      <button type="button" class="enlarged-photo" data-photo-collapse aria-label={content[lang].product.reducePhoto} title={content[lang].product.reducePhoto}>
+        <img alt="" draggable="false" />
+        <span class="photo-back" aria-hidden="true"><span class="command-icon icon-close"></span></span>
       </button>
     </template>
     <template data-card-template>
@@ -221,6 +230,25 @@ const destinations = [
   .pin-glyph { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 2px solid white; background: var(--violet); color: white; transform: scale(var(--product-glyph-scale, 1)); }
   .catalog-scroll { display: grid; grid-template-columns: 44% minmax(0, 1fr); align-items: start; gap: 12px; padding: 12px; }
   .catalog-photo { width: 100%; height: clamp(60px, calc(100cqh - 118px), 180px); object-fit: contain; object-position: center; background: var(--product-surface); border-radius: 8px; }
+  .catalog-image { position: relative; }
+  .tour .scene-coat :global([data-photo-expand]) {
+    position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 8px;
+    background: transparent; cursor: zoom-in;
+  }
+  .scene-coat :global([data-photo-expand])::after {
+    content: ''; position: absolute; right: 4px; bottom: 4px; width: 24px; height: 24px;
+    border-radius: 50%; background: var(--paper) url('/media/plus.svg') center / 16px no-repeat;
+  }
+  .scene-coat:has(> [data-photo-collapse]) > :not([data-photo-collapse]) { visibility: hidden; }
+  .tour .enlarged-photo {
+    position: absolute; inset: 0; width: 100%; height: 100%; padding: 8px;
+    border: 0; border-radius: inherit; background: var(--product-surface); cursor: zoom-out;
+  }
+  .enlarged-photo > img { width: 100%; height: 100%; object-fit: contain; }
+  .photo-back {
+    position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; display: grid;
+    place-items: center; border-radius: 50%; background: var(--night); color: var(--cyan);
+  }
   .catalog-copy { padding: 0 0 4px; overflow-wrap: anywhere; color: var(--body); font-size: 14px; line-height: 1.4; }
   .catalog-copy h2, .scene-coat :global(.product-info h2) { color: var(--ink); font-family: var(--product-font); }
   .catalog-copy h2 { margin: 4px 0 8px; font-size: 26px; font-weight: 400; line-height: 1.08; letter-spacing: -.035em; }

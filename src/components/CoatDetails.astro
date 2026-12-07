@@ -26,6 +26,7 @@ const Heading = inDialog ? 'h2' : 'h1';
         <figure class={`gallery-photo photo-${i}`}>
           <img src={src} width="900" height="900" alt={`${coat.name} · ${t.views[i]}`} loading={!inDialog && i === 0 ? 'eager' : 'lazy'} />
           <figcaption>{t.views[i]}</figcaption>
+          {inDialog && <button type="button" data-photo-expand aria-expanded="false" aria-label={`${t.enlargePhoto} · ${t.views[i]}`} title={t.enlargePhoto}></button>}
         </figure>
       ))}
     </div>

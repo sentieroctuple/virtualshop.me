@@ -51,11 +51,12 @@ export const content = {
     },
     demo: {
       kicker: 'Studio demonstration', title: 'The virtual boutique.', lead: 'Follow the floor arrows from the handbags to the footwear lounge. Select the + on a garment, bag or pair of shoes to open its product card.',
-      gallery: 'The collection', card: 'View product details', back: 'Back to the boutique',
+      back: 'Back to the boutique',
     },
     product: {
       kicker: 'Demo collection / Womenswear', lead: 'Made from a traceable wool blend in classic brown, this tailored coat has a relaxed fit and a Single Blade design.',
       reference: 'Style reference', views: ['Front view', 'Side view', 'Back view'], gallery: 'Product photographs',
+      enlargePhoto: 'Enlarge photo', reducePhoto: 'Back to product details',
       demo: 'This coat is a fictional item created for the demo. Any resemblance to a real product is purely coincidental.', link: 'View at the retailer',
     },
     contact: { kicker: 'Contact the studio', title: 'Let’s discuss your space.', lead: 'A boutique, a showroom or a temporary exhibition. Tell us what you would like visitors to see and do.' },
@@ -90,11 +91,12 @@ export const content = {
     },
     demo: {
       kicker: 'Démonstration du studio', title: 'La boutique virtuelle.', lead: 'Suivez les flèches au sol, de la maroquinerie au salon des chaussures. Touchez le + sur un vêtement, un sac ou une paire de chaussures pour ouvrir sa fiche.',
-      gallery: 'La collection', card: 'Ouvrir la fiche produit', back: 'Retour à la boutique',
+      back: 'Retour à la boutique',
     },
     product: {
       kicker: 'Collection démo / Mode femme', lead: 'Ce manteau brun de coupe tailleur est confectionné dans un mélange de laine traçable. Il présente une coupe décontractée et le dessin caractéristique du modèle Single Blade.',
       reference: 'Référence', views: ['Vue de face', 'Vue de profil', 'Vue de dos'], gallery: 'Photographies du produit',
+      enlargePhoto: 'Agrandir la photo', reducePhoto: 'Revenir à la fiche produit',
       demo: 'Ce manteau est un article fictif créé pour la démonstration. Toute ressemblance avec un produit réel est purement fortuite.', link: 'Voir chez le marchand',
     },
     contact: { kicker: 'Contacter le studio', title: 'Parlons de votre espace.', lead: 'Boutique, showroom ou exposition éphémère… Que souhaitez-vous faire découvrir à vos visiteurs ?' },
@@ -129,11 +131,12 @@ export const content = {
     },
     demo: {
       kicker: 'スタジオの制作例', title: 'バーチャルブティック', lead: '床の矢印をたどって、バッグ売り場からシューズラウンジまで店内を巡れます。服やバッグ、靴の＋マークを選ぶと、商品の詳細が開きます。',
-      gallery: 'コレクション', card: '商品詳細を見る', back: 'ブティックに戻る',
+      back: 'ブティックに戻る',
     },
     product: {
       kicker: 'デモコレクション / ウィメンズ', lead: '原料の由来をたどれるウール混素材を使った、クラシックなブラウンのテーラードコート。ゆったりとしたシルエットに、シングルブレードのデザインを合わせました。',
       reference: '品番', views: ['正面', '側面', '背面'], gallery: '商品写真',
+      enlargePhoto: '写真を拡大', reducePhoto: '商品詳細に戻る',
       demo: 'このコートはデモ用の架空の商品です。実在の商品と似ている点があっても、偶然の一致です。', link: '販売店で見る',
     },
     contact: { kicker: 'お問い合わせ', title: '空間づくりのご相談', lead: '店舗やショールーム、期間限定の展示など、訪れる方にどのような体験を届けたいか、お聞かせください。' },

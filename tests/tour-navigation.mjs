@@ -660,10 +660,11 @@ for (const [lang, width] of [['fr', 1440], ['fr', 390], ['en', 1440], ['ja', 390
       await select.selectOption('shoes');
       await waitForScene(page, categoryScenes.shoes);
       assert.equal(await page.locator('[data-product-link]').count(), 0);
-      await page.locator('.collection-card').click();
-      assert.equal(await page.locator('dialog[data-demo-intro]:modal').count(), 0, 'a running tour opens the coat directly');
+      await select.selectOption('entrance');
       await waitForScene(page, 'p01');
+      await page.locator('[data-viewer] [data-pin]').click();
       await page.locator('[data-viewer] [data-product-dialog]').waitFor();
+      assert.equal(await page.locator('dialog[data-demo-intro]:modal').count(), 0);
       assert.equal(await viewer.evaluate(element => element.get('hotspot[coat_card].visible')), true);
       assert.equal(page.url(), url);
       assert.deepEqual(httpErrors, [], 'no local resource should return an HTTP error');

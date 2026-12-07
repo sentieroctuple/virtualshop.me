@@ -1,8 +1,7 @@
 ---
-import ActionArrow from '../../components/ActionArrow.astro';
 import Shell from '../../components/Shell.astro';
 import Tour from '../../components/Tour.astro';
-import { coat, content, languages, url, type Language } from '../../lib/site';
+import { content, languages, type Language } from '../../lib/site';
 export const getStaticPaths = () => languages.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Language;
 const t = content[lang];
@@ -11,11 +10,5 @@ const t = content[lang];
   <div class="wrap demo-page">
     <header class="section-heading"><p class="eyebrow studio-label">{t.demo.kicker}</p><h1>{t.demo.title}</h1><p class="lead">{t.demo.lead}</p></header>
     <Tour lang={lang} />
-    <section class="collection" id="collection"><h2>{t.demo.gallery}</h2>
-      <a class="collection-card" href={url(lang,'product')} aria-controls="coat-dialog">
-        <img src={coat.views[0]} alt={`${coat.name} · ${t.product.views[0]}`} width="900" height="900" loading="lazy" />
-        <div><p class="eyebrow">{coat.reference}</p><h3>{coat.name}</h3><span class="text-link">{t.demo.card}<ActionArrow /></span></div>
-      </a>
-    </section>
   </div>
 </Shell>

@@ -255,6 +255,51 @@ for (const [lang, width, height] of [['fr', 1440, 900], ['ja', 390, 844], ['en',
   });
 }
 
+for (const [width, lang] of [[390, 'ja'], [1440, 'fr']]) {
+  test(`the selected product photo enlarges inside its hotspot and returns to the same view at ${width}px`, async () => {
+    const touch = width < 500;
+    const page = await browser.newPage({ viewport: { width, height: 840 }, hasTouch: touch, reducedMotion: 'reduce' });
+    try {
+      const manifest = await readManifest(lang);
+      const entries = markerList(manifest, 'p01');
+      await openTour(page, lang);
+      await selectScene(page, 'p01', entries);
+      const catalogueItem = entries.find(entry => !entry.coat);
+      assert.ok(catalogueItem);
+      for (const refid of ['WCOAT030', catalogueItem.refid]) {
+        await page.locator('[data-product-select]').selectOption(refid);
+        const card = page.locator('[data-viewer] .scene-coat:visible');
+        await card.locator('[data-product-close]').waitFor();
+        if (refid === 'WCOAT030') await card.locator('.gallery-options .option-1').click();
+        const photo = card.locator('[data-photo-expand]:visible');
+        const originalImage = await photo.evaluate(button => button.parentElement.querySelector('img').src);
+        const original = await photo.boundingBox();
+        const camera = () => page.locator('#virtualshop-krpano').evaluate(kr =>
+          ['xml.scene', 'view.hlookat', 'view.vlookat', 'view.fov'].map(key => kr.get(key)));
+        const originalCamera = await camera();
+        if (touch) await photo.tap();
+        else await photo.press('Enter');
+        const enlarged = card.locator('[data-photo-collapse]');
+        await enlarged.waitFor();
+        assert.equal(await enlarged.locator('img').evaluate(async img => { await img.decode(); return img.src; }), originalImage);
+        const large = await enlarged.boundingBox();
+        const area = await page.locator('[data-area]').boundingBox();
+        assert.ok(large.width > original.width * 1.5 && large.height > original.height * 1.5);
+        assert.ok(large.x >= area.x - 2 && large.y >= area.y - 2 && large.x + large.width <= area.x + area.width + 2 &&
+          large.y + large.height <= area.y + area.height + 2, 'enlarged photo fits the panorama');
+        if (touch) await enlarged.tap();
+        else await page.keyboard.press('Escape');
+        await enlarged.waitFor({ state: 'detached' });
+        assert.ok(await photo.evaluate(button => button === document.activeElement));
+        assert.equal(await photo.evaluate(button => button.parentElement.querySelector('img').src), originalImage);
+        assert.equal(await page.locator('[data-product-select]').inputValue(), refid);
+        assert.deepEqual(await camera(), originalCamera, 'enlarging a photo does not zoom or rotate the panorama');
+        await card.locator('[data-product-close]').click();
+      }
+    } finally { await page.close(); }
+  });
+}
+
 test('the accessible product selector lists each reference once and opens the nearest placement', async () => {
   const manifest = await readManifest('fr');
   const scenes = Object.entries(manifest.scenes);

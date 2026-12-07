@@ -126,6 +126,7 @@ export function installTour(root: HTMLElement) {
   const pinTemplate = root.querySelector<HTMLTemplateElement>('[data-pin-template]')!;
   const cardTemplate = root.querySelector<HTMLTemplateElement>('[data-card-template]')!;
   const catalogTemplate = root.querySelector<HTMLTemplateElement>('[data-catalog-card-template]')!;
+  const photoTemplate = root.querySelector<HTMLTemplateElement>('[data-photo-template]')!;
   const walkTemplate = root.querySelector<HTMLTemplateElement>('[data-walk-template]')!;
   const location = root.querySelector<HTMLElement>('[data-location]')!;
   const categorySelect = root.querySelector<HTMLSelectElement>('[data-category-select]')!;
@@ -147,8 +148,7 @@ export function installTour(root: HTMLElement) {
   const selectedItems = new Set<string>();
   let activeCard: SceneHotspot | undefined;
   let activeMarker: ProductMarker | undefined;
-  let introTrigger: HTMLButtonElement | HTMLAnchorElement = open;
-  let openingFromLink: HTMLAnchorElement | undefined;
+  let photoTrigger: HTMLButtonElement | undefined;
   const initialFov = 80;
   let referenceFov = initialFov;
   let readyScene = '';
@@ -206,6 +206,7 @@ export function installTour(root: HTMLElement) {
     cancelCameraMove();
     cameFrom = walking ? readyScene : '';
     loadingScene = name;
+    closePhoto();
     if (activeCard) activeCard.visible = false;
     activeCard = undefined;
     activeMarker = undefined;
@@ -510,19 +511,22 @@ export function installTour(root: HTMLElement) {
     requestAnimationFrame(orientWalkArrows);
     location.hidden = help.hidden = tools.hidden = false;
     status.textContent = '';
-    if (openingFromLink) {
-      if (current !== coatScene) goToScene(coatScene);
-      else {
-        showProduct(openingFromLink);
-        openingFromLink = undefined;
-      }
-    }
   }
 
   function sizeCard() {
     if (!viewer || !area.clientHeight) return;
     const card = activeCard;
     if (!card) return;
+    if (photoTrigger) {
+      const width = Math.min(680, area.clientWidth - 24);
+      const height = Math.min(580, area.clientHeight - 32);
+      const anchor = viewer.spheretoscreen(card.ath, card.atv);
+      Object.assign(card, {
+        width, height, edge: 'center', scale: 1,
+        ox: area.clientWidth / 2 - anchor.x, oy: area.clientHeight / 2 - anchor.y,
+      });
+      return;
+    }
     const compact = area.clientWidth < 560;
     card.width = Math.min(compact ? 280 : 460, area.clientWidth - 24);
     card.height = Math.min(compact ? 240 : 280, Math.floor(area.clientHeight / 2) - 36);
@@ -536,7 +540,7 @@ export function installTour(root: HTMLElement) {
   }
 
   function scaleCard() {
-    if (!activeCard || !viewer) return;
+    if (!activeCard || !viewer || photoTrigger) return;
     activeCard.scale = Math.tan(referenceFov * Math.PI / 360) / Math.tan(viewer.view.fov * Math.PI / 360);
   }
 
@@ -548,8 +552,34 @@ export function installTour(root: HTMLElement) {
     button.textContent = (selected ? button.dataset.selectionOn : button.dataset.selectionOff) || '';
   }
 
-  function showProduct(trigger: HTMLElement, marker = productMarkers.get('coat_pin'), onShown?: () => void) {
+  function openPhoto(trigger: HTMLButtonElement) {
+    const sheet = trigger.closest<HTMLElement>('.scene-coat');
+    const image = trigger.parentElement?.querySelector('img');
+    if (!sheet || !image || !activeCard?.visible || !activeCard.sprite?.contains(sheet) || photoTrigger) return;
+    const enlarged = photoTemplate.content.firstElementChild!.cloneNode(true) as HTMLButtonElement;
+    const fullImage = enlarged.querySelector('img')!;
+    fullImage.src = image.currentSrc || image.src;
+    fullImage.alt = image.alt;
+    photoTrigger = trigger;
+    trigger.setAttribute('aria-expanded', 'true');
+    sheet.append(enlarged);
+    sizeCard();
+    enlarged.focus({ preventScroll: true });
+  }
+
+  function closePhoto(restoreFocus = false) {
+    if (!photoTrigger) return;
+    const trigger = photoTrigger;
+    photoTrigger = undefined;
+    trigger.closest('.scene-coat')?.querySelector('[data-photo-collapse]')?.remove();
+    trigger.setAttribute('aria-expanded', 'false');
+    sizeCard();
+    if (restoreFocus) trigger.focus({ preventScroll: true });
+  }
+
+  function showProduct(trigger: HTMLElement, marker: ProductMarker | undefined, onShown?: () => void) {
     if (!viewer || loadingScene || !marker || (trigger instanceof HTMLButtonElement && productTrigger === trigger && activeCard)) return;
+    closePhoto();
     const original = marker.spot.name === 'coat_pin';
     const name = original ? 'coat_card' : 'product_card_' + readyScene;
     let card = viewer.get(`hotspot[${name}]`);
@@ -575,7 +605,7 @@ export function installTour(root: HTMLElement) {
     productTrigger = trigger;
     productSelect.value = marker.refid;
     categorySelect.value = '';
-    if (trigger instanceof HTMLAnchorElement || trigger === productSelect) {
+    if (trigger === productSelect) {
       area.scrollIntoView({ block: 'center', behavior: 'instant' });
     }
     referenceFov = Math.max(viewer.view.fovmin, Math.min(viewer.view.fov, area.clientWidth < 560 ? 60 : 50));
@@ -597,6 +627,7 @@ export function installTour(root: HTMLElement) {
 
   function hideProduct(restoreFocus = true) {
     if (!activeCard) return;
+    closePhoto();
     cancelCameraMove();
     activeCard.visible = false;
     activeCard = undefined;
@@ -727,14 +758,9 @@ export function installTour(root: HTMLElement) {
         event.target.matches('button, a[href], input, select')) stopGuide();
   });
 
-  function presentIntro(trigger: HTMLButtonElement | HTMLAnchorElement) {
-    if (intro.open) return;
-    introTrigger = trigger;
-    intro.showModal();
-  }
   function dismissIntro() {
     intro.close();
-    introTrigger.focus({ preventScroll: true });
+    open.focus({ preventScroll: true });
   }
   intro.addEventListener('cancel', event => {
     event.preventDefault();
@@ -743,30 +769,15 @@ export function installTour(root: HTMLElement) {
   dismiss.addEventListener('click', dismissIntro);
   enter.addEventListener('click', () => {
     if (!intro.open) return;
-    openingFromLink = introTrigger instanceof HTMLAnchorElement ? introTrigger : undefined;
     intro.close();
     void start();
   });
-  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[aria-controls="coat-dialog"]')) {
-    link.setAttribute('aria-haspopup', 'dialog');
-    link.addEventListener('click', event => {
-      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      stopGuide();
-      if (panel.hidden) {
-        presentIntro(link);
-        return;
-      }
-      if (viewer && !loadingScene && readyScene === coatScene) showProduct(link);
-      else {
-        openingFromLink = link;
-        if (viewer && !loadingScene) goToScene(coatScene);
-      }
-    });
-  }
   target.addEventListener('click', event => {
     if (!(event.target instanceof Element)) return;
     stopGuide();
+    const photo = event.target.closest<HTMLButtonElement>('[data-photo-expand]');
+    if (photo) { openPhoto(photo); return; }
+    if (event.target.closest('[data-photo-collapse]')) { closePhoto(true); return; }
     const selectItem = event.target.closest<HTMLButtonElement>('[data-select-item]');
     if (selectItem && activeMarker && activeCard?.visible && activeCard.sprite?.contains(selectItem)) {
       const { refid } = activeMarker;
@@ -784,10 +795,10 @@ export function installTour(root: HTMLElement) {
 
   function stop(message = '') {
     stopGuide();
+    closePhoto();
     cancelCameraMove();
     session++;
     window.clearTimeout(timer);
-    openingFromLink = undefined;
     productTrigger = undefined;
     activeCard = undefined;
     activeMarker = undefined;
@@ -814,9 +825,7 @@ export function installTour(root: HTMLElement) {
   }
 
   function failLoad() {
-    const fallback = openingFromLink;
     stop(root.dataset.failure);
-    if (fallback) window.location.assign(fallback.href);
   }
 
   async function start() {
@@ -831,7 +840,6 @@ export function installTour(root: HTMLElement) {
     status.textContent = root.dataset.loading || '';
     timer = window.setTimeout(failed, 25000);
     try {
-      // A disabled or unavailable GPU should immediately expose the illustrated product path.
       const graphics = document.createElement('canvas').getContext('webgl');
       if (!graphics) { failed(); return; }
       graphics.getExtension('WEBGL_lose_context')?.loseContext();
@@ -922,7 +930,8 @@ export function installTour(root: HTMLElement) {
     if (event.key !== 'Escape' || panel.hidden || !(event.target instanceof Node)) return;
     if (!panel.contains(event.target) && !(activeCard && (event.target === productTrigger || root.contains(event.target)))) return;
     event.preventDefault();
-    if (guide) { stopGuide(); hideProduct(false); }
+    if (photoTrigger) closePhoto(true);
+    else if (guide) { stopGuide(); hideProduct(false); }
     else if (activeCard) hideProduct();
     else stop();
   }, true);
@@ -930,6 +939,6 @@ export function installTour(root: HTMLElement) {
     const button = event.target instanceof Element && event.target.closest<HTMLButtonElement>('button');
     if (button) move(button.dataset.command);
   });
-  open.addEventListener('click', () => presentIntro(open));
+  open.addEventListener('click', () => intro.showModal());
   open.hidden = false;
 }
