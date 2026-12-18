@@ -303,7 +303,7 @@ export function installTour(root: HTMLElement) {
     // get first choice of the available label positions as the camera turns.
     const frame = area.getBoundingClientRect();
     const brand = viewer.get('layer[store_brand]')?.sprite;
-    const controls = [tools, ...area.querySelectorAll<HTMLElement>('.shop-map, .shop-dock')];
+    const controls = [tools, ...area.querySelectorAll<HTMLElement>('.shop-map, .shop-dock, [data-fullscreen], [data-store-menu]')];
     if (brand) controls.push(brand);
     if (!guideButton.hidden) controls.push(guideButton);
     const occupied = controls.map(control => {
@@ -549,8 +549,10 @@ export function installTour(root: HTMLElement) {
       return;
     }
     const compact = area.clientWidth < 560;
-    card.width = Math.min(compact ? 280 : 460, area.clientWidth - 24);
-    card.height = Math.min(compact ? 240 : 280, Math.floor(area.clientHeight / 2) - 36);
+    // Leave the map beside the card, or above it on portrait phones.
+    const mapAbove = area.clientWidth < 480 && area.clientHeight >= 416;
+    card.width = compact ? Math.min(280, area.clientWidth - 24) : Math.min(460, area.clientWidth - 260);
+    card.height = Math.min(compact ? 240 : 280, Math.floor(area.clientHeight / 2) - (mapAbove ? 94 : 36));
     card.edge = 'bottom';
     card.ox = 0;
     card.oy = -26;
@@ -671,7 +673,11 @@ export function installTour(root: HTMLElement) {
     guide = undefined;
     cancelCameraMove();
     if (activeCard && !activeCard.visible) hideProduct(false);
+    const returnFocus = document.activeElement === guideButton;
     guideButton.setAttribute('aria-pressed', 'false');
+    if (returnFocus && !guideButton.getClientRects().length) {
+      area.querySelector<HTMLButtonElement>('[data-store-menu]')?.focus({ preventScroll: true });
+    }
     // Keep keyboard focus when the visitor stops between two panoramas.
     guideButton.setAttribute('aria-disabled', String(!!loadingScene));
     guideLabel.textContent = guideButton.dataset.startLabel!;
@@ -775,7 +781,7 @@ export function installTour(root: HTMLElement) {
   });
   root.addEventListener('focusin', event => {
     // Let visitors explore a product or the controls at their own pace with the keyboard.
-    if (guide && event.target instanceof HTMLElement && event.target !== guideButton &&
+    if (guide && event.target instanceof HTMLElement && event.target !== guideButton && !event.target.hasAttribute('data-fullscreen') &&
         event.target.matches('button, a[href], input, select')) stopGuide();
   });
 

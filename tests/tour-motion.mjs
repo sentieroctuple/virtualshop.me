@@ -16,7 +16,7 @@ async function openTour(width, reducedMotion) {
   await page.goto(new URL('/fr/demo/', preview).href);
   await page.locator('[data-open]').click();
   await page.locator('[data-viewer] dialog[data-demo-intro][open] [data-enter-demo]').click();
-  await page.locator('.shop-dock').waitFor({ timeout: 35_000 });
+  await page.locator('.shop-map').waitFor({ timeout: 35_000 });
   await page.locator('[data-product-select]').waitFor({ timeout: 35_000 });
   await page.locator('[data-area]').evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
   return page;

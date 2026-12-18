@@ -7,6 +7,7 @@ const preview = process.env.TOUR_PREVIEW_URL || 'http://127.0.0.1:8788';
 const route = ['p01', 'p03', 'p05', 'p06', 'p04', 'p11', 'p12', 'p13', 'p08', 'p01'];
 const stops = [['p06', 'HBAG007'], ['p04', 'WCOAT030'], ['p11', 'DRESS037'], ['p13', 'SHOES033']];
 const guide = '[data-guide-toggle]';
+const menu = '[data-viewer] [data-store-menu]';
 let browser;
 
 before(async () => {
@@ -27,6 +28,14 @@ async function openTour(page, lang) {
       document.querySelector('[data-product-select]').options.length > 1;
   }, null, { timeout: 35_000 });
   const button = page.locator('[data-viewer] ' + guide);
+  if (page.viewportSize().width <= 520) {
+    const toggle = page.locator(menu);
+    await toggle.waitFor();
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+    assert.ok(await button.isHidden());
+    await toggle.tap();
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+  }
   await button.waitFor({ state: 'visible' });
   await button.scrollIntoViewIfNeeded();
   assert.equal(await button.getAttribute('aria-pressed'), 'false');
@@ -37,6 +46,21 @@ async function openTour(page, lang) {
       el.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
   }), 'the labelled start button is visible, within the viewport and directly operable');
   return button;
+}
+
+async function checkMobileStop(page, button) {
+  await page.locator(menu).waitFor({ state: 'hidden' });
+  assert.ok(await button.evaluate(el => {
+    const r = el.getBoundingClientRect();
+    return el === document.activeElement && r.width > 0 && r.height >= 44 &&
+      el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+  }), 'the focused stop button is directly operable without reopening the menu');
+}
+
+async function checkMobileRestart(page, button) {
+  await page.locator(menu + ':focus').waitFor();
+  assert.equal(await page.locator(menu).getAttribute('aria-expanded'), 'false');
+  assert.ok(await button.isHidden(), 'the guide returned to the mobile menu');
 }
 
 // Observe the actual krpano camera and the displayed cards, without controlling its timers.
@@ -93,6 +117,7 @@ for (const [width, height, lang, reducedMotion] of [[1440, 900, 'fr', 'no-prefer
       await page.keyboard.press('Enter');
       assert.equal(await button.getAttribute('aria-pressed'), 'true');
       assert.ok(await button.evaluate(el => el.textContent.trim() === el.dataset.stopLabel));
+      if (width <= 520) await checkMobileStop(page, button);
       for (const [index, [scene, ref]] of stops.entries()) {
         const card = await waitForCard(page, index);
         assert.equal(card.scene, scene);
@@ -128,7 +153,13 @@ for (const [width, height, lang, reducedMotion] of [[1440, 900, 'fr', 'no-prefer
           Math.abs(kr.get('view.vlookat') - 7) < .2 && Math.abs(kr.get('view.fov') - 80) < .2;
       }, null, { timeout: 35_000 });
       assert.equal(await page.locator('[data-viewer] [role="dialog"]:visible').count(), 0);
-      assert.ok(await button.evaluate(el => el === document.activeElement), 'the visitor can restart with the keyboard');
+      if (width <= 520) {
+        await checkMobileRestart(page, button);
+        await page.keyboard.press('Enter');
+        await button.waitFor();
+      } else {
+        assert.ok(await button.evaluate(el => el === document.activeElement), 'the visitor can restart with the keyboard');
+      }
       assert.ok(await button.evaluate(el => el.textContent.trim() === el.dataset.startLabel));
       const trace = await page.evaluate(() => window.guidedTourTrace);
       assert.deepEqual(trace.scenes, route);
@@ -149,15 +180,17 @@ test('the guide can stop, restart from another section, and yield immediately to
     await button.focus();
     await page.keyboard.press('Space');
     await waitForCard(page, 0);
-    await button.focus();
+    await checkMobileStop(page, button);
     await page.keyboard.press('Enter');
     assert.equal(await button.getAttribute('aria-pressed'), 'false');
+    await checkMobileRestart(page, button);
     await page.locator('[data-category-select]').selectOption('shoes');
     await page.waitForFunction(() => document.getElementById('virtualshop-krpano').get('xml.scene') === 'p13' &&
       !document.querySelector('[data-category-select]').disabled);
     await new Promise(resolve => setTimeout(resolve, 6500));
     assert.equal(await page.locator('#virtualshop-krpano').evaluate(kr => kr.get('xml.scene')), 'p13');
     assert.equal(await page.evaluate(() => window.guidedTourTrace.cards.length), 1);
+    await page.locator(menu).tap();
     await button.tap();
     assert.equal(await button.getAttribute('aria-pressed'), 'true');
     assert.equal((await waitForCard(page, 1)).ref, stops[0][1]);

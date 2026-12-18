@@ -1,5 +1,6 @@
 import { translate } from './labels.mjs';
-import { renderPlan } from './floor.mjs';
+import { installMiniMap, renderPlan } from './floor.mjs';
+import { installFullscreen } from './fullscreen.mjs';
 
 const lang = document.documentElement.lang;
 const t = translate(lang);
@@ -30,6 +31,7 @@ const departments = {
   trousers: { pattern: /^WPANTS/, price: 105, scene: 'p11' },
 };
 const symbols = {
+  menu: '<path d="M3 5h18M3 12h18M3 19h18"/>',
   catalogue: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
   favorites: '<path d="M20.2 4.8a5.5 5.5 0 0 0-7.8 0l-.4.5-.5-.5a5.5 5.5 0 0 0-7.8 7.8L12 21l8.2-8.4a5.5 5.5 0 0 0 0-7.8Z"/>',
   cart: '<path d="M4 7h16l1 14H3L4 7Z M8 9V6a4 4 0 1 1 8 0v3"/>',
@@ -37,7 +39,9 @@ const symbols = {
   search: '<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',
   locate: '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
   share: '<path d="M12 15V2m-5 5 5-5 5 5M5 11H3v10h18V11h-2"/>',
-  floor: '<path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2V5Zm6-2v16m6-14v16"/>',
+  expandMap: '<path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/>',
+  fullscreen: '<path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>',
+  exitFullscreen: '<path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/>',
   back: '<path d="m10 5-7 7 7 7M3 12h18"/>',
   next: '<path d="m14 5 7 7-7 7M21 12H3"/>',
   check: '<path d="m4 12 5 5L20 6"/>',
@@ -641,6 +645,53 @@ function openSharedProduct() {
   }
 }
 
+// The same buttons form a disclosure on phones and the fixed toolbar elsewhere.
+function installMenu(controls) {
+  const button = document.createElement('button');
+  const links = document.createElement('div');
+  links.id = 'store-links';
+  links.append(dock, guide);
+  button.type = 'button';
+  button.dataset.storeMenu = '';
+  button.setAttribute('aria-controls', links.id);
+  controls.append(button, links);
+
+  const controller = new AbortController();
+  const options = { signal: controller.signal, capture: true };
+  const phone = matchMedia('(max-width: 520px)');
+  const isOpen = () => button.getAttribute('aria-expanded') === 'true';
+  function setOpen(open) {
+    button.setAttribute('aria-expanded', String(open));
+    button.innerHTML = open ? icon('close') + t.close : icon('menu') + t.menu;
+  }
+  function closeOutside(event) {
+    if (isOpen() && !links.contains(event.target) && !button.contains(event.target)) setOpen(false);
+  }
+  setOpen(false);
+  button.addEventListener('click', () => setOpen(!isOpen()));
+  links.addEventListener('click', event => {
+    if (!isOpen() || !event.target.closest('button')) return;
+    setOpen(false);
+    // A sheet opened from the menu should return to its visible trigger.
+    if (dock.contains(event.target)) button.focus({ preventScroll: true });
+  });
+  document.addEventListener('pointerdown', closeOutside, options);
+  document.addEventListener('focusin', closeOutside, options);
+  window.addEventListener('keydown', event => {
+    if (isOpen() && event.key === 'Escape') {
+      event.preventDefault();
+      setOpen(false);
+      button.focus({ preventScroll: true });
+    }
+  }, options);
+  phone.addEventListener('change', () => setOpen(false), options);
+  return () => {
+    controller.abort();
+    button.remove();
+    links.remove();
+  };
+}
+
 const observer = new MutationObserver(updatePreview);
 async function init(viewer, data) {
   // Share the validated, localized catalogue with the panorama hotspots.
@@ -652,8 +703,15 @@ async function init(viewer, data) {
   ]);
   if (!viewer.isConnected) return;
   dock.innerHTML = tabs();
-  controls.append(guide, tools, dock);
-  guide.insertAdjacentHTML('afterend', `<button type="button" class="shop-map" data-shop="floor" aria-label="${t.floor}">${icon('floor')}<span>${t.floor}</span></button>`);
+  controls.append(tools);
+  const removeMenu = installMenu(controls);
+  const removeMap = installMiniMap({ viewer, controls, t, icon });
+  const removeFullscreen = installFullscreen({ frame, controls, t, icon });
+  tour.addEventListener('store-reset', () => {
+    removeMenu();
+    removeMap();
+    removeFullscreen();
+  }, { once: true });
   windows.append(dialog, photo);
   windows.addEventListener('click', event => {
     if (event.target === windows) closeWindow();

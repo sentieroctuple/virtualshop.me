@@ -1,5 +1,6 @@
 const languages = ['fr', 'en', 'ja'];
 const labels = {
+  menu: ['Menu', 'Menu', 'メニュー'],
   catalogue: ['Catalogue', 'Catalogue', 'カタログ'],
   favorites: ['Favoris', 'Wishlist', 'お気に入り'],
   cart: ['Panier', 'Bag', 'カート'],
@@ -65,7 +66,9 @@ const labels = {
   simulation: ['La commande a été simulée. Aucun montant n’a été débité et aucun colis ne sera expédié.', 'Your order was simulated. You were not charged and nothing will be shipped.', '注文のシミュレーションが完了しました。請求や商品の発送はありません。'],
   continue: ['Continuer la visite', 'Continue exploring', 'ブティックに戻る'],
   demo: ['Boutique démo', 'Demo boutique', 'デモブティック'],
-  floor: ['Plan', 'Map', 'マップ'],
+  expandMap: ['Agrandir le plan', 'Expand map', 'マップを拡大'],
+  fullscreen: ['Plein écran', 'Full screen', '全画面表示'],
+  exitFullscreen: ['Quitter le plein écran', 'Exit full screen', '全画面表示を終了'],
   floorTitle: ['Plan de la boutique', 'Store map', 'フロアマップ'],
   floorImage: [
     'Vue de dessus de la boutique. Entrée en bas, sacs à gauche, vêtements au fond et chaussures à droite.',

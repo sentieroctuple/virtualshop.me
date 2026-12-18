@@ -1,3 +1,69 @@
+.shop-map {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  width: clamp(108px, min(29cqw, 32cqh), 204px);
+  aspect-ratio: 5 / 3;
+  padding: 0;
+  border: 1px solid #ffffffec;
+  border-radius: 12px;
+  box-shadow: 0 3px 16px #17142b40;
+  background: linear-gradient(145deg, #fcfbfaf5, #eeeaf3eb);
+  overflow: hidden;
+  container-type: inline-size;
+  isolation: isolate;
+}
+.shop-map:hover { background: var(--paper); }
+.shop-map > * { pointer-events: none; }
+.shop-map img { display: block; width: 100%; height: 100%; }
+/* Keep the product's close button clear on narrow screens. */
+.tour:has([data-product-marker][aria-expanded="true"]) .shop-map {
+  max-width: max(80px, 50cqw - 250px);
+}
+@container (width < 480px) and (height < 416px) {
+  .tour:has([data-product-marker][aria-expanded="true"]) .shop-map { visibility: hidden; }
+}
+.map-position, .map-expand {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  color: var(--night);
+  font-weight: 650;
+}
+.map-position { left: 7px; bottom: 4px; font-size: clamp(10px, 6cqw, 12px); }
+.map-expand { left: 5px; top: 3px; }
+.map-expand svg { width: clamp(14px, 10cqw, 18px); height: auto; }
+@container (width < 96px) {
+  .map-position, .map-expand { display: none; }
+}
+.map-point {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 3cqw;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 1px solid white;
+  border-radius: 50%;
+  background: var(--night);
+}
+.map-point:has(.map-cone) {
+  z-index: 1;
+  width: max(9px, 6cqw);
+  border-width: 2px;
+  background: var(--violet);
+  box-shadow: 0 0 0 1px #522ca6, 0 1px 5px #34205c80;
+}
+.map-cone {
+  position: absolute;
+  width: 48cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: rotate(var(--heading));
+  background: conic-gradient(from calc(var(--arc) / -2), #6524e4da, #733fffab var(--arc), transparent var(--arc));
+  mask-image: radial-gradient(closest-side, transparent 23%, black 24%, #000a 78%, transparent);
+}
+
 .shop-floor {
   position: relative;
   isolation: isolate;

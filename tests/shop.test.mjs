@@ -33,12 +33,51 @@ test('all 13 map positions lead to the corresponding panorama and keep the same 
       await plan.locator('[data-scene="' + scene + '"]').tap();
       await page.waitForFunction(name => document.getElementById('virtualshop-krpano').get('xml.scene') === name
         && !document.querySelector('[data-category-select]').disabled, scene);
+      assert.equal(await page.locator('.shop-map .map-position').textContent(), scene.toUpperCase());
+      assert.equal(await page.locator('.map-point:has(.map-cone)').getAttribute('data-scene'), scene);
       await page.tap('.shop-map');
       assert.equal(await plan.locator('[aria-current="true"]').getAttribute('data-scene'), scene);
       assert.equal(await page.evaluate(original => original.htmlelement.contains(document.querySelector('.shop-floor')), layer), true);
       assert.equal(await page.locator('.shop-stops button').count(), 5);
     }
     assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+});
+
+test('the shortest portrait layout keeps the map, product photo and menu operable across rotation', async () => {
+  const portrait = { width: 320, height: 568 };
+  const page = await browser.newPage({ viewport: portrait, hasTouch: true, reducedMotion: 'reduce' });
+  try {
+    await page.goto(origin + '/fr/demo/');
+    await page.tap('[data-open]');
+    await page.tap('[data-enter-demo]');
+    const menu = page.locator('[data-store-menu]');
+    await menu.tap();
+    await page.locator('.shop-dock').waitFor();
+    await page.setViewportSize({ width: 568, height: 320 });
+    await page.waitForSelector('[data-store-menu][aria-expanded="false"]', { state: 'attached' });
+    assert.ok(await menu.isHidden() && await page.locator('.shop-dock').isVisible());
+    await page.setViewportSize(portrait);
+    await menu.waitFor();
+    assert.ok(await page.locator('.shop-dock').isHidden());
+    await page.selectOption('[data-product-select]', 'WCOAT030');
+    const preview = page.locator('.scene-coat:visible');
+    await preview.waitFor();
+    await page.locator('[data-viewer]').scrollIntoViewIfNeeded();
+    assert.ok(await page.locator('.shop-map').isVisible());
+    assert.ok(await preview.evaluate(card => {
+      const scroller = card.querySelector('.coat-scroll').getBoundingClientRect();
+      const image = card.querySelector('.gallery-photo.photo-0 img').getBoundingClientRect();
+      const title = card.querySelector('h2').getBoundingClientRect();
+      return image.height >= 44 && image.bottom <= scroller.bottom + 1 && title.bottom <= scroller.bottom + 1;
+    }), 'the initial photo and title fit above the action row');
+    await preview.locator('[data-product-close]').tap();
+    await preview.waitFor({ state: 'hidden' });
+    await menu.tap();
+    await page.tap('.shop-dock [data-shop="favorites"]');
+    await page.waitForSelector('.shop-sheet[open][data-view="favorites"]');
   } finally {
     await page.close();
   }
@@ -96,6 +135,20 @@ for (const [lang, width, height] of [['fr',1440,930], ['ja',390,844], ['en',320,
     };
     const action = name => dialog.locator('[data-shop="' + name + '"]').first();
     const dock = name => page.locator('.shop-dock [data-shop="' + name + '"]');
+    const toggle = page.locator('[data-store-menu]');
+    const shortcuts = width <= 520 ? toggle : page.locator('.shop-dock');
+    async function openMenu() {
+      if (width > 520) return;
+      assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+      await toggle.tap();
+      await dock('catalogue').waitFor();
+      assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+    }
+    async function openFromDock(name) {
+      await openMenu();
+      await dock(name).click();
+      assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+    }
     const enter = async ({ sharedProduct = false } = {}) => {
       await page.click('[data-open]');
       await page.waitForSelector('[data-demo-intro][open]');
@@ -103,9 +156,9 @@ for (const [lang, width, height] of [['fr',1440,930], ['ja',390,844], ['en',320,
       await page.click('[data-enter-demo]');
       if (sharedProduct) {
         await action('add').waitFor();
-        assert.equal(await page.locator('.shop-dock').isVisible(), false);
+        assert.equal(await shortcuts.isVisible(), false);
       } else {
-        await page.waitForSelector('.shop-dock');
+        await shortcuts.waitFor();
       }
     };
     try {
@@ -118,17 +171,48 @@ for (const [lang, width, height] of [['fr',1440,930], ['ja',390,844], ['en',320,
       await belongs('store_controls', '.shop-dock');
       await belongs('store_controls', '[data-guide-toggle]');
       await belongs('store_controls', '[data-tools]');
-      const box = await page.locator('.shop-dock').boundingBox();
+      await belongs('store_controls', '.shop-map');
+      const mini = page.locator('.shop-map');
+      const radar = mini.locator('.map-cone');
+      const miniature = await mini.boundingBox();
+      const viewport = await page.locator('[data-viewer]').boundingBox();
+      assert.ok(miniature.y - viewport.y < 24 && viewport.x + viewport.width - miniature.x - miniature.width < 24);
+      const miniDirection = () => radar.evaluate(node => [
+        parseFloat(node.style.getPropertyValue('--heading')), parseFloat(node.style.getPropertyValue('--arc')),
+      ]);
+      const [startHeading, startArc] = await miniDirection();
+      await rotate(20);
+      assert.ok(Math.abs((await miniDirection())[0] - startHeading - 20) < .01);
+      await rotate(-20);
+      await page.locator('[data-command="in"]').click();
+      await page.waitForFunction(arc => parseFloat(document.querySelector('.map-cone').style.getPropertyValue('--arc')) < arc, startArc);
+      await page.locator('[data-command="out"]').click();
+      await page.waitForFunction(arc => Math.abs(parseFloat(document.querySelector('.map-cone').style.getPropertyValue('--arc')) - arc) < .01, startArc);
+      const box = await shortcuts.boundingBox();
       assert.ok(box.x >= 0 && box.x + box.width <= width, 'dock fits the viewport');
-      const controls = await page.locator('.store_controls > *').evaluateAll(nodes =>
-        nodes.map(node => node.getBoundingClientRect().toJSON()));
+      const controls = await page.locator('.store_controls > *, .shop-dock, [data-guide-toggle]').evaluateAll(nodes =>
+        nodes.filter(node => node.getClientRects().length).map(node => node.getBoundingClientRect().toJSON()));
       for (const [i, a] of controls.entries()) {
         for (const b of controls.slice(i + 1)) {
           assert.ok(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top,
             'controls do not overlap');
         }
       }
+      if (width <= 520) {
+        assert.equal(await page.locator('.shop-dock').isVisible(), false);
+        assert.equal(await page.locator('[data-guide-toggle]').isVisible(), false);
+        await openMenu();
+        const choices = page.locator('#store-links button');
+        assert.equal(await choices.count(), 4);
+        assert.ok(await choices.evaluateAll(buttons => buttons.every(button => {
+          const r = button.getBoundingClientRect();
+          return r.height >= 44 && button.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+        })));
+        await toggle.tap();
+        await openMenu();
+      }
       await page.click('.shop-map');
+      assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
       await belongs('store_windows', '.shop-sheet[open]');
       const plan = dialog.locator('.shop-floor');
       assert.deepEqual(await plan.locator('img').evaluate(async image => {
@@ -144,6 +228,7 @@ for (const [lang, width, height] of [['fr',1440,930], ['ja',390,844], ['en',320,
         parseFloat(node.style.getPropertyValue('--arc')),
       ]);
       const [north, arc] = await direction();
+      assert.deepEqual(await miniDirection(), [north, arc]);
       assert.ok(arc > 0 && arc < 180);
       await rotate(15);
       assert.ok(Math.abs((await direction())[0] - north - 15) < .01, 'cone follows horizontal bearing');
@@ -172,7 +257,7 @@ for (const [lang, width, height] of [['fr',1440,930], ['ja',390,844], ['en',320,
       const heading = await page.evaluate(() => document.getElementById('virtualshop-krpano').get('view.hlookat'));
       assert.ok(Math.abs((await direction())[0] - heading - 180) < .01, 'P09 zero faces the entrance');
       await action('close').click();
-      await dock('catalogue').click();
+      await openFromDock('catalogue');
       await checkFixed(dialog);
       assert.equal(await dialog.locator('.shop-card').count(), 45);
       const camera = () => page.evaluate(() => {
@@ -191,7 +276,13 @@ for (const [lang, width, height] of [['fr',1440,930], ['ja',390,844], ['en',320,
       assert.deepEqual(await camera(), cameraBeforeScroll, 'scrolling the window leaves the camera still');
       if (width < 600) await swipe(body.x + 100, body.y - 28, 100);
       else await page.keyboard.press('Escape');
-      await dock('catalogue').waitFor();
+      await shortcuts.waitFor();
+      if (width <= 520) {
+        assert.ok(await toggle.evaluate(el => el === document.activeElement));
+        // After dismissing by swipe, the restored focus should work immediately.
+        await page.keyboard.press('Enter');
+        assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+      }
       await dock('catalogue').click();
       for (const [group,count] of Object.entries({ bags:10, coats:8, dresses:9, shoes:10, tops:5, trousers:3 })) {
         await dialog.locator('[data-group="' + group + '"]').click();
@@ -207,6 +298,12 @@ for (const [lang, width, height] of [['fr',1440,930], ['ja',390,844], ['en',320,
       await action('locate').click();
       const native = page.locator('.scene-coat .card-selection:visible');
       await native.waitFor();
+      const closeProduct = page.locator('.scene-coat:visible [data-product-close]');
+      assert.ok(await closeProduct.evaluate(button => {
+        const { left, top, width, height } = button.getBoundingClientRect();
+        return [[.2, .5], [.5, .2], [.5, .5], [.8, .5], [.5, .8]].every(([x, y]) =>
+          button.contains(document.elementFromPoint(left + width * x, top + height * y)));
+      }), 'the miniature leaves the product close button accessible');
       const cardPosition = await native.boundingBox();
       await rotate(6);
       assert.ok(Math.abs((await native.boundingBox()).x - cardPosition.x) > 5, 'small preview follows the product');
@@ -229,7 +326,7 @@ for (const [lang, width, height] of [['fr',1440,930], ['ja',390,844], ['en',320,
       assert.match(await dialog.locator('.shop-summary').innerText(), /290/);
       await action('minus').click();
       await action('close').click();
-      await dock('catalogue').click();
+      await openFromDock('catalogue');
       await dialog.locator('input').fill('wcoat030');
       await action('product').click();
       await dialog.locator('[data-angle="side"]').click();
@@ -240,7 +337,7 @@ for (const [lang, width, height] of [['fr',1440,930], ['ja',390,844], ['en',320,
       await dialog.locator('[data-variant="color"][data-line="1"]').selectOption('navy');
       await page.reload();
       await enter();
-      await dock('cart').click();
+      await openFromDock('cart');
       assert.equal(await dialog.locator('[data-variant="size"][data-line="1"]').inputValue(), 'L');
       assert.equal(await dialog.locator('[data-variant="color"][data-line="1"]').inputValue(), 'navy');
       await action('remove').click();
@@ -253,6 +350,7 @@ for (const [lang, width, height] of [['fr',1440,930], ['ja',390,844], ['en',320,
       assert.equal(await dock('cart').locator('[data-count]').textContent(), '0');
       assert.equal(await dock('favorites').locator('[data-count]').textContent(), '1');
       await action('close').click();
+      await openMenu();
       await page.click('[data-guide-toggle]');
       assert.equal(await page.getAttribute('[data-guide-toggle]', 'aria-pressed'), 'true');
       await page.click('[data-guide-toggle]');
@@ -262,9 +360,9 @@ for (const [lang, width, height] of [['fr',1440,930], ['ja',390,844], ['en',320,
       await page.waitForSelector('[data-open]');
       await enter();
       assert.equal(await page.locator('.shop-map').count(), 1);
-      await dock('catalogue').click();
+      await openFromDock('catalogue');
       await page.keyboard.press('Escape');
-      await dock('catalogue').waitFor();
+      await shortcuts.waitFor();
       await page.goto(origin + '/' + lang + '/demo/#product=HBAG007');
       await action('add').waitFor();
       assert.equal(await dialog.locator('.shop-main-photo img').getAttribute('src'), '/tour/products/hbag007.webp');
@@ -272,7 +370,7 @@ for (const [lang, width, height] of [['fr',1440,930], ['ja',390,844], ['en',320,
       await enter({ sharedProduct: true });
       assert.equal(await dialog.locator('.shop-main-photo img').getAttribute('src'), '/tour/products/hbag007.webp');
       await action('close').click();
-      await dock('catalogue').waitFor();
+      await shortcuts.waitFor();
       assert.equal(await dialog.locator('.shop-main-photo img').getAttribute('src'), '/tour/products/hbag007.webp');
       assert.deepEqual(errors, []);
       assert.deepEqual(requests.filter(url => url.startsWith('http')), []);

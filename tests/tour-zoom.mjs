@@ -143,7 +143,7 @@ for (const [format, width, height] of [['desktop', 1440, 900], ['phone', 390, 84
       await page.goto(new URL('/fr/demo/', preview).href);
       await page.locator('[data-open]').click();
       await page.locator('[data-viewer] dialog[data-demo-intro][open] [data-enter-demo]').click();
-      await page.locator('.shop-dock').waitFor({ timeout: 35_000 });
+      await page.locator('.shop-map').waitFor({ timeout: 35_000 });
       await assertDefaultFov(page, 'p01');
       await page.locator('[data-viewer]').evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
       const baseline = await readCamera(page);
