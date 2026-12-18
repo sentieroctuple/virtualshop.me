@@ -1,6 +1,8 @@
 ---
 import { content, type Language } from '../lib/site';
 import CoatDetails from './CoatDetails.astro';
+import './store/shopping.css';
+import './store/floor.css';
 
 interface Props { lang: Language }
 const { lang } = Astro.props;
@@ -169,6 +171,7 @@ const destinations = [
 </section>
 <script>
   import { installTour } from './tour';
+  import './store/shopping.mjs';
   for (const element of document.querySelectorAll<HTMLElement>('[data-tour]')) installTour(element);
 </script>
 <style>
@@ -209,6 +212,37 @@ const destinations = [
   .demo-intro h2 { font-size: clamp(28px, 4.5vw, 36px); font-weight: 500; line-height: 1.1; letter-spacing: -.045em; text-wrap: balance; }
   .demo-intro h2:lang(ja) { font-weight: 600; line-height: 1.35; letter-spacing: 0; }
   .demo-intro-copy { display: grid; gap: 12px; margin: 16px 0 24px; color: var(--body); font-size: 16px; line-height: 1.5; }
+  .tour :global(.store-intro-layer) {
+    background: linear-gradient(#1c1b3399, #1c1b3399), url('/media/boutique-hero.webp') center / cover;
+    font-family: Inter, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, Arial, sans-serif;
+    white-space: normal;
+    text-align: left;
+    container-type: size;
+  }
+  :global(.store-intro-layer) .demo-intro[open] {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    gap: 14px;
+    max-height: calc(100% - 24px);
+    padding: clamp(18px, 4cqh, 28px);
+    touch-action: pan-y;
+  }
+  :global(.store-intro-layer) .demo-intro-mark { margin: 0; }
+  :global(.store-intro-layer) .demo-intro h2 { font-size: clamp(22px, 5cqh, 32px); }
+  :global(.store-intro-layer) .demo-intro-copy {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    margin: 0;
+    gap: 10px;
+    font-size: 15px;
+  }
+  :global(.store-intro-layer) .demo-enter { justify-self: start; }
+  @container (height < 360px) {
+    :global(.store-intro-layer) .demo-intro[open] { grid-template-rows: auto; }
+  }
   .demo-enter { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
   .demo-dismiss, .scene-coat .coat-dismiss { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 2px solid var(--cyan); border-radius: 50%; background: var(--night); color: var(--cyan); }
   .demo-dismiss { position: absolute; top: 12px; right: 12px; }

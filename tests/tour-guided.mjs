@@ -20,13 +20,13 @@ after(async () => { await browser?.close(); });
 async function openTour(page, lang) {
   await page.goto(new URL('/' + lang + '/demo/', preview).href);
   await page.locator('[data-open]').click();
-  await page.locator('dialog[data-demo-intro]:modal [data-enter-demo]').click();
+  await page.locator('[data-viewer] dialog[data-demo-intro][open] [data-enter-demo]').click();
   await page.waitForFunction(() => {
     const kr = document.getElementById('virtualshop-krpano');
     return kr?.get?.('xml.scene') === 'p01' && !document.querySelector('[data-category-select]').disabled &&
       document.querySelector('[data-product-select]').options.length > 1;
   }, null, { timeout: 35_000 });
-  const button = page.locator(guide);
+  const button = page.locator('[data-viewer] ' + guide);
   await button.waitFor({ state: 'visible' });
   await button.scrollIntoViewIfNeeded();
   assert.equal(await button.getAttribute('aria-pressed'), 'false');
@@ -178,7 +178,7 @@ test('the guide can stop, restart from another section, and yield immediately to
   } finally { await page.close(); }
 });
 
-test('focusing Select gives the visitor unlimited reading time and keyboard control of the product card', async () => {
+test('focusing the favorite button gives the visitor unlimited reading time and keyboard control of the product card', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, reducedMotion: 'reduce' });
   try {
     const button = await openTour(page, 'fr');
@@ -187,7 +187,7 @@ test('focusing Select gives the visitor unlimited reading time and keyboard cont
     const card = await waitForCard(page, 0);
     assert.equal(card.ref, 'HBAG007');
     const sheet = page.locator('[data-viewer] #catalog-dialog:visible');
-    const select = sheet.locator('[data-select-item]');
+    const select = sheet.locator('[data-shop="heart"]');
     assert.equal(await button.getAttribute('aria-pressed'), 'true');
     assert.equal(await select.getAttribute('aria-pressed'), 'false');
     await select.focus();

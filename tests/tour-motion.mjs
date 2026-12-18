@@ -15,7 +15,8 @@ async function openTour(width, reducedMotion) {
   page.setDefaultTimeout(10_000);
   await page.goto(new URL('/fr/demo/', preview).href);
   await page.locator('[data-open]').click();
-  await page.locator('dialog[data-demo-intro]:modal [data-enter-demo]').click();
+  await page.locator('[data-viewer] dialog[data-demo-intro][open] [data-enter-demo]').click();
+  await page.locator('.shop-dock').waitFor({ timeout: 35_000 });
   await page.locator('[data-product-select]').waitFor({ timeout: 35_000 });
   await page.locator('[data-area]').evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
   return page;
@@ -71,17 +72,20 @@ async function verifyPlacement(page, dialog, pin, width) {
   assert.ok(Math.abs(bounds.dx) < 2 && Math.abs(bounds.dy) < 2, 'the + is centered on both axes: ' + JSON.stringify(bounds));
   assert.ok(Math.abs(bounds.cardOffset) < 3 && bounds.gap >= 2, 'the card sits directly above the button with a gap');
   assert.ok(bounds.margins.every(n => n >= -1), 'the complete card fits the ' + width + 'px viewport: ' + JSON.stringify(bounds));
-  const logo = dialog.locator('img[alt="Virtualshop.me"]');
-  const visibleLogo = await logo.evaluate(async img => {
+  const visibleLogo = await dialog.evaluate(async sheet => {
+    const viewer = document.getElementById('virtualshop-krpano');
+    const fixed = viewer.get('layer[store_brand]').sprite;
+    if (!fixed.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return false;
+    const img = sheet.querySelector('img[alt="Virtualshop.me"]');
+    if (matchMedia('(max-width: 520px)').matches) return !img || getComputedStyle(img).visibility === 'hidden';
     await img.decode();
     const rect = img.getBoundingClientRect();
-    const viewer = document.getElementById('virtualshop-krpano');
-    const brand = viewer.get('layer[store_brand]').sprite.getBoundingClientRect();
+    const brand = fixed.getBoundingClientRect();
     const overlapsBrand = rect.left < brand.right && rect.right > brand.left &&
       rect.top < brand.bottom && rect.bottom > brand.top;
     return img.naturalWidth > 0 && rect.width > 0 && !overlapsBrand;
   });
-  assert.ok(visibleLogo, 'the framed product logo is visible alongside the fixed tour logo');
+  assert.ok(visibleLogo, 'the tour logo stays visible, with a separate card logo on larger screens');
 }
 
 for (const width of [320, 390, 1440]) for (const motion of ['reduce', 'no-preference']) {
@@ -149,7 +153,7 @@ test('a new product, manual turn or category cancels a framing animation', async
     const expanded = page.locator('[data-viewer] [data-product-marker][aria-expanded="true"]');
     assert.equal(await expanded.count(), 1);
     await verifyPlacement(page, dialog, await expanded.getAttribute('data-product-marker'), 1440);
-    const select = dialog.locator('[data-select-item]');
+    const select = dialog.locator('[data-shop="heart"]');
     await select.click();
     assert.equal(await select.getAttribute('aria-pressed'), 'true');
     await dialog.locator('[data-product-close]').click();
@@ -172,7 +176,7 @@ test('a new product, manual turn or category cancels a framing animation', async
     await products(page).locator('option[value="' + other + '"]').waitFor({ state: 'attached' });
     await products(page).selectOption(other);
     const returned = await settledCard(page, '#catalog-dialog');
-    assert.equal(await returned.locator('[data-select-item]').getAttribute('aria-pressed'), 'true', 'selected reference persists across scenes');
+    assert.equal(await returned.locator('[data-shop="heart"]').getAttribute('aria-pressed'), 'true', 'favorite persists across scenes');
     const active = await kr(page).evaluate(k => k.get('global').hotspot.getArray()
       .filter(s => !s.isblending && s.visible && (s.name === 'coat_card' || s.name.startsWith('product_card_')))
       .map(s => s.name));

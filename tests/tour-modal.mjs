@@ -243,7 +243,7 @@ async function assertNoPageScroll(page, before) {
 for (const lang of Object.keys(translations)) {
   const demoURL = new URL(`/${lang}/demo/`, preview).href;
   const productURL = new URL(`/${lang}/collection/wcoat030/`, preview).href;
-  test(`${lang}: the demo introduction stays local until entry and restores focus when dismissed`, async () => {
+  test(`${lang}: the krpano introduction defers scene assets and restores focus when dismissed`, async () => {
     const page = await browser.newPage();
     page.setDefaultTimeout(10_000);
     const requested = [];
@@ -259,6 +259,7 @@ for (const lang of Object.keys(translations)) {
       const intro = page.locator('dialog[data-demo-intro]');
       const enter = intro.getByRole('button', { name: introCopy[lang].enter, exact: true });
       await trigger.waitFor();
+      assert.deepEqual(requested, [], 'the player is not loaded before the first launch');
       assert.equal(await trigger.and(page.getByRole('button', { name: introCopy[lang].open, exact: true })).count(), 1);
       assert.ok((await trigger.innerText()).includes(introCopy[lang].open), 'the demo label is visible alongside the brand mark');
       const mark = trigger.locator('img');
@@ -276,33 +277,44 @@ for (const lang of Object.keys(translations)) {
           const box = img.getBoundingClientRect();
           return box.width >= 100 && Math.abs(box.width / box.height - img.naturalWidth / img.naturalHeight) < .01;
         }), 'the introduction displays the same full-colour mark at its original proportions');
-        assert.ok(await intro.evaluate(node => node.matches(':modal') && node.contains(document.activeElement)));
+        assert.ok(await intro.evaluate(node => {
+          const player = document.getElementById('virtualshop-krpano');
+          const layer = player?.get('layer[store_intro]');
+          return node.open && !node.matches(':modal') && node.getAttribute('aria-modal') === 'true'
+            && layer?.htmlelement.contains(node) && node.contains(document.activeElement);
+        }), 'the introduction owns focus inside the player');
+        await page.keyboard.press('Shift+Tab');
+        assert.ok(await intro.evaluate(node => node.contains(document.activeElement)));
         assert.equal(await intro.and(page.getByRole('dialog', { name: /\S/ })).count(), 1);
         const text = await intro.innerText();
         for (const statement of introCopy[lang].statements) assert.ok(text.includes(statement), statement);
-        assert.equal(await page.locator('#virtualshop-krpano').count(), 0);
-        assert.equal(await page.evaluate(() => typeof window.embedpano), 'undefined');
-        assert.deepEqual(requested, [], 'the engine, catalogue and panorama must wait for confirmation');
+        assert.equal(await page.locator('#virtualshop-krpano').count(), 1);
+        assert.deepEqual(requested, ['/tour/viewer.js'], 'only the viewer is needed for the introduction');
       }
 
       await trigger.press('Enter');
       await checkIntro();
       await intro.locator('[data-dismiss-intro]').click();
       await intro.waitFor({ state: 'hidden' });
+      assert.equal(await page.locator('#virtualshop-krpano').count(), 0);
       assert.ok(await trigger.evaluate(node => node === document.activeElement));
 
       await trigger.click();
       await checkIntro();
       await page.keyboard.press('Escape');
       await intro.waitFor({ state: 'hidden' });
+      assert.equal(await page.locator('#virtualshop-krpano').count(), 0);
       assert.ok(await trigger.evaluate(node => node === document.activeElement));
 
       await trigger.press('Enter');
       await checkIntro();
+      const initialPlayer = await page.locator('#virtualshop-krpano').elementHandle();
       await enter.press('Enter');
       await intro.waitFor({ state: 'hidden' });
       await page.locator('[data-tools]').waitFor({ timeout: 35_000 });
       assert.ok(requested.some(path => path.endsWith('/shop.xml')));
+      assert.ok(await initialPlayer.evaluate(player => player === document.getElementById('virtualshop-krpano')
+        && !player.get('layer[store_intro]')), 'entering keeps the player and removes only the introduction layer');
       assert.equal(await page.locator('#virtualshop-krpano').evaluate(player => player.get('hotspot[coat_card].visible')), false);
       assert.equal(page.url(), demoURL);
     } finally {
@@ -319,7 +331,7 @@ for (const lang of Object.keys(translations)) {
         await page.goto(demoURL);
         assert.equal(await page.locator('html').getAttribute('lang'), lang);
         await page.locator('[data-open]').click();
-        await page.locator('dialog[data-demo-intro]:modal [data-enter-demo]').click();
+        await page.locator('[data-viewer] dialog[data-demo-intro][open] [data-enter-demo]').click();
         await page.locator('[data-tools]').waitFor({ timeout: 35_000 });
         const viewer = await page.locator('#virtualshop-krpano').elementHandle();
         const [pin, card] = await viewer.evaluate(readHotspots);
@@ -397,9 +409,9 @@ for (const lang of Object.keys(translations)) {
         await page.locator('[data-panel]').waitFor({ state: 'hidden' });
         assert.equal(await page.locator('[data-product-link]').count(), 0);
         await page.locator('[data-open]').click();
-        const intro = page.locator('dialog[data-demo-intro]:modal');
+        const intro = page.locator('[data-viewer] dialog[data-demo-intro][open]');
         await intro.waitFor();
-        assert.equal(await page.locator('#virtualshop-krpano').count(), 0);
+        assert.equal(await page.locator('#virtualshop-krpano').count(), 1);
         await intro.locator('[data-enter-demo]').click();
         await page.locator('[data-tools]').waitFor({ timeout: 35_000 });
         assert.equal(await page.locator('#virtualshop-krpano').evaluate(player => player.get('hotspot[coat_card].visible')), false);

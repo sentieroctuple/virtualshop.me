@@ -57,6 +57,7 @@ interface WalkDirection {
   v: number;
   tipH: number;
   tipV: number;
+  resize?: () => void;
 }
 interface Viewer {
   view: { hlookat: number; vlookat: number; fov: number; fovmin: number; fovmax: number };
@@ -64,6 +65,8 @@ interface Viewer {
   scene: { getArray(): StoreScene[] };
   hotspot: { getArray(): SceneHotspot[] };
   addhotspot(name: string, renderer?: 'css3d'): SceneHotspot;
+  addlayer(name: string): { htmlelement: HTMLElement; setvars(settings: Record<string, unknown>): void };
+  removelayer(name: string): void;
   spheretoscreen(h: number, v: number): { x: number; y: number };
   actions: {
     getlooktodistance(result: null, h: number, v: number): number;
@@ -118,6 +121,7 @@ function loadViewer() {
 export function installTour(root: HTMLElement) {
   const open = root.querySelector<HTMLButtonElement>('[data-open]')!;
   const intro = root.querySelector<HTMLDialogElement>('[data-demo-intro]')!;
+  const introCopy = intro.querySelector<HTMLElement>('.demo-intro-copy')!;
   const enter = intro.querySelector<HTMLButtonElement>('[data-enter-demo]')!;
   const dismiss = intro.querySelector<HTMLButtonElement>('[data-dismiss-intro]')!;
   const panel = root.querySelector<HTMLElement>('[data-panel]')!;
@@ -138,6 +142,8 @@ export function installTour(root: HTMLElement) {
   const status = root.querySelector<HTMLElement>('[data-status]')!;
   const help = root.querySelector<HTMLElement>('[data-help]')!;
   let viewer: Viewer | undefined;
+  let enterStore: (() => void) | undefined;
+  const introInert: HTMLElement[] = [];
   let session = 0;
   let timer: number | undefined;
   let productTrigger: HTMLElement | undefined;
@@ -297,7 +303,7 @@ export function installTour(root: HTMLElement) {
     // get first choice of the available label positions as the camera turns.
     const frame = area.getBoundingClientRect();
     const brand = viewer.get('layer[store_brand]')?.sprite;
-    const controls = [tools];
+    const controls = [tools, ...area.querySelectorAll<HTMLElement>('.shop-map, .shop-dock')];
     if (brand) controls.push(brand);
     if (!guideButton.hidden) controls.push(guideButton);
     const occupied = controls.map(control => {
@@ -347,26 +353,40 @@ export function installTour(root: HTMLElement) {
     spot.onclick = walk;
     spot.onover = () => highlight(true);
     spot.onout = () => highlight(false);
-    const h = Number(spot.ath);
+    const surveyedH = Number(spot.ath);
     const v = Number(spot.atv);
-    const heading = Number(spot.bearing ?? h);
+    const heading = Number(spot.bearing ?? surveyedH);
     const rad = Math.PI / 180;
     const radius = 1 / Math.tan(v * rad);
-    const x = radius * Math.sin(h * rad) + .35 * Math.sin(heading * rad);
-    const z = radius * Math.cos(h * rad) + .35 * Math.cos(heading * rad);
-    const direction = { name, distant: spot.reach === 'far', h, v, tipH: Math.atan2(x, z) / rad, tipV: Math.atan2(1, Math.hypot(x, z)) / rad };
+    const direction: WalkDirection = { name, distant: spot.reach === 'far', h: surveyedH, v, tipH: 0, tipV: 0 };
+    const zoneName = 'aisle_' + name;
+    const zone = window.matchMedia('(any-hover: hover)').matches ? instance.addhotspot(zoneName) : null;
+    zone?.loadstyle('walk_zone');
+    const extent = Number(spot.walkarea ?? 1);
+    function position(h: number) {
+      direction.h = spot.ath = h;
+      const x = radius * Math.sin(h * rad) + .35 * Math.sin(heading * rad);
+      const z = radius * Math.cos(h * rad) + .35 * Math.cos(heading * rad);
+      direction.tipH = Math.atan2(x, z) / rad;
+      direction.tipV = Math.atan2(1, Math.hypot(x, z)) / rad;
+      if (zone) zone.points = [h - 6 * extent, v - 4 * extent, h + 6 * extent, v - 4 * extent,
+        h + 9 * extent, v + 10 * extent, h - 9 * extent, v + 10 * extent];
+    }
+    if (readyScene === coatScene && !direction.distant) {
+      // Keep both entrance branches within the initial vertical FOV on tall screens.
+      // This moves only the floor glyph and its hit area. Travel bearings stay surveyed.
+      direction.resize = () => {
+        const ratio = Math.max(1, area.clientWidth - 88) / Math.max(1, area.clientHeight);
+        const limit = Math.atan(Math.tan(initialFov * rad / 2) * ratio) / rad;
+        position(Math.max(-limit, Math.min(limit, surveyedH)));
+      };
+      direction.resize();
+    } else position(surveyedH);
     walkDirections.push(direction);
     orientArrow(instance, direction, button);
     spot.html = button.outerHTML;
 
-    if (!window.matchMedia('(any-hover: hover)').matches) return;
-    // Limit click-to-walk to a small patch of aisle around each surveyed floor point.
-    const zoneName = 'aisle_' + name;
-    const zone = instance.addhotspot(zoneName);
-    zone.loadstyle('walk_zone');
-    const extent = Number(spot.walkarea ?? 1);
-    zone.points = [h - 6 * extent, v - 4 * extent, h + 6 * extent, v - 4 * extent,
-      h + 9 * extent, v + 10 * extent, h - 9 * extent, v + 10 * extent];
+    if (!zone) return;
     zone.onclick = walk;
     zone.onover = () => {
       if (!spot.visible || loadingScene || viewer !== instance || activeCard?.visible) return;
@@ -461,6 +481,7 @@ export function installTour(root: HTMLElement) {
       productSelect.add(option);
     }
     productControl.hidden = choices.size < 2;
+    if (guideButton.hidden) root.dispatchEvent(new CustomEvent('store-ready', { detail: manifest }));
     guideButton.hidden = false;
     guideButton.setAttribute('aria-disabled', 'false');
     reserveTouchSpace();
@@ -758,7 +779,41 @@ export function installTour(root: HTMLElement) {
         event.target.matches('button, a[href], input, select')) stopGuide();
   });
 
+  // showModal() would put the dialog in the browser top layer, outside the viewer.
+  function showStoreIntro(host: HTMLElement, proceed: () => void) {
+    enterStore = proceed;
+    window.clearTimeout(timer);
+    status.textContent = '';
+    host.classList.add('store-intro-layer');
+    host.append(intro);
+    // Match native modal isolation, leaving already inert elements untouched.
+    for (let branch: HTMLElement | null = intro; branch?.parentElement; branch = branch.parentElement) {
+      for (const sibling of branch.parentElement.children) {
+        if (sibling !== branch && sibling instanceof HTMLElement && !sibling.inert) {
+          sibling.inert = true;
+          introInert.push(sibling);
+        }
+      }
+      if (branch.parentElement === document.body) break;
+    }
+    intro.setAttribute('aria-modal', 'true');
+    introCopy.tabIndex = 0;
+    intro.show();
+    intro.scrollTop = introCopy.scrollTop = 0;
+    area.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }
+  function restoreIntro() {
+    if (!enterStore) return;
+    enterStore = undefined;
+    intro.close();
+    intro.removeAttribute('aria-modal');
+    introCopy.removeAttribute('tabindex');
+    root.insertBefore(intro, status);
+    for (const sibling of introInert) sibling.inert = false;
+    introInert.length = 0;
+  }
   function dismissIntro() {
+    if (enterStore) { stop(); return; }
     intro.close();
     open.focus({ preventScroll: true });
   }
@@ -769,11 +824,20 @@ export function installTour(root: HTMLElement) {
   dismiss.addEventListener('click', dismissIntro);
   enter.addEventListener('click', () => {
     if (!intro.open) return;
+    if (enterStore) {
+      const proceed = enterStore;
+      restoreIntro();
+      proceed();
+      return;
+    }
     intro.close();
     void start();
   });
+  function fixedControl(event: Event) {
+    return event.target instanceof Element && event.target.closest('.store-fixed-ui, [data-demo-intro]');
+  }
   target.addEventListener('click', event => {
-    if (!(event.target instanceof Element)) return;
+    if (!(event.target instanceof Element) || fixedControl(event)) return;
     stopGuide();
     const photo = event.target.closest<HTMLButtonElement>('[data-photo-expand]');
     if (photo) { openPhoto(photo); return; }
@@ -816,6 +880,8 @@ export function installTour(root: HTMLElement) {
     clearFloorCursor();
     walkDirections = [];
     viewer = undefined;
+    restoreIntro();
+    if (root.hasAttribute('data-store-ui')) root.dispatchEvent(new CustomEvent('store-reset'));
     if (target.firstChild) window.removepano?.(target);
     target.replaceChildren();
     panel.hidden = tools.hidden = help.hidden = location.hidden = guideButton.hidden = true;
@@ -828,11 +894,19 @@ export function installTour(root: HTMLElement) {
     stop(root.dataset.failure);
   }
 
-  async function start() {
+  async function start(internalIntro = false) {
     const attempt = ++session;
     const failed = () => {
       if (attempt !== session) return;
       failLoad();
+    };
+    const loadCatalog = () => {
+      manifestRequest = new AbortController();
+      void fetchProductManifest(manifestRequest.signal, lang).then(data => {
+        if (attempt !== session) return;
+        manifest = data;
+        if (viewer) populateProducts(viewer);
+      }).catch(() => { /* The XML tour and its coat gallery also work without the catalog. */ });
     };
     open.hidden = true;
     panel.hidden = false;
@@ -843,12 +917,7 @@ export function installTour(root: HTMLElement) {
       const graphics = document.createElement('canvas').getContext('webgl');
       if (!graphics) { failed(); return; }
       graphics.getExtension('WEBGL_lose_context')?.loseContext();
-      manifestRequest = new AbortController();
-      void fetchProductManifest(manifestRequest.signal, lang).then(data => {
-        if (attempt !== session) return;
-        manifest = data;
-        if (viewer) populateProducts(viewer);
-      }).catch(() => { /* The XML tour and its coat gallery also work without the catalog. */ });
+      if (!internalIntro) loadCatalog();
       await loadViewer();
       if (attempt !== session) return;
       if (!window.embedpano) { failed(); return; }
@@ -876,19 +945,46 @@ export function installTour(root: HTMLElement) {
             bindScene(instance);
           });
           instance.events.addListener('onresize', sizeCard);
+          instance.events.addListener('onresize', () => {
+            if (viewer !== instance || loadingScene) return;
+            for (const direction of walkDirections) direction.resize?.();
+            orientWalkArrows();
+          });
           instance.events.addListener('onviewchanged', orientWalkArrows);
           instance.events.addListener('onviewchanged', updateProductMarkers);
           instance.events.addListener('onviewchanged', scaleCard);
           instance.events.addListener('onresize', updateProductMarkers);
           instance.events.addListener('onresize', reserveTouchSpace);
           instance.events.addListener('onloaderror|onxmlerror', failed);
-          instance.actions.loadpano('/tour/shop.xml');
+          if (!internalIntro) {
+            instance.actions.loadpano('/tour/shop.xml');
+            return;
+          }
+          // Load the XML, catalogue and first tiles only after explicit entry.
+          const layer = instance.addlayer('store_intro');
+          layer.setvars({
+            parent: 'OVERLAY', align: 'center', width: '100%', height: '100%', zorder: 200,
+            capture: true, capturewheel: true, capturefocus: false, handcursor: false,
+            onloaded() {
+              if (attempt !== session || enterStore) return;
+              showStoreIntro(layer.htmlelement, () => {
+                instance.removelayer('store_intro');
+                area.focus({ preventScroll: true });
+                status.textContent = root.dataset.loading || '';
+                timer = window.setTimeout(failed, 25000);
+                loadCatalog();
+                instance.actions.loadpano('/tour/shop.xml');
+              });
+            },
+            type: 'html',
+          });
         },
       });
     } catch { failed(); }
   }
 
-  function manualCameraInput() {
+  function manualCameraInput(event?: Event) {
+    if (event && fixedControl(event)) return;
     stopGuide();
     if (activeCard && !activeCard.visible) hideProduct(false);
     else cancelCameraMove();
@@ -921,13 +1017,22 @@ export function installTour(root: HTMLElement) {
     '+': 'in', '=': 'in', '-': 'out',
   };
   area.addEventListener('keydown', event => {
-    if (event.target instanceof HTMLInputElement) return;
+    if (event.defaultPrevented || fixedControl(event) || event.target instanceof HTMLInputElement) return;
     if (event.altKey || event.ctrlKey || event.metaKey || !keyCommands[event.key]) return;
     event.preventDefault();
     move(keyCommands[event.key]);
   });
   document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || panel.hidden || !(event.target instanceof Node)) return;
+    if (event.defaultPrevented || panel.hidden) return;
+    if (enterStore && event.key === 'Tab') {
+      event.preventDefault();
+      const stops = introCopy.scrollHeight > introCopy.clientHeight ? [introCopy, enter, dismiss] : [enter, dismiss];
+      const index = stops.findIndex(node => node === document.activeElement);
+      stops[(index + (event.shiftKey ? -1 : 1) + stops.length) % stops.length].focus();
+      return;
+    }
+    if (event.key !== 'Escape' || !(event.target instanceof Node)) return;
+    if (enterStore) { event.preventDefault(); dismissIntro(); return; }
     if (!panel.contains(event.target) && !(activeCard && (event.target === productTrigger || root.contains(event.target)))) return;
     event.preventDefault();
     if (photoTrigger) closePhoto(true);
@@ -939,6 +1044,9 @@ export function installTour(root: HTMLElement) {
     const button = event.target instanceof Element && event.target.closest<HTMLButtonElement>('button');
     if (button) move(button.dataset.command);
   });
-  open.addEventListener('click', () => intro.showModal());
+  open.addEventListener('click', () => {
+    if (root.hasAttribute('data-store-ui')) void start(true);
+    else intro.showModal();
+  });
   open.hidden = false;
 }

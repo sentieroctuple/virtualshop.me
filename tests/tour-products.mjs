@@ -61,8 +61,8 @@ test('every catalogue reference has a local photo, translated copy and a positio
 async function openTour(page, lang) {
   await page.goto(new URL('/' + lang + '/demo/', preview).href);
   await page.locator('[data-open]').click();
-  await page.locator('dialog[data-demo-intro]:modal [data-enter-demo]').click();
-  await page.locator('[data-tools]').waitFor({ timeout: 35_000 });
+  await page.locator('[data-viewer] dialog[data-demo-intro][open] [data-enter-demo]').click();
+  await page.locator('[data-viewer] [data-tools]').waitFor({ timeout: 35_000 });
   await page.locator('[data-viewer]').evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
 }
 
@@ -214,9 +214,13 @@ for (const [lang, width, height] of [['fr', 1440, 900], ['ja', 390, 844], ['en',
       assert.equal(image.path, new URL(item.product.image, preview).pathname);
       assert.ok(image.width > 0);
       const brand = dialog.getByRole('img', { name: 'Virtualshop.me' });
-      assert.ok(await brand.isVisible());
-      assert.ok(await brand.evaluate(img => !img.closest('a,button') && !img.closest('.coat-scroll')));
-      const choice = dialog.locator('[data-select-item]');
+      if (touch) {
+        assert.equal(await brand.count(), 0, 'the fixed player logo is not repeated on small screens');
+      } else {
+        assert.ok(await brand.isVisible());
+        assert.ok(await brand.evaluate(img => !img.closest('a,button') && !img.closest('.coat-scroll')));
+      }
+      const choice = dialog.locator('[data-shop="heart"]');
       await choice.click();
       assert.equal(await choice.getAttribute('aria-pressed'), 'true');
       const kr = page.locator('#virtualshop-krpano');
@@ -256,7 +260,7 @@ for (const [lang, width, height] of [['fr', 1440, 900], ['ja', 390, 844], ['en',
 }
 
 for (const [width, lang] of [[390, 'ja'], [1440, 'fr']]) {
-  test(`the selected product photo enlarges inside its hotspot and returns to the same view at ${width}px`, async () => {
+  test(`the selected product photo enlarges in a fixed krpano layer and returns to its hotspot at ${width}px`, async () => {
     const touch = width < 500;
     const page = await browser.newPage({ viewport: { width, height: 840 }, hasTouch: touch, reducedMotion: 'reduce' });
     try {
@@ -279,8 +283,12 @@ for (const [width, lang] of [[390, 'ja'], [1440, 'fr']]) {
         const originalCamera = await camera();
         if (touch) await photo.tap();
         else await photo.press('Enter');
-        const enlarged = card.locator('[data-photo-collapse]');
+        const enlarged = page.locator('[data-viewer] .shop-zoom[open] [data-photo-collapse]');
         await enlarged.waitFor();
+        assert.ok(await enlarged.evaluate(button => {
+          const layer = document.getElementById('virtualshop-krpano').get('layer[store_windows]');
+          return layer?.htmlelement.contains(button) && !button.closest(':modal') && !button.closest('.scene-coat');
+        }));
         assert.equal(await enlarged.locator('img').evaluate(async img => { await img.decode(); return img.src; }), originalImage);
         const large = await enlarged.boundingBox();
         const area = await page.locator('[data-area]').boundingBox();

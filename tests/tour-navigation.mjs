@@ -20,6 +20,7 @@ let browser;
 let xmlGraph;
 let farExits;
 let xmlBearings;
+let entranceAnchors;
 let ids;
 
 before(async () => {
@@ -40,6 +41,7 @@ before(async () => {
         Object.fromEntries(['fr', 'en', 'ja'].map(lang => [lang, scene.getAttribute('label_' + lang)])),
         Array.from(scene.querySelectorAll(':scope > hotspot[linkedscene]'), spot => ({
           target: spot.getAttribute('linkedscene'), name: spot.getAttribute('name'), reach: spot.getAttribute('reach'),
+          ath: Number(spot.getAttribute('ath')),
           heading: spot.getAttribute('bearing') ?? spot.getAttribute('ath'),
         })),
       ]);
@@ -58,6 +60,7 @@ before(async () => {
       xmlGraph.set(sourceId, destinations.sort());
       farExits.set(sourceId, new Set(exits.filter(exit => exit.reach === 'far').map(exit => exit.target)));
       xmlBearings.set(sourceId, new Map(exits.map(exit => [exit.target, exit.heading])));
+      if (sourceId === 'p01') entranceAnchors = exits.filter(exit => exit.reach !== 'far');
     }
     ids = [...xmlGraph.keys()].sort();
   } finally {
@@ -265,7 +268,7 @@ test('both entrance arrows and their French labels fit the opening 80-degree vie
   try {
     await page.goto(new URL('/fr/demo/', preview).href);
     await page.locator('[data-open]').tap();
-    await page.locator('dialog[data-demo-intro]:modal [data-enter-demo]').tap();
+    await page.locator('[data-viewer] dialog[data-demo-intro][open] [data-enter-demo]').tap();
     await waitForScene(page, 'p01');
     const viewer = await page.locator('#virtualshop-krpano').elementHandle();
     const view = await viewer.evaluate(player => ({
@@ -287,6 +290,18 @@ test('both entrance arrows and their French labels fit the opening 80-degree vie
     assert.ok(left.x + left.width <= right.x + 1 || right.x + right.width <= left.x + 1 ||
       left.y + left.height <= right.y + 1 || right.y + right.height <= left.y + 1,
       'both French labels must remain readable together at the entrance');
+    for (const size of [{ width: 800, height: 420 }, { width: 320, height: 720 }]) {
+      await page.setViewportSize(size);
+      await page.waitForFunction(({ anchors, wide }) => {
+        const viewer = document.getElementById('virtualshop-krpano');
+        return anchors.every(({ name, ath, heading }) => {
+          const spot = viewer.get('hotspot[' + name + ']');
+          return Number(spot.bearing) === Number(heading) &&
+            (wide ? spot.ath === ath : Math.abs(spot.ath) < Math.abs(ath));
+        });
+      }, { anchors: entranceAnchors, wide: size.width > size.height });
+      await checkEntranceSymbols(page, entranceChoices((await viewer.evaluate(inspectScene)).exits));
+    }
   } finally {
     await page.close();
   }
@@ -466,7 +481,7 @@ test('the native floor cursor tracks the real mouse, hides off the aisle, and di
   try {
     await page.goto(new URL('/fr/demo/', preview).href);
     await page.locator('[data-open]').click();
-    await page.locator('dialog[data-demo-intro]:modal [data-enter-demo]').click();
+    await page.locator('[data-viewer] dialog[data-demo-intro][open] [data-enter-demo]').click();
     await waitForScene(page, 'p01');
     await page.locator('[data-viewer]').evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
     const viewer = await page.locator('#virtualshop-krpano').elementHandle();
@@ -557,9 +572,9 @@ for (const [lang, width] of [['fr', 1440], ['fr', 390], ['en', 1440], ['ja', 390
       assert.deepEqual(tourRequests, [], 'opening the web page must not download the panorama');
       if (width === 390) await page.locator('[data-open]').tap();
       else await page.locator('[data-open]').click();
-      const enter = page.locator('dialog[data-demo-intro]:modal [data-enter-demo]');
+      const enter = page.locator('[data-viewer] dialog[data-demo-intro][open] [data-enter-demo]');
       await enter.waitFor();
-      assert.deepEqual(tourRequests, [], 'reading the introduction must not request any tour asset');
+      assert.deepEqual(tourRequests, ['/tour/viewer.js'], 'the introduction needs only the player');
       allowed.add('p01');
       if (width === 390) await enter.tap();
       else await enter.click();
@@ -664,7 +679,7 @@ for (const [lang, width] of [['fr', 1440], ['fr', 390], ['en', 1440], ['ja', 390
       await waitForScene(page, 'p01');
       await page.locator('[data-viewer] [data-pin]').click();
       await page.locator('[data-viewer] [data-product-dialog]').waitFor();
-      assert.equal(await page.locator('dialog[data-demo-intro]:modal').count(), 0);
+      assert.equal(await page.locator('dialog[data-demo-intro][open]').count(), 0);
       assert.equal(await viewer.evaluate(element => element.get('hotspot[coat_card].visible')), true);
       assert.equal(page.url(), url);
       assert.deepEqual(httpErrors, [], 'no local resource should return an HTTP error');
