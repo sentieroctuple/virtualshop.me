@@ -1,0 +1,193 @@
+import type { Language } from './site';
+
+export const features = {
+  fr: {
+    intro: {
+      label: 'FONCTIONNALITÉS DE LA BOUTIQUE',
+      title: 'De la première visite',
+      accent: 'au panier.',
+      lead: 'Comment vos clients passent-ils d’une silhouette en vitrine à un article dans leur panier ? Suivez leur parcours dans notre boutique de mode.',
+      action: 'Explorer la démo',
+    },
+    visit: {
+      label: '01 / VISITE IMMERSIVE',
+      title: 'Entrer et choisir son chemin',
+      body: 'Tournez la vue à 360° et suivez les chevrons au sol. Chaque pas rapproche la scène en douceur. Les détails se précisent à mesure que vous zoomez.',
+      subtitle: 'Ou se laisser guider',
+      detail: 'La visite guidée présente une pochette, un manteau, une robe et des bottines, puis revient à l’entrée. Reprenez la main à tout moment.',
+      alt: 'Vue à 360° de la boutique avec flèches au sol et repères sur les articles.',
+    },
+    map: {
+      title: 'Se repérer sur le plan',
+      body: 'Le cône sur la miniature suit votre regard et votre zoom. Agrandissez le plan pour rejoindre l’un des 13 points de vue, ou passez directement aux sacs, aux manteaux, aux chaussures ou au prêt-à-porter.',
+      alt: 'Plan de la boutique avec 13 positions et le champ de vision depuis l’entrée.',
+    },
+    menu: {
+      title: 'Du téléphone au grand écran',
+      body: 'Passez en plein écran sur ordinateur, tablette ou mobile. Le menu regroupe les commandes sur petit écran. La visite est disponible en français, anglais et japonais et respecte votre réglage de réduction des animations.',
+      alt: 'Menu mobile ouvert sur le catalogue, les favoris, le panier et la visite guidée.',
+    },
+    controls: [
+      { icon: 'mouse', title: 'À la souris', body: 'Faites glisser la vue, zoomez à la molette et survolez le sol pour voir les directions possibles.' },
+      { icon: 'touch', title: 'Sur écran tactile', body: 'Pincez pour zoomer. Pour fermer un panneau, faites glisser son en-tête vers le bas.' },
+      { icon: 'keyboard', title: 'Au clavier', body: 'Orientez la vue avec les flèches et zoomez avec + et −. Échap ferme le panneau ou quitte le plein écran.' },
+    ],
+    catalogue: {
+      label: '02 / DÉCOUVERTE DES PRODUITS',
+      title: 'Trouver une pièce et la voir en rayon',
+      body: 'Retrouvez l’une des 45 références par nom ou par code. Filtrez par catégorie (manteaux et vestes, sacs, robes, chaussures, hauts, pantalons) et triez par prix croissant ou décroissant.',
+      subtitle: 'Du catalogue à la boutique',
+      detail: 'Une robe vous plaît ? Ouvrez sa fiche, rejoignez son emplacement dans la boutique ou copiez le lien pour la montrer à quelqu’un.',
+      alt: 'Catalogue de mode avec barre de recherche, filtres et prix.',
+    },
+    preview: {
+      title: 'Repérer un article en passant',
+      body: 'Les repères s’agrandissent au centre du regard. Touchez-en un pour cadrer la pièce en douceur. Son aperçu, avec photo, référence et prix, reste à côté d’elle quand vous tournez la vue.',
+      alt: 'Aperçu de la pochette en cuir dans le panorama.',
+    },
+    gallery: {
+      title: 'Examiner les détails',
+      body: 'La fiche reste fixe pour lire la description, agrandir la photo et choisir une taille et un coloris. Observez le manteau de face, de profil et de dos, puis comparez les modèles suggérés.',
+      alt: 'Manteau de face, de profil et de dos avec deux coloris et cinq tailles.',
+    },
+    bag: {
+      label: '03 / FAVORIS ET PANIER',
+      title: 'Garder ses coups de cœur',
+      body: 'Un cœur suffit pour retrouver une pièce dans vos favoris. Votre sélection et votre panier restent accessibles pendant la visite dans cet onglet.',
+      subtitle: 'Composer son panier',
+      detail: 'Modifiez la taille, la couleur ou la quantité, ou retirez une pièce. Le total se recalcule. Vérifiez le récapitulatif avant de confirmer la commande fictive.',
+      alt: 'Panier de démonstration avec un manteau et une pochette pour un total de 435 €.',
+    },
+    closing: {
+      title: 'Et pour votre enseigne ?',
+      body: 'Dans la démo, les produits sont fictifs et la commande est simulée, sans paiement ni expédition. Pour votre boutique, nous pouvons relier ce parcours à votre site marchand, notamment Shopify.',
+      action: 'Essayer la boutique démo',
+    },
+  },
+  en: {
+    intro: {
+      label: 'STORE FEATURES',
+      title: 'From first look',
+      accent: 'to shopping bag.',
+      lead: 'A look on a mannequin catches your eye. How do you find the right size and add it to your bag? Take a walk through our fashion demo.',
+      action: 'Explore the demo',
+    },
+    visit: {
+      label: '01 / IMMERSIVE TOUR',
+      title: 'Choose your own route',
+      body: 'Look around in 360° and follow the arrows on the floor. Each step brings you smoothly closer. Finer details come into focus as you zoom in.',
+      subtitle: 'Or follow the guided tour',
+      detail: 'Stop at a clutch, a coat, a dress and a pair of boots before returning to the entrance. Take over at any point.',
+      alt: '360° view of the store with floor arrows and product markers.',
+    },
+    map: {
+      title: 'Find your bearings',
+      body: 'The cone on the mini-map follows your gaze and zoom level. Open the map to choose one of 13 viewpoints or jump straight to handbags, coats, shoes or ready-to-wear.',
+      alt: 'Store map with 13 viewpoints and the field of view from the entrance.',
+    },
+    menu: {
+      title: 'From phone to full screen',
+      body: 'Go full screen on desktop, tablet or phone. On smaller screens, the menu keeps the controls within reach. Explore in English, French or Japanese, with support for reduced motion.',
+      alt: 'Mobile menu with the catalogue, wishlist, shopping bag and guided tour.',
+    },
+    controls: [
+      { icon: 'mouse', title: 'With a mouse', body: 'Drag to look around, scroll to zoom and hover over the floor to see where you can go.' },
+      { icon: 'touch', title: 'On a touchscreen', body: 'Pinch to zoom. To close a panel, drag its header down.' },
+      { icon: 'keyboard', title: 'With a keyboard', body: 'Use the arrow keys to look around and + or − to zoom. Escape closes the panel or exits full screen.' },
+    ],
+    catalogue: {
+      label: '02 / PRODUCT DISCOVERY',
+      title: 'Find a piece and see it in the store',
+      body: 'Search 45 items by name or reference. Filter by coats and jackets, bags, dresses, shoes, tops or trousers, then sort by price in either direction.',
+      subtitle: 'From catalogue to shop floor',
+      detail: 'Like a dress? Open its product page to see where it hangs in the store, or copy the link to share it with a friend.',
+      alt: 'Fashion catalogue with search, filters and prices.',
+    },
+    preview: {
+      title: 'Spot something you like',
+      body: 'Markers grow as you look towards them. Tap one to bring the piece gently into view. A preview with its photo, reference and price stays beside it as you turn.',
+      alt: 'A leather clutch preview in the panorama.',
+    },
+    gallery: {
+      title: 'Take a closer look',
+      body: 'The details panel stays in place while you read, enlarge the photo and pick a size and colour. See the coat from the front, side and back, then compare similar styles.',
+      alt: 'Front, side and back views of a coat with two colours and five sizes.',
+    },
+    bag: {
+      label: '03 / WISHLIST AND BAG',
+      title: 'Save your favourites',
+      body: 'Tap the heart to save an item to your wishlist. Your list and shopping bag stay with you as you explore in the same browser tab.',
+      subtitle: 'Put your bag together',
+      detail: 'Change a size, colour or quantity, or remove a piece. Your total updates as you go. Review your selection before confirming the simulated order.',
+      alt: 'Demo bag with a coat and a clutch totalling €435.',
+    },
+    closing: {
+      title: 'What about your store?',
+      body: 'This demo uses fictional products and simulates checkout without payment or shipping. We can connect your virtual store to your existing online shop, including Shopify.',
+      action: 'Try the demo store',
+    },
+  },
+  ja: {
+    intro: {
+      label: 'バーチャルストアの機能',
+      title: '店内を巡り、',
+      accent: 'お気に入りをカートへ。',
+      lead: 'マネキンが着ている一着に目が留まったら、どのようにサイズを選び、カートに入れるのでしょう。デモストアでその流れを体験できます。',
+      action: 'デモストアを体験する',
+    },
+    visit: {
+      label: '01 / 360°の店内ツアー',
+      title: '自分のペースで店内を巡る',
+      body: '360°を見渡して、床の矢印を選ぶと、前に進むように景色が滑らかに変わります。ズームすると細部まで鮮明に見えてきます。',
+      subtitle: 'ガイドに案内を任せる',
+      detail: 'クラッチバッグ、コート、ワンピース、ブーツを順に紹介し、入口に戻ります。途中で自由に操作を再開できます。',
+      alt: '床の矢印と商品マーカーが見える360°の店内。',
+    },
+    map: {
+      title: 'フロアマップで現在地を確認',
+      body: 'ミニマップの扇形は、向きやズームに合わせて変化します。拡大すると13か所の視点を選べます。ハンドバッグ、コート、シューズ、プレタポルテの各売り場にも直接移動できます。',
+      alt: '13か所の視点と入口からの視野を示すフロアマップ。',
+    },
+    menu: {
+      title: 'スマートフォンでも全画面で',
+      body: 'パソコン、タブレット、スマートフォンで全画面表示に対応。小さな画面では各機能をメニューにまとめています。日本語、英語、フランス語に対応し、動きを減らす設定も反映します。',
+      alt: 'カタログ、お気に入り、カート、ガイドツアーを表示したモバイルメニュー。',
+    },
+    controls: [
+      { icon: 'mouse', title: 'マウス操作', body: 'ドラッグで見回し、ホイールでズーム。床にカーソルを合わせると進める方向がわかります。' },
+      { icon: 'touch', title: 'タッチ操作', body: 'ピンチ操作で拡大・縮小。パネル上部を下にスワイプすると閉じます。' },
+      { icon: 'keyboard', title: 'キーボード操作', body: '矢印キーで視点を動かし、＋と−でズーム。Escキーでパネルを閉じるか、全画面表示を解除できます。' },
+    ],
+    catalogue: {
+      label: '02 / 商品を探す',
+      title: '気になる一着を売り場で見る',
+      body: '全45点を商品名や品番で検索。コート・ジャケット、バッグ、ワンピース、シューズ、トップス、パンツの6種類から絞り込み、価格の安い順や高い順に並べ替えられます。',
+      subtitle: 'カタログから売り場へ',
+      detail: '気になるワンピースが見つかったら、商品詳細から売り場へ移動できます。リンクをコピーして友人に送ることもできます。',
+      alt: '検索、絞り込み、価格表示のある商品カタログ。',
+    },
+    preview: {
+      title: '目に留まった商品をその場で確認',
+      body: '画面の中央に近づくとマーカーが大きくなります。タップすると商品が滑らかに中央に移り、視点を変えても写真、品番、価格が商品のそばに表示されます。',
+      alt: '店内に表示されたレザークラッチのプレビュー。',
+    },
+    gallery: {
+      title: '細部までじっくり見る',
+      body: '商品詳細は画面に固定されるので、説明を読み、写真を拡大して、サイズと色を選べます。コートは正面、横、背面から確認でき、似た商品も見比べられます。',
+      alt: 'コートの正面、横、背面の写真と、2色、5サイズの選択肢。',
+    },
+    bag: {
+      label: '03 / お気に入りとカート',
+      title: '気になる商品を保存',
+      body: 'ハートをタップしてお気に入りに追加。同じタブで店内を見ている間は、お気に入りもカートの中身も保持されます。',
+      subtitle: 'カートで選び直す',
+      detail: 'サイズ、色、数量を変更したり、商品を削除したりすると、合計金額が更新されます。内容を確認してから、デモ注文を確定できます。',
+      alt: 'コートとクラッチバッグが入った合計435ユーロのデモ用カート。',
+    },
+    closing: {
+      title: '自社の店舗に導入するには',
+      body: 'デモの商品は架空のもので、実際の決済や発送は行いません。導入時には、Shopifyなど、すでにお使いのECサイトと連携できます。',
+      action: 'デモストアに入る',
+    },
+  },
+} as const satisfies Record<Language, object>;

@@ -1,0 +1,29 @@
+---
+import type { Language } from '../lib/site';
+import { features } from '../lib/features';
+
+// Dimensions of the artwork in the desktop and phone layouts, respectively.
+const sizes = {
+  visit: [760, 475],
+  map: [630, 350, 228],
+  menu: [630, 350, 228],
+  catalogue: [698, 490, 425],
+  preview: [630, 350, 228],
+  gallery: [630, 350, 228],
+  bag: [698, 530, 376],
+} as const;
+
+interface Props { lang: Language; name: keyof typeof sizes }
+const { lang, name } = Astro.props;
+const [width, height, mobileHeight] = sizes[name];
+const file = name === 'map' ? 'map' : `${name === 'menu' ? 'mobile-menu' : name}-${lang}`;
+const base = `/media/features/${file}`;
+---
+<picture>
+  {mobileHeight && <source media="(max-width: 32rem)" srcset={`${base}-small.webp`} width="350" height={mobileHeight} />}
+  <img src={`${base}.webp`} width={width} height={height} alt={features[lang][name].alt} loading="lazy" decoding="async" />
+</picture>
+<style>
+  picture { display: block; min-width: 0; }
+  img { width: 100%; height: auto; }
+</style>

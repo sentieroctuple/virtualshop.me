@@ -32,7 +32,7 @@ export const content = {
       caption: 'Virtualshop fashion boutique', captionDetail: 'Interactive 360° tour', action: 'Enter the 360° boutique',
       focus: 'Inside the studio', focusTitle: 'From a space to an experience.',
       focusBody: 'We photograph real stores and design original spaces in 3D. Every viewpoint brings a collection into focus, from the first look around the room to the details of a single piece.',
-      focusLink: 'Discover our expertise', feature: 'The demo collection', productLink: 'View the piece',
+      focusLink: 'Discover our expertise',
       ending: 'What would your space look like online?', endText: 'Tell us about your collection, your audience and the place you want to bring to life.',
     },
     expertise: {
@@ -72,7 +72,7 @@ export const content = {
       caption: 'Boutique de mode Virtualshop', captionDetail: 'Visite interactive à 360°', action: 'Entrer dans la boutique à 360°',
       focus: 'Notre savoir-faire', focusTitle: 'Donner vie à un espace.',
       focusBody: 'Nous photographions des magasins réels et concevons des décors en 3D. Chaque point de vue guide le regard, de la première impression en entrant jusqu’aux détails d’une pièce.',
-      focusLink: 'Découvrir notre méthode', feature: 'La collection démo', productLink: 'Découvrir la pièce',
+      focusLink: 'Découvrir notre méthode',
       ending: 'Et si on visitait votre boutique en ligne ?', endText: 'Parlez-nous de votre collection, de votre public et du lieu que vous souhaitez faire découvrir.',
     },
     expertise: {
@@ -112,7 +112,7 @@ export const content = {
       caption: 'Virtualshop ファッションブティック', captionDetail: '360°バーチャルツアー', action: '360°で店内を見る',
       focus: 'スタジオの仕事', focusTitle: '空間から、体験をつくる。',
       focusBody: '実店舗の撮影から、3Dで設計するオリジナル空間まで。店内に入った瞬間の印象と、一着のディテールを結ぶ視点を設計します。',
-      focusLink: '制作手法を見る', feature: 'デモコレクション', productLink: 'アイテムを見る',
+      focusLink: '制作手法を見る',
       ending: 'あなたの店舗をオンラインに。', endText: '紹介したいコレクション、届けたいお客様、再現したい空間についてお聞かせください。',
     },
     expertise: {
