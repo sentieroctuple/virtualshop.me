@@ -1,0 +1,40 @@
+import type { Language } from '../../lib/site';
+
+export const copy = {
+  fr: {
+    features: 'Fonctionnalités', expertise: 'Savoir-faire', studio: 'Le studio', contact: 'Parlons de votre projet',
+    title: 'Votre boutique,', accent: 'en immersion.',
+    lead: 'Nous créons des boutiques virtuelles à 360° où vos clients peuvent se promener, découvrir vos produits et acheter.',
+    action: 'Explorer la démo', film: 'Visite guidée', stop: 'Arrêter la visite', resume: 'Reprendre', pause: 'Pause',
+    drag: 'Glissez pour explorer', prev: 'Vue précédente', next: 'Vue suivante', start: 'Voir dans la boutique',
+    spots: ['Le vestiaire', 'La maroquinerie', 'Les chaussures', 'La galerie'],
+    short: ['Visite immersive', 'Découverte des produits', 'Favoris et panier'],
+    control: 'Commandes de la visite', shop: 'Produit fictif', handle: 'Comparer le panorama et la boutique interactive',
+    before: 'Panorama', after: 'Boutique interactive', home: 'Retour en haut',more: 'Voir les fonctionnalités',
+    preview: 'Aperçu de la boutique', exit: 'Quitter le plein écran', expand: 'Vue plein écran',
+  },
+  en: {
+    features: 'Features', expertise: 'Expertise', studio: 'The studio', contact: 'Discuss your project',
+    title: 'Your store,', accent: 'in full view.',
+    lead: 'We create 360° virtual stores where customers can look around, discover your products and shop.',
+    action: 'Explore the demo', film: 'Guided tour', stop: 'End tour', resume: 'Resume', pause: 'Pause',
+    drag: 'Drag to explore', prev: 'Previous view', next: 'Next view', start: 'View in the store',
+    spots: ['Ready-to-wear', 'Leather goods', 'Shoes', 'The gallery'],
+    short: ['Immersive tour', 'Product discovery', 'Wishlist and bag'],
+    control: 'Tour controls', shop: 'Fictional product', handle: 'Compare the panorama and the interactive store',
+    before: 'Panorama', after: 'Interactive store', home: 'Back to top', more: 'Discover the features',
+    preview: 'Store preview', exit: 'Exit full screen', expand: 'Full screen',
+  },
+  ja: {
+    features: '機能', expertise: '制作手法', studio: 'スタジオ', contact: '制作を相談する',
+    title: 'あなたの店舗を、', accent: '歩けるウェブに。',
+    lead: '店内を自由に歩き、商品を手に取るように眺め、購入できる。そんな360°のバーチャルストアを制作します。',
+    action: 'デモストアを体験', film: 'ガイドツアー', stop: 'ツアーを終了', resume: '再開する', pause: '一時停止',
+    drag: 'ドラッグして見渡す', prev: '前の視点', next: '次の視点', start: '店内で見る',
+    spots: ['プレタポルテ', 'レザーグッズ', 'シューズ', 'ギャラリー'],
+    short: ['店内ツアー', '商品を探す', 'お気に入りとカート'],
+    control: '操作方法', shop: 'デモ用の架空商品', handle: 'パノラマとバーチャルストアを比較',
+    before: 'パノラマ', after: 'バーチャルストア', home: 'トップに戻る', more: '機能を見る',
+    preview: '店内プレビュー', exit: '全画面表示を終了', expand: '全画面表示',
+  },
+} as const satisfies Record<Language, object>;

@@ -1,0 +1,69 @@
+---
+import { content, type Language } from '../../lib/site';
+import Icon from './Icon.astro';
+import MethodVisual from './MethodVisual.astro';
+
+interface Props { lang: Language; compact?: boolean }
+const { lang, compact = false } = Astro.props;
+const methods = content[lang].expertise.methods;
+---
+<div class:list={['techniques', { compact }]}>
+  {methods.map((item, i) => {
+    const detail = (
+      <div class="explanation">
+        <MethodVisual lang={lang} item={item} />
+        <div>
+          {!compact && <h2>{item.title}</h2>}
+          <p>{item.body}</p>
+          <p>{item.detail}</p>
+        </div>
+      </div>
+    );
+    return compact ? (
+      <details name="technique" data-method={item.id} open={i === 0}>
+        <summary><span>0{i+1}</span>{item.title}<Icon name="plus" size={23}/></summary>
+        {detail}
+      </details>
+    ) : (
+      <section data-method={item.id}>{detail}</section>
+    );
+  })}
+</div>
+
+<script>
+  // Closing the previous chapter can move the new heading above a short viewport.
+  for (const method of document.querySelectorAll<HTMLDetailsElement>('details[data-method]')) {
+    method.querySelector('summary')!.addEventListener('click', () => requestAnimationFrame(() => {
+      if (!method.open) return;
+      if (method.getBoundingClientRect().top < 0) {
+        method.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+    }));
+  }
+</script>
+
+<style>
+  .techniques { border-top:1px solid #23182c30; }
+  .compact { margin-top:clamp(36px,5vw,75px); }
+  details, section { scroll-margin-top:16px; border-bottom:1px solid #23182c30; }
+  summary { cursor:pointer; display:flex; align-items:center; gap:clamp(14px,2vw,36px); font-size:clamp(20px,2.2vw,36px); line-height:1.2; letter-spacing:-.04em; font-weight:500; padding:clamp(19px,2.1vw,32px) 0; }
+  summary span { font-size:13px; font-weight:550; letter-spacing:0; color:var(--violet); }
+  summary :global(svg) { margin-left:auto; }
+  summary:hover, details[open] summary { color:var(--violet); }
+  details[open] summary :global(svg) { transform:rotate(45deg); }
+  .explanation { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; gap:clamp(32px,6vw,98px); padding-bottom:clamp(28px,4vw,65px); }
+  section .explanation { padding-top:clamp(32px,4vw,65px); }
+  section:nth-child(even) .explanation>div { grid-area:1/1; }
+  h2 { font-size:clamp(30px,3vw,54px); line-height:1.12; font-weight:500; letter-spacing:-.045em; margin-bottom:.6em; text-wrap:balance; }
+  p { font-size:clamp(16px,1.22vw,20px); line-height:1.63; color:var(--body); text-wrap:pretty; }
+  p + p { margin-top:.8em; }
+  :lang(ja) h2, :lang(ja) summary { line-height:1.4; letter-spacing:0; }
+  @media(max-width:760px) {
+    .explanation { grid-template-columns:100%; gap:22px; }
+    section:nth-child(even) .explanation>div { grid-area:auto; }
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    details[open] .explanation { animation:reveal .35s ease-out; }
+    @keyframes reveal { from { opacity:0; transform:translateY(8px); } }
+  }
+</style>

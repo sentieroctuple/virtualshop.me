@@ -1,0 +1,61 @@
+---
+import type { content, Language } from '../../lib/site';
+
+interface Props {
+  lang: Language;
+  item: (typeof content)[Language]['expertise']['methods'][number];
+}
+const { lang, item } = Astro.props;
+const labels = {
+  fr: ['Boutique virtuelle', 'Site marchand existant', 'Back-office dédié', 'Stock · Prix · Commandes'],
+  en: ['Virtual store', 'Existing online store', 'Dedicated back office', 'Stock · Prices · Orders'],
+  ja: ['バーチャルストア', '既存のECサイト', '専用の管理画面', '在庫・価格・注文'],
+}[lang];
+---
+{item.id === 'catalogue' ? (
+  <figure class="visual match" role="img" aria-label={item.alt}>
+    <img src="/tour/scenes/p02/tiles/b/1/1-1.jpg" width="512" height="512" alt="" loading="lazy"/>
+    <div class="target"></div>
+    <div class="record">
+      <img src="/tour/products/wcoat030.webp" alt="" width="250" height="250" loading="lazy"/>
+      <span>WCOAT030</span>
+    </div>
+  </figure>
+) : item.id === 'sales' ? (
+  <figure class="visual sales" role="img" aria-label={item.alt}>
+    <img src="/media/boutique-hero.webp" alt="" loading="lazy" width="1700" height="1060"/>
+    <div class="source"><img src="/media/virtualshop-mark-color.svg" alt="" width="50" height="24"/>{labels[0]}</div>
+    <svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M50 0V6Q50 10 46 10H31Q27 10 27 14V20M50 6Q50 10 54 10H69Q73 10 73 14V20" fill="none" stroke="#decaff" stroke-width=".65"/>
+    </svg>
+    <div class="options">
+      <div>{labels[1]}<small>Shopify · WooCommerce</small></div>
+      <div>{labels[2]}<small>{labels[3]}</small></div>
+    </div>
+  </figure>
+) : (
+  <img class="visual" src={`/media/studio/${item.id}.webp`} width="1120" height="747" alt={item.alt} loading="lazy" decoding="async"/>
+)}
+
+<style>
+  .visual { display:block; position:relative; width:100%; height:auto; aspect-ratio:1.62; object-fit:cover; border-radius:clamp(14px,1.5vw,24px); overflow:hidden; container-type:inline-size; }
+  figure { background:#1b1329; isolation:isolate; font-weight:570; }
+  figure>img { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; z-index:-1; }
+  .match>img { width:83%; object-position:center 49%; }
+  .match::before { content:''; position:absolute; inset:0; background:linear-gradient(90deg,transparent 42%,#1b1329 83%); }
+  .target { position:absolute; inset:12% 47% 18% 31%; border:.36cqw solid white; border-radius:1.6cqw; box-shadow:0 0 0 80cqw #10062040; }
+  .target::before { content:''; position:absolute; top:50%; left:100%; width:12cqw; border-top:.4cqw solid white; }
+  .target::after { content:''; position:absolute; top:50%; left:100%; width:2cqw; height:2cqw; border-radius:50%; background:white; transform:translate(-50%,-45%); }
+  .record { position:absolute; inset:15% 7% 15% 64%; display:flex; flex-direction:column; justify-content:center; align-items:center; font-size:2.6cqw; border-radius:2.5cqw; background:#7d7d7d; }
+  .record img { width:100%; height:78%; object-fit:cover; }
+  .record span { width:100%; height:22%; background:var(--paper); display:grid; place-items:center; }
+  .sales>img { opacity:.28; }
+  .sales { display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:3cqw; text-align:center; }
+  .source, .options>div { background:var(--paper); border-radius:2.5cqw; display:flex; align-items:center; padding:3cqw 2cqw; }
+  .source { gap:2cqw; font-size:3.35cqw; padding-inline:4cqw; }
+  .source img { width:7cqw; height:auto; }
+  .sales svg { width:100%; height:20%; }
+  .options { display:grid; grid-template-columns:repeat(2,44%); gap:2%; width:100%; justify-content:center; }
+  .options>div { background:#e9dbff; flex-direction:column; gap:1cqw; font-size:3.1cqw; }
+  .options small { font-weight:450; font-size:2.77cqw; }
+</style>

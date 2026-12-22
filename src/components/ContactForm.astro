@@ -10,7 +10,7 @@ const labels = {
     name: 'Votre nom', email: 'Adresse e-mail', company: 'Entreprise', optional: 'facultatif',
     message: 'Votre projet', send: 'Envoyer ma demande', sending: 'Envoi en cours…',
     use: 'Vos coordonnées permettent à notre équipe de répondre à votre demande.',
-    recipient: 'Destinataire', website: 'Laisser ce champ vide',
+    website: 'Laisser ce champ vide',
     failure: 'La confirmation n’a pas pu être obtenue. Votre texte est conservé ci-dessus. Vous pouvez réessayer.',
   },
   en: {
@@ -18,7 +18,7 @@ const labels = {
     name: 'Your name', email: 'Email address', company: 'Company', optional: 'optional',
     message: 'Tell us about your project', send: 'Send enquiry', sending: 'Sending…',
     use: 'Our team uses your contact details to respond to your enquiry.',
-    recipient: 'Recipient', website: 'Leave this field empty',
+    website: 'Leave this field empty',
     failure: 'We could not confirm delivery. Your message is still in the form. You can try again.',
   },
   ja: {
@@ -26,7 +26,7 @@ const labels = {
     name: 'お名前', email: 'メールアドレス', company: '会社名', optional: '任意',
     message: 'ご相談内容', send: '問い合わせを送信する', sending: '送信中…',
     use: 'ご入力いただいた連絡先は、お問い合わせへの返信に使用します。',
-    recipient: '送信先', website: 'この欄は空欄のままにしてください',
+    website: 'この欄は空欄のままにしてください',
     failure: '送信結果を確認できませんでした。入力内容はフォームに残っています。もう一度お試しいただけます。',
   },
 };
@@ -66,7 +66,7 @@ const t = labels[lang];
     </div>
   </fieldset>
   <div class="form-foot">
-    <p class="privacy">{t.use}<br />{t.recipient} · info@virtualshop.me</p>
+    <p class="privacy">{t.use}</p>
     <button class="button" type="submit"><span class="send-label">{t.send}</span><ActionArrow /></button>
   </div>
   <p class="form-status" role="status" aria-live="polite" aria-atomic="true"></p>

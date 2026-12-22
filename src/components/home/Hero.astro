@@ -1,0 +1,110 @@
+---
+import { languages, languageNames, url, content, type Language } from '../../lib/site';
+import { marketing } from '../../lib/marketing';
+import { translate } from '../store/labels.mjs';
+import { copy } from './copy';
+import Icon from './Icon.astro';
+import catalogue from '../../../public/tour/products.json';
+
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const t = content[lang], c = copy[lang], ui = translate(lang);
+const nav = [
+  [c.features, '#features'], [c.expertise, '#expertise'], [marketing[lang].nav, '#marketing'], [c.studio, url(lang, 'company')],
+];
+const shots = [
+  { scene: 'p02', face: 'b', h: 153, v: -10, fov: 84, ref: 'WCOAT030' },
+  { scene: 'p06', face: 'b', h: 174, v: 0, fov: 75, ref: 'HBAG007' },
+  { scene: 'p13', face: 'r', h: 65, v: 21, fov: 78, ref: 'SHOES033' },
+  { scene: 'p01', face: 'f', h: -26, v: 6, fov: 70, ref: 'WCOAT030' },
+] as const;
+const poster = (s: typeof shots[number]) => `/tour/scenes/${s.scene}/tiles/${s.face}/1/1-1.jpg`;
+const refs = new Set(shots.map(s => s.ref));
+const products = [...refs].map(ref => {
+  const product = catalogue.products[ref];
+  return { ...product, ...(lang === 'en' ? {} : product.translations[lang]), ref };
+});
+---
+<section class="stage" id="experience" aria-label={c.preview}>
+  <div class="world">
+    <img class="poster" src="/media/boutique-hero.webp" width="1700" height="1060" alt="" fetchpriority="high" />
+    <div id="lens" aria-hidden="true"></div>
+    <div class="surface" role="group" aria-label={c.drag} tabindex="0"></div>
+  </div>
+  <div class="shade"></div>
+  <header class="mast">
+    <a class="wordmark" href="#experience" aria-label={t.homeLabel}><img src="/media/virtualshop-mark-color.svg" alt="" width="54" height="25"/>virtualshop<span>.me</span></a>
+    <nav aria-label={t.navLabel}>
+      {nav.map(([label,href])=><a href={href}>{label}</a>)}
+    </nav>
+    <div class="utilities">
+      <details class="flyout">
+        <summary aria-label={t.language}><Icon name="globe" size={17}/>{lang.toUpperCase()}<Icon name="angle" size={13}/></summary>
+        <div>{languages.map(l=><a href={url(l,'home')} lang={l} aria-current={lang===l?'page':undefined}>{languageNames[l]}</a>)}</div>
+      </details>
+      <a class="pill contact" href={url(lang,'contact')}>{t.nav.contact}<Icon name="external" size={15}/></a>
+      <details class="flyout hamburger">
+        <summary aria-label={t.menu}><Icon name="menu" size={23}/></summary>
+        <div>{[...nav,[t.nav.demo,url(lang,'demo')],[t.nav.contact,url(lang,'contact')]].map(([label,href])=><a href={href}>{label}</a>)}</div>
+      </details>
+    </div>
+  </header>
+  <div class="headline">
+    <p class="micro"><span class="beacon"></span>{t.home.kicker}</p>
+    <h1>{c.title}<br/><em>{c.accent}</em></h1>
+    <p class="lede">{c.lead}</p>
+    <div class="calls">
+      <a class="pill primary" href={url(lang,'demo')}>{c.action}<Icon name="external" size={18}/></a>
+      <button class="watch" data-play hidden><span class="round"><Icon name="play" size={15}/></span>{c.film}</button>
+    </div>
+  </div>
+  <div class="markers">
+    {shots.map((shot,i) => {
+      const available = catalogue.scenes[shot.scene];
+      const relevant = available.filter(p=>p.refid===shot.ref);
+      const product = products.find(p=>p.ref === shot.ref)!;
+      return relevant.map(point => (
+        <button class="spot" data-index={i} data-id={shot.ref} data-h={point.ath} data-v={point.atv} hidden aria-label={product.name} aria-haspopup="dialog">
+          <span class="pin"><Icon name="plus" size={19}/></span>
+          <span class="tag">{product.name.split(' Single Blade')[0]}<Icon name="external" size={13}/></span>
+        </button>
+      ))
+    })}
+  </div>
+  <div class="stage-foot">
+    <div class="rail" hidden>
+      {shots.map((s,i)=><button class="mini" data-scene={s.scene} data-h={s.h} data-v={s.v} data-fov={s.fov} aria-label={c.spots[i]} aria-pressed={i===0?'true':'false'}>
+        <img src={poster(s)} width="80" height="52" alt="" />
+      </button>)}
+    </div>
+    <div class="direction" hidden>
+      <svg aria-hidden="true" width="48" height="31" viewBox="0 0 54 35" fill="none">
+        <path d="M13 9C-6 14 2 24 22 25M40 9C59 14 52 25 27 25M21 20l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="27" y="17" fill="currentColor" text-anchor="middle" font-weight="600" font-size="13">360°</text>
+      </svg>{c.drag}
+    </div>
+    <div class="transport" hidden>
+      <button class="round" data-prev aria-label={c.prev}><Icon name="arrow"/></button>
+      <span class="counter"><b>01</b> / 04</span>
+      <button class="round" data-next aria-label={c.next}><Icon name="arrow"/></button>
+      <button class="round expand" aria-label={c.expand} data-exit={c.exit} data-enter={c.expand}><Icon name="expand"/><Icon name="shrink"/></button>
+    </div>
+    <div class="playing" hidden>
+      <button data-pause class="round" aria-label={c.pause} data-play-text={c.resume} data-pause-text={c.pause}><Icon name="pause" size={16}/><Icon name="play" size={16}/></button>
+      <div><strong class="spot-name" aria-live="polite">{c.spots[0]}</strong><progress max="1" value="0" aria-label={c.film}></progress></div>
+      <button data-stop class="round" aria-label={c.stop}><Icon name="close"/></button>
+    </div>
+    <a class="down" href="#features" aria-label={c.more}><Icon name="arrow" size={22}/></a>
+  </div>
+  {products.map(item => <dialog aria-labelledby={`title-${item.ref}`} id={item.ref}>
+    <form method="dialog"><button class="round" aria-label={ui.close}><Icon name="close"/></button></form>
+    <img alt={item.name} src={item.image} loading="lazy" width="320" height="320" />
+    <div class="product-info-lite">
+      <p class="micro">{c.shop} · {item.ref}</p>
+      <h2 id={`title-${item.ref}`}>{item.name}</h2>
+      <p>{item.description}</p>
+      <a class="pill" href={`${url(lang,'demo')}#product=${item.ref}`}>{c.start}<Icon name="external" size={16}/></a>
+    </div>
+  </dialog>)}
+</section>
+<script src="./panorama.ts"></script>

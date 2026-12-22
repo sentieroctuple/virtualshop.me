@@ -1,0 +1,60 @@
+---
+import { marketing } from '../../lib/marketing';
+import type { Language } from '../../lib/site';
+import CampaignVisual from './CampaignVisual.astro';
+
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const m = marketing[lang];
+---
+<section class="campaigns" id="marketing" aria-labelledby="campaigns-title">
+  <header class="section-head">
+    <div>
+      <p class="micro"><span class="beacon"></span>{m.kicker}</p>
+      <h2 class="display" id="campaigns-title">{m.title}<br/><em>{m.accent}</em></h2>
+    </div>
+    <p>{m.lead}</p>
+  </header>
+  <div class="steps" role="group" aria-label={m.kicker} hidden>
+    {m.groups.map(({label}, i) =>
+      <button type="button" aria-controls={`campaign-${i}`} aria-pressed={i === 0 ? 'true' : 'false'}>
+        <span>0{i+1}</span>{label}
+      </button>)}
+  </div>
+  {m.groups.map((group,i) =>
+    <div class="campaign-group" id={`campaign-${i}`}>
+      <h3>{group.label}</h3>
+      {group.items.map(item =>
+        <article data-benefit={item.id}>
+          <CampaignVisual lang={lang} id={item.id} />
+          <h4>{item.title}</h4>
+          <p>{item.body}</p>
+        </article>)}
+    </div>
+  )}
+</section>
+
+<style>
+  .campaign-group { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(24px,2.4vw,42px); }
+  .campaign-group h3 { grid-column:1/-1; font-weight:500; font-size:30px; }
+  .steps:not([hidden])~.campaign-group h3 { display:none; }
+  .steps[hidden]~.campaign-group+.campaign-group { margin-top:40px; }
+  h4 { font-size:clamp(22px,1.82vw,32px); line-height:1.17; font-weight:520; letter-spacing:-.035em; text-wrap:balance; margin:24px 0 12px; }
+  p:not(.micro) { color:var(--body); text-wrap:pretty; }
+  article p { font-size:clamp(16px,1.1vw,18px); line-height:1.62; }
+  :lang(ja) h4 { line-height:1.5; letter-spacing:0; }
+  @media(max-width:850px) {
+    .campaign-group { grid-template-columns:100%; gap:34px; }
+    h4 { margin:17px 0 9px; }
+  }
+  @media(min-width:650px) and (max-width:850px) {
+    article { display:grid; grid-template-columns:42% 1fr; column-gap:24px; align-content:center; }
+    article :global(.campaign-visual) { grid-row:span 2; align-self:center; }
+    h4 { margin-top:0; }
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    article { animation:lift .45s ease-out both; }
+    article:nth-of-type(2) { animation-delay:.06s; }
+    article:nth-of-type(3) { animation-delay:.12s; }
+  }
+</style>

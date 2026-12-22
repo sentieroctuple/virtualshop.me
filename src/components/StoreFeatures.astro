@@ -1,207 +1,91 @@
 ---
-import ActionArrow from './ActionArrow.astro';
-import FeatureImage from './FeatureImage.astro';
 import { features } from '../lib/features';
+import FeatureImage from './FeatureImage.astro';
 import { url, type Language } from '../lib/site';
+import { copy } from './home/copy';
+import Icon from './home/Icon.astro';
 
 interface Props { lang: Language }
 const { lang } = Astro.props;
-const t = features[lang];
-const demo = url(lang, 'demo');
-const chapters = [
-  { name: 'visit', examples: ['map', 'menu'] },
-  { name: 'catalogue', examples: ['preview', 'gallery'] },
-  { name: 'bag', examples: [] },
+const f = features[lang], c = copy[lang];
+const stories = [
+  { key:'visit', images:['visit','map','menu'] },
+  { key:'catalogue', images:['catalogue','preview','gallery'] },
+  { key:'bag', images:['bag'] },
 ] as const;
 ---
-<section class="store-features" aria-labelledby="features-heading">
-  <header class="wrap feature-intro">
+<section class="showcase store-features" id="features" aria-labelledby="showcase-title">
+  <header class="section-head">
     <div>
-      <p class="eyebrow">{t.intro.label}</p>
-      <h2 id="features-heading">{t.intro.title}<br /><em>{t.intro.accent}</em></h2>
+      <p class="micro"><span class="beacon"></span>{f.intro.label}</p>
+      <h2 class="display" id="showcase-title">{f.intro.title}<br/><em>{f.intro.accent}</em></h2>
     </div>
-    <div>
-      <p class="lead">{t.intro.lead}</p>
-      <a class="button" href={demo} target="_blank" rel="noopener">{t.intro.action}<ActionArrow /></a>
-    </div>
+    <p>{f.intro.lead}</p>
   </header>
-  {chapters.map(({ name, examples }) => (
-    <section data-feature-chapter={name}>
-      <div class="wrap chapter">
-        <div class="spotlight">
-          <div class="copy">
-            <p class="eyebrow">{t[name].label}</p>
-            <h3>{t[name].title}</h3>
-            <p>{t[name].body}</p>
-            <h4>{t[name].subtitle}</h4>
-            <p>{t[name].detail}</p>
-          </div>
-          <FeatureImage lang={lang} name={name} />
-        </div>
-        {examples.length > 0 && (
-          <div class="examples">
-            {examples.map(example => (
-              <div>
-                <FeatureImage lang={lang} name={example} />
-                <h4>{t[example].title}</h4>
-                <p>{t[example].body}</p>
-              </div>
-            ))}
-          </div>
-        )}
-        {name === 'visit' && (
-          <ul class="controls">
-            {t.controls.map(({ icon, title, body }) => (
-              <li>
-                <h4><img src={`/media/features/${icon}.svg`} width="21" height="21" alt="" loading="lazy" />{title}</h4>
-                <p>{body}</p>
-              </li>
-            ))}
-          </ul>
-        )}
-        {name === 'bag' && (
-          <aside class="merchant">
-            <div>
-              <h3>{t.closing.title}</h3>
-              <p>{t.closing.body}</p>
-            </div>
-            <a class="button" href={demo} target="_blank" rel="noopener">{t.closing.action}<ActionArrow /></a>
-          </aside>
-        )}
+  <div class="steps" role="group" aria-label={c.features} hidden>
+    {stories.map(({key},i)=><button id={`step-${key}`} aria-controls={`story-${key}`} aria-pressed={i===0?'true':'false'}>
+      <span>0{i+1}</span>{c.short[i]}
+    </button>)}
+  </div>
+  {stories.map(({key,images})=>(
+    <article class="story" data-feature-chapter={key} aria-label={f[key].label} id={`story-${key}`}>
+      <div class="story-copy">
+        <h3>{f[key].title}</h3>
+        <p>{f[key].body}</p>
+        <h4>{f[key].subtitle}</h4>
+        <p>{f[key].detail}</p>
+        {key==='visit'&&<details class="help">
+          <summary>{c.control}<Icon name="plus" size={16}/></summary>
+          {f.controls.map(item=><p><b>{item.title}</b> · {item.body}</p>)}
+        </details>}
+        {key==='bag'&&<div class="help"><h4>{f.closing.title}</h4><p>{f.closing.body}</p></div>}
+        <a class="ink-link" href={url(lang,'demo')}>{f.intro.action}<Icon name="external" size={16}/></a>
       </div>
-    </section>
+      <div class="story-art">
+        {images.map(image=><figure>
+          <FeatureImage lang={lang} name={image}/>
+          {image!==key&&<figcaption>
+            <h4>{f[image].title}</h4>
+            <p>{f[image].body}</p>
+          </figcaption>}
+        </figure>)}
+        {images.length>1&&<div class="gallery-nav" hidden>
+          <button class="round" data-dir="-1" aria-label={c.prev}><Icon name="arrow" size={18}/></button>
+          <span aria-live="polite">01 / 03</span>
+          <button class="round" data-dir="1" aria-label={c.next}><Icon name="arrow" size={18}/></button>
+        </div>}
+      </div>
+    </article>
   ))}
 </section>
-
-<style>
-  .store-features {
-    margin-top: clamp(3rem, 5.56vw, 5rem);
-    color: var(--body);
-    line-height: 1.625;
+<script>
+  // Preserve all chapters in the document when scripting is unavailable.
+  for (const steps of document.querySelectorAll<HTMLElement>('.steps')) {
+    const tabs = [...steps.querySelectorAll('button')];
+    const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')!)!);
+    function showStep(index:number) {
+      tabs.forEach((tab,i) => {
+        tab.setAttribute('aria-pressed',String(index===i));
+        panels[i].hidden = index!==i;
+      });
+    }
+    tabs.forEach((tab,i) => tab.onclick = () => showStep(i));
+    showStep(0);
+    steps.hidden = false;
   }
-  h2, h3, h4 {
-    margin: 0;
-    color: var(--ink);
-    font-weight: 500;
-    letter-spacing: -.04em;
-    line-height: 1.12;
+  for (const story of document.querySelectorAll<HTMLElement>('.story')) {
+    const control = story.querySelector<HTMLElement>('.gallery-nav');
+    if (!control) continue;
+    const images = [...story.querySelectorAll('figure')];
+    let current = 0;
+    control.hidden = false;
+    images.forEach((image,i) => image.hidden = i!==0);
+    control.querySelectorAll('button').forEach(button => {
+      button.onclick = () => {
+        current = (current + Number(button.dataset.dir) + images.length)%images.length;
+        images.forEach((image,i)=>image.hidden = current!==i);
+        control.querySelector('span')!.textContent = '0'+(current+1)+' / 0'+images.length;
+      };
+    });
   }
-  .eyebrow { letter-spacing: .1em; }
-  .feature-intro, .spotlight, .examples, .controls {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .feature-intro {
-    border-top: 1px solid var(--line);
-    padding-block: clamp(2rem, 4.3vw, 3.875rem) clamp(2rem, 3.61vw, 3.25rem);
-    grid-template-columns: minmax(0, 620fr) minmax(0, 606fr);
-    align-items: center;
-    gap: 5.4%;
-  }
-  h2 { margin-top: 1.125rem; font-size: clamp(2.25rem, 4.445vw, 4rem); line-height: 1.09; }
-  h2 em { color: var(--violet); font: italic 400 1.125em/1.09 "Source Serif 4", Georgia, serif; letter-spacing: -.03em; }
-  .lead { letter-spacing: normal; }
-  .button { max-width: 100%; }
-  .feature-intro .button { margin-top: 1.125rem; }
-
-  .chapter { display: grid; gap: clamp(2.25rem, 3vw, 2.625rem); padding-bottom: clamp(3.25rem, 5.7vw, 5.125rem); }
-  .spotlight {
-    grid-template-columns: minmax(0, 516fr) minmax(0, 698fr);
-    align-items: center;
-    gap: 6.33%;
-  }
-  .copy h3 { margin-top: 1rem; font-size: clamp(1.9375rem, 3vw, 2.6875rem); }
-  .copy h3 + p, .copy h4 { margin-top: clamp(1rem, 1.53vw, 1.375rem); }
-  .copy h4 { font-size: 1.3125rem; letter-spacing: -.03em; line-height: 1.29; margin-bottom: .4375rem; }
-  [data-feature-chapter="visit"] .spotlight {
-    grid-template-columns: minmax(0, 536fr) minmax(0, 760fr);
-    gap: 0;
-    background: var(--night);
-    color: white;
-    border-radius: clamp(1.125rem, 1.67vw, 1.5rem);
-    overflow: hidden;
-  }
-  [data-feature-chapter="visit"] .copy { padding: 1.75rem clamp(1.5rem, 3.47vw, 3.125rem); }
-  [data-feature-chapter="visit"] .copy :is(h3, h4) { color: inherit; }
-  [data-feature-chapter="visit"] .eyebrow { color: var(--lavender); }
-  .examples { gap: clamp(1.5rem, 2.5vw, 2.25rem); }
-  .examples h4 {
-    margin-block: clamp(1.125rem, 1.67vw, 1.5rem) .625rem;
-    font-size: clamp(1.5625rem, 2.16vw, 1.9375rem);
-    letter-spacing: -.03em;
-    line-height: 1.22;
-  }
-  .controls {
-    list-style: none;
-    padding: 1.75rem 0 0;
-    border-top: 1px solid var(--line);
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1.25rem, 2.92vw, 2.625rem);
-    font-size: .9375rem;
-    line-height: 1.54;
-  }
-  .controls h4 {
-    color: var(--violet);
-    display: flex;
-    align-items: center;
-    gap: .625rem;
-    font-size: inherit;
-    font-weight: 600;
-    line-height: 1.47;
-    letter-spacing: normal;
-    margin-bottom: .5rem;
-  }
-
-  [data-feature-chapter="catalogue"] { background: white; }
-  [data-feature-chapter="catalogue"] .chapter {
-    padding-block: clamp(2.875rem, 5.56vw, 5rem) clamp(3rem, 6vw, 5.375rem);
-    gap: clamp(2.25rem, 3.61vw, 3.25rem);
-  }
-  [data-feature-chapter="catalogue"] .spotlight { grid-template-columns: minmax(0, 698fr) minmax(0, 516fr); }
-  [data-feature-chapter="catalogue"] .copy { grid-area: 1 / 2; }
-  [data-feature-chapter="bag"] .chapter {
-    padding-block: clamp(3rem, 5.83vw, 5.25rem) clamp(3.25rem, 6.11vw, 5.5rem);
-    gap: clamp(2.125rem, 4vw, 3.625rem);
-  }
-  .merchant {
-    background: var(--pale);
-    border-radius: 1.375rem;
-    padding: 2.125rem 2.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.25rem;
-  }
-  .merchant div { max-width: 51.625rem; }
-  .merchant h3 { color: var(--night); margin-bottom: .5rem; font-size: 1.6875rem; letter-spacing: -.03em; line-height: 1.33; }
-  .merchant .button:not(:hover) { background: var(--night); }
-
-  .store-features:lang(ja) { line-height: 1.75; }
-  :lang(ja) :is(h2, h3, h4) { letter-spacing: normal; line-height: 1.42; }
-  :lang(ja) h2 { font-size: clamp(1.875rem, 3.61vw, 3.25rem); line-height: 1.32; }
-  :lang(ja) h2 em { font: 500 1em/1.32 "Yu Mincho", "Hiragino Mincho ProN", serif; letter-spacing: normal; }
-  :lang(ja) .copy h3 { font-size: clamp(1.5625rem, 2.36vw, 2.125rem); }
-  :lang(ja) .copy h4 { font-size: 1.125rem; }
-  :lang(ja) .examples h4 { font-size: clamp(1.375rem, 1.81vw, 1.625rem); }
-
-  @media (max-width: 58rem) {
-    .feature-intro, .chapter .spotlight { grid-template-columns: minmax(0, 1fr); gap: 1.625rem; }
-    [data-feature-chapter="catalogue"] .copy { grid-area: auto; }
-    [data-feature-chapter="visit"] .spotlight { grid-template-columns: minmax(0, 1fr); }
-    [data-feature-chapter="visit"] .copy { padding: 1.625rem 1.5rem 1.75rem; }
-    .feature-intro { gap: 1.25rem; }
-    .feature-intro h2 { margin-top: .8125rem; }
-    .copy h3 { margin-top: .75rem; }
-    .merchant { flex-direction: column; align-items: start; padding: 1.625rem 1.375rem; border-radius: 1.125rem; }
-    .merchant h3 { font-size: 1.4375rem; }
-  }
-  @media (max-width: 44rem) {
-    .examples, .controls { grid-template-columns: minmax(0, 1fr); }
-    .examples { gap: 2.25rem; }
-    .controls { padding-top: 1.5rem; }
-    .lead { font-size: 1.0625rem; }
-    h2 { font-size: min(9.24vw, 2.25rem); }
-    h2 em { font-size: 1.167em; }
-    :lang(ja) h2 { font-size: min(7.95vw, 1.9375rem); }
-  }
-</style>
+</script>

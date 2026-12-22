@@ -1,0 +1,47 @@
+---
+import { features } from '../../lib/features';
+import { url, content, type Language } from '../../lib/site';
+import { copy } from './copy';
+import Icon from './Icon.astro';
+import Methods from './Methods.astro';
+import Marketing from './Marketing.astro';
+import './showcase.css';
+
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const t = content[lang], f = features[lang], c = copy[lang];
+---
+<section class="craft" id="expertise" aria-labelledby="craft-title">
+  <div class="section-head">
+    <div>
+      <p class="micro"><span class="beacon"></span>{t.home.focus}</p>
+      <h2 class="display" id="craft-title">{t.home.focusTitle}</h2>
+    </div>
+    <p>{t.home.focusBody}</p>
+  </div>
+  <div class="compare">
+    <img src="/media/boutique-hero.webp" width="1700" height="1060" alt={t.home.photo} loading="lazy" />
+    <img src={`/media/features/visit-${lang}.webp`} width="760" height="475" alt={f.visit.alt} loading="lazy" />
+    <span class="split"><Icon name="drag" size={24}/></span>
+    <input type="range" min="0" max="100" value="41" aria-label={c.handle}/>
+  </div>
+  <div class="legend"><span>{c.before}</span><span>{c.after}</span></div>
+  <Methods lang={lang} compact />
+  <a class="ink-link" href={url(lang,'expertise')}>{t.home.focusLink}<Icon name="external" size={16}/></a>
+</section>
+<Marketing lang={lang} />
+<section class="ending" id="studio">
+  <p class="micro"><span class="beacon"></span>Virtualshop.me</p>
+  <h2 class="display">{t.home.ending}</h2>
+  <p>{t.home.endText}</p>
+  <a class="pill primary" href={url(lang,'contact')}>{c.contact}<Icon name="external" size={18}/></a>
+</section>
+<footer class="endbar">
+  <a class="wordmark" href="#experience"><img src="/media/virtualshop-mark-color.svg" alt="" width="54" height="25"/>virtualshop<span>.me</span></a>
+  <span>{t.signature}</span>
+  <a href="#experience" class="round" aria-label={c.home}><Icon name="arrow" /></a>
+</footer>
+<script>
+  const range = document.querySelector<HTMLInputElement>('.compare input')!;
+  range.oninput = () => range.parentElement!.style.setProperty('--cut', range.value + '%');
+</script>

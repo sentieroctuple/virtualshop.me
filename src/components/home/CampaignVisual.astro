@@ -1,0 +1,84 @@
+---
+import type { Language } from '../../lib/site';
+import type { marketing } from '../../lib/marketing';
+
+interface Props {
+  id: (typeof marketing)[Language]['groups'][number]['items'][number]['id'];
+  lang: Language;
+}
+const { lang, id } = Astro.props;
+const t = {
+  fr: {
+    size:'Taille conseillée', sale:'Vente privée', video:'Rendez-vous vidéo', live:'En direct',
+    q:'Lequel tu préfères ?', a:'Le camel !', paris:'Paris', tokyo:'Tokyo',
+  },
+  en: {
+    size:'Suggested size', sale:'Private sale', video:'Video appointment', live:'Live',
+    q:'Which one do you like?', a:'The camel coat!', paris:'Paris', tokyo:'Tokyo',
+  },
+  ja: {
+    size:'おすすめサイズ', sale:'会員限定セール', video:'ビデオ相談', live:'ライブ配信',
+    q:'どっちがいい？', a:'キャメルがいいね！', paris:'パリ', tokyo:'東京',
+  },
+}[lang];
+const mannequins = '/tour/scenes/p02/tiles/b/1/1-1.jpg';
+const bags = '/tour/scenes/p06/tiles/b/1/1-1.jpg';
+---
+<figure class:list={['campaign-visual', id]} aria-hidden="true">
+  {['media','live','pickup','team','appointment','fitting'].includes(id) &&
+    <img class="backdrop" src={`/media/studio/${id}.webp`} alt="" width="850" height="567" loading="lazy" decoding="async" />}
+  {id === 'media' && <div class="timeline"><span>00:06</span><i></i><span>00:15</span></div>}
+  {id === 'live' && <span class="chip"><i></i>{t.live}</span>}
+  {id === 'fitting' && <>
+    <div class="sizes">{t.size}<div><span>S</span><b>M</b><span>L</span></div></div>
+  </>}
+  {id === 'offer' && <>
+    <img class="backdrop" src={bags} width="512" height="512" alt="" loading="lazy"/>
+    <span class="private"><small>VIP</small>{t.sale}</span>
+  </>}
+  {id === 'appointment' && <>
+    <div class="calendar">{t.video}<div><span>10:00</span><b>14:30</b><span>16:00</span></div></div>
+  </>}
+  {id === 'social' && <>
+    <img class="backdrop" src={mannequins} width="512" height="512" alt="" loading="lazy"/>
+    <span class="question">{t.q}</span><span class="answer">{t.a} ♡</span>
+  </>}
+  {id === 'local' && <>
+    <div><img class="backdrop" src="/media/boutique-detail.webp" width="1050" height="890" alt="" loading="lazy"/><span>{t.paris}</span></div>
+    <div><img class="backdrop" src={bags} width="512" height="512" alt="" loading="lazy"/><span>{t.tokyo}</span></div>
+  </>}
+</figure>
+
+<style>
+  .campaign-visual {
+    position:relative; container-type:inline-size; aspect-ratio:1.54; overflow:hidden;
+    isolation:isolate; border-radius:18px; background:#ede8e1; font-weight:550; color:var(--ink);
+  }
+  .backdrop { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-1; }
+  .timeline, .chip, .private, .question, .answer, .local span, .calendar, .sizes {
+    position:absolute; font-size:3.4cqw; border-radius:8cqw; box-shadow:0 1cqw 4cqw #29132821;
+    padding:2cqw 3.5cqw; background:var(--paper); line-height:1.35;
+  }
+  .timeline, .chip, .private { color:white; background:#170f23df; display:flex; align-items:center; gap:2cqw; }
+  .timeline { bottom:6%; inset-inline:6%; font-variant-numeric:tabular-nums; font-size:3cqw; }
+  .timeline i { height:.65cqw; flex:1; background:linear-gradient(90deg,var(--iris) 40%,#fff5 40%); }
+  .chip { top:7%; left:5%; padding-block:1.45cqw; }
+  .chip i { width:2cqw; height:2cqw; border-radius:50%; background:#ff7575; }
+  .sizes,.calendar { text-align:center; border-radius:3cqw; padding:3.4cqw 4cqw; }
+  .sizes { right:6%; top:32%; }
+  .sizes div,.calendar div { display:flex; justify-content:center; align-items:center; gap:1.5cqw; margin-top:2.2cqw; }
+  .sizes div>*,.calendar div>* { border-radius:9cqw; padding:2cqw; min-width:8.7cqw; background:#ebe6f4; }
+  .sizes div>b,.calendar div>b { background:var(--violet); color:white; font-weight:600; }
+  .offer .backdrop { object-position:50% 80%; }
+  .private { top:31%; left:7%; flex-direction:column; align-items:start; gap:.7cqw; padding:3.2cqw 4cqw; border-radius:2cqw; font:italic 5.3cqw/1.15 "Source Serif 4",serif; }
+  .private:lang(ja) { font-family:inherit; font-size:4cqw; font-style:normal; }
+  .private small { color:var(--iris); font:600 2.7cqw/1.5 Inter,sans-serif; letter-spacing:.14em; }
+  .calendar { left:50%; transform:translateX(-50%); bottom:7%; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .calendar div>* { padding:1.4cqw 3.5cqw; }
+  .social .backdrop { object-position:50% 39%; }
+  .question { left:5%; top:30%; border-bottom-left-radius:0; }
+  .answer { right:5%; top:59%; background:#382054; color:white; border-bottom-right-radius:0; }
+  .local { display:flex; gap:2px; }
+  .local div { position:relative; flex:1; isolation:isolate; }
+  .local span { left:50%; bottom:10%; transform:translateX(-50%); }
+</style>

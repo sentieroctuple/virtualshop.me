@@ -36,13 +36,39 @@ export const content = {
       ending: 'What would your space look like online?', endText: 'Tell us about your collection, your audience and the place you want to bring to life.',
     },
     expertise: {
-      kicker: 'Our expertise', title: 'Designing the visit.', lead: 'A convincing virtual boutique starts with the space, the light and the way people discover a collection.',
+      kicker: 'Our expertise', title: 'Designing the visit.', lead: 'Start with a store you know or imagine a new one. We bring in your catalogue and build the right path to checkout for your business.',
       methods: [
-        ['Capture a real place', 'We choose the visitor’s first viewpoint, prepare the displays and plan around mirrors and reflections. Panoramic photography preserves the character of the store.'],
-        ['Build a new interior', 'A 3D set can stage a collection before a physical shop exists. We design the circulation, materials and display furniture, then render the panoramas.'],
-        ['Connect the products', 'Interactive markers link a detail in the room to its product page. A catalogue or a merchant’s existing store, including Shopify, can form the next step in a commissioned project.'],
-      ],
-      next: 'Gaussian Splatting', nextText: 'A series of photographs taken from different positions can reconstruct a scene visitors can move through. We explore this approach for showrooms where changing viewpoint tells the story of an object or a space.',
+        {
+          id: 'capture', title: 'Photograph a real store',
+          body: 'An industrial panoramic camera captures your store quickly at very high resolution. From the grain of a leather bag to the reflections in the window, the images preserve the atmosphere of the space and the finish of each piece.',
+          detail: 'Our team can photograph the store for you. If you change displays frequently, your own team can also capture each new arrangement.',
+          alt: 'A panoramic camera on a tripod in front of a handbag display.',
+        },
+        {
+          id: 'design', title: 'Design a store in 3D',
+          body: 'Computer-generated imagery gives you the freedom to design beyond the limits of a physical building. We can quickly create an entirely new space or extend a real store using its materials and furniture.',
+          detail: 'An arch just behind the window could lead to a pop-up gallery for your next collection.',
+          alt: 'A wireframe gallery with curved walls becomes a fully rendered 3D interior.',
+        },
+        {
+          id: 'splatting', title: 'Move freely with Gaussian Splatting',
+          body: 'Gaussian Splatting reconstructs a store in 3D from a quick on-site capture. Customers move smoothly through the space without jumping between fixed panoramas. They can walk around a display or step closer to a piece from any angle, just as they would in person.',
+          detail: 'Short capture sessions make it practical to refresh the visit whenever your displays change.',
+          alt: 'Illustration of a continuous path between displays in a Gaussian Splatting reconstruction.',
+        },
+        {
+          id: 'catalogue', title: 'Match products to your catalogue',
+          body: 'Our automated detection system spots products in the store and suggests matching catalogue entries. Shoppers can select an item to open its product page, complete with photos and variants.',
+          detail: 'Choose your whole catalogue or curate a selection for each location, season or private sale.',
+          alt: 'A coat on a mannequin matched to catalogue reference WCOAT030.',
+        },
+        {
+          id: 'sales', title: 'Add a complete sales channel',
+          body: 'Your existing e-commerce site can handle everything from the shopping bag to payment and order tracking. Depending on your setup, we can connect your virtual store to Shopify, WooCommerce or Adobe Commerce.',
+          detail: 'If you prefer to run the store independently, we can set up a dedicated back office for your catalogue, pricing, inventory and orders.',
+          alt: 'Two ways to run the virtual store, an existing e-commerce platform or a dedicated back office.',
+        },
+      ] as const,
     },
     company: {
       kicker: 'The studio', title: 'Virtualshop.me', lead: 'We bring retail spaces online, combining 360tovisit technology, panoramic imagery and the visual language of a brand.',
@@ -76,13 +102,39 @@ export const content = {
       ending: 'Et si on visitait votre boutique en ligne ?', endText: 'Parlez-nous de votre collection, de votre public et du lieu que vous souhaitez faire découvrir.',
     },
     expertise: {
-      kicker: 'Notre savoir-faire', title: 'Composer la visite.', lead: 'Une boutique virtuelle convaincante se prépare sur le terrain, dans le choix de la lumière, de la mise en scène et du premier regard sur la collection.',
+      kicker: 'Notre savoir-faire', title: 'Composer la visite.', lead: 'Partez d’une boutique existante ou imaginez un nouveau décor. Nous y intégrons votre catalogue et le parcours d’achat qui convient à votre enseigne.',
       methods: [
-        ['Photographier un lieu réel', 'Nous repérons le point d’entrée, préparons les présentoirs et choisissons les angles pour maîtriser miroirs et reflets. La photographie panoramique conserve le caractère du magasin.'],
-        ['Concevoir un décor en 3D', 'Un espace de synthèse permet de présenter une collection avant même l’ouverture d’un magasin. Nous dessinons les circulations, les matières et le mobilier, puis produisons les panoramas.'],
-        ['Relier les produits', 'Un repère dans la scène ouvre la fiche correspondante. Selon le projet, le parcours peut se poursuivre dans un catalogue ou sur le site marchand de l’enseigne, par exemple une boutique Shopify.'],
-      ],
-      next: 'Gaussian Splatting', nextText: 'Une série de photographies prises depuis plusieurs positions permet de reconstruire une scène où le visiteur peut se déplacer. Nous explorons cette approche pour les showrooms où un changement de point de vue révèle la forme d’un objet ou le volume d’un espace.',
+        {
+          id: 'capture', title: 'Photographier un lieu réel',
+          body: 'Une caméra panoramique industrielle à très haute définition saisit rapidement l’ensemble du magasin. Du grain du cuir aux reflets des vitrines, le niveau de détail préserve le caractère du lieu et la qualité de présentation de vos produits.',
+          detail: 'Nous réalisons les prises de vue sur place. Si vos collections changent souvent, vos équipes peuvent aussi photographier chaque nouvelle mise en scène.',
+          alt: 'Caméra panoramique sur trépied devant un présentoir de maroquinerie.',
+        },
+        {
+          id: 'design', title: 'Concevoir un décor en 3D',
+          body: 'En images de synthèse, vous êtes libre d’imaginer une boutique sans les contraintes d’un bâtiment. Nous pouvons créer en peu de temps un espace de vente entièrement inédit, ou prolonger un magasin existant en reprenant ses matières et son mobilier.',
+          detail: 'Une arche derrière la vitrine peut ainsi ouvrir sur une galerie éphémère dédiée à votre prochaine collection.',
+          alt: 'La structure filaire d’une galerie aux parois courbes prend forme dans un rendu 3D.',
+        },
+        {
+          id: 'splatting', title: 'Se déplacer librement avec le Gaussian Splatting',
+          body: 'Le Gaussian Splatting reconstitue la boutique en 3D à partir d’une captation rapide. Vos clients se déplacent en continu, comme en magasin, sans passer d’un panorama fixe à l’autre. Ils peuvent contourner un présentoir ou s’approcher d’une pièce sous l’angle de leur choix.',
+          detail: 'La rapidité de la prise de vue permet de renouveler régulièrement la visite, au rythme des changements en rayon.',
+          alt: 'Illustration du Gaussian Splatting avec un trajet continu entre deux rayons.',
+        },
+        {
+          id: 'catalogue', title: 'Associer les articles au catalogue',
+          body: 'Notre système de détection automatisée repère les produits dans la boutique et propose une correspondance avec les références de votre catalogue. Un clic sur l’article ouvre sa fiche, avec ses photos et ses variantes.',
+          detail: 'Pour chaque boutique, choisissez tout le catalogue ou une sélection adaptée au lieu, à la saison ou à une vente privée.',
+          alt: 'Le manteau repéré sur le mannequin est associé à la référence WCOAT030 du catalogue.',
+        },
+        {
+          id: 'sales', title: 'Ouvrir un canal de vente complet',
+          body: 'Du panier au paiement et au suivi des commandes, votre boutique virtuelle peut s’appuyer sur votre site e-commerce actuel. Selon votre configuration, nous pouvons la connecter à Shopify, WooCommerce ou Adobe Commerce.',
+          detail: 'Vous préférez la gérer séparément ? Nous pouvons mettre en place un back-office dédié pour administrer votre catalogue, vos prix, vos stocks et vos commandes.',
+          alt: 'Deux options pour gérer les ventes de la boutique virtuelle, le site marchand existant ou un back-office dédié.',
+        },
+      ] as const,
     },
     company: {
       kicker: 'Le studio', title: 'Virtualshop.me', lead: 'Nous transposons les espaces de vente sur le web en associant la technologie 360tovisit, l’image panoramique et l’identité visuelle de chaque marque.',
@@ -116,13 +168,39 @@ export const content = {
       ending: 'あなたの店舗をオンラインに。', endText: '紹介したいコレクション、届けたいお客様、再現したい空間についてお聞かせください。',
     },
     expertise: {
-      kicker: '制作手法', title: '店内体験を設計する。', lead: '空間に射す光、商品の並び方、訪れた人が最初に目にする景色。バーチャルブティックの制作は、これらを丁寧に読み解くところから始まります。',
+      kicker: '制作手法', title: '店内体験を設計する。', lead: '実店舗を撮影する方法から、自由な発想で空間をつくる方法まで。店舗に合わせて商品カタログを組み込み、購入までの流れを設計します。',
       methods: [
-        ['実在する場所を撮影する', '最初の視点を決め、陳列を整え、鏡やガラスへの映り込みを確認します。パノラマ撮影で店舗本来の雰囲気を残します。'],
-        ['3Dで空間をつくる', '実店舗がオープンする前でも、コレクションの世界観を表現できます。動線、素材、什器を設計し、パノラマを制作します。'],
-        ['空間と商品を結ぶ', '店内のマーカーから商品詳細を開けます。案件に応じて、カタログやShopifyなどの既存ECサイトへつなぐ構成も可能です。'],
-      ],
-      next: 'Gaussian Splatting', nextText: 'さまざまな位置から撮影した写真をもとに空間を再構成し、その中を移動しながら見る技術です。視点の変化によって作品の形や空間の奥行きが伝わるショールームへの活用を探っています。',
+        {
+          id: 'capture', title: '実店舗を高精細に撮影',
+          body: '産業用の超高解像度パノラマカメラで、店内を短時間で撮影します。革のきめやショーウィンドウに映る光まで捉え、店舗の雰囲気と商品の上質な仕上がりを伝えます。',
+          detail: '撮影は当社にお任せいただけます。売り場をこまめに更新したい場合は、ディスプレイを変えるたびに店舗スタッフが撮影することも可能です。',
+          alt: 'バッグの売り場に三脚で設置したパノラマカメラ。',
+        },
+        {
+          id: 'design', title: '3DCGで自由に空間を設計',
+          body: '建物の制約を離れて、理想の売り場を自由に描けます。ゼロから新しい空間を短期間で制作するほか、実店舗の素材や什器を取り入れて売り場を拡張することもできます。',
+          detail: '例えば、ショーウィンドウの奥にアーチを設け、その先に新作だけを集めた期間限定のギャラリーをつくれます。',
+          alt: '曲面のあるギャラリーをワイヤーフレームから完成イメージへと仕上げる様子。',
+        },
+        {
+          id: 'splatting', title: 'Gaussian Splattingで店内を自由に移動',
+          body: '短時間の撮影で得た画像から、Gaussian Splattingで店内を立体的に再構成します。固定されたパノラマを切り替えることなく、実店舗を歩くように滑らかに移動できます。什器の裏に回ったり、好きな角度から商品に近づいたりできます。',
+          detail: '撮影にかかる時間が短いため、売り場の変更に合わせて定期的に撮り直せます。',
+          alt: 'Gaussian Splattingで再構成した店内を自由に歩くイメージ。',
+        },
+        {
+          id: 'catalogue', title: '商品を検出してカタログと連携',
+          body: '自動検出システムが店内の商品を見つけ、カタログから該当する品番の候補を提示します。お客様が商品を選ぶと、写真や色・サイズを確認できる商品ページが開きます。',
+          detail: '店舗ごとに全商品を掲載するほか、地域やシーズン、会員限定セールに合わせて商品を絞り込めます。',
+          alt: 'マネキンのコートを検出し、カタログの品番WCOAT030に紐付ける例。',
+        },
+        {
+          id: 'sales', title: '購入まで完結する販売チャネル',
+          body: 'カートから決済、注文状況の確認まで、既存のECサイトを活用できます。ご利用の環境に応じてShopify、WooCommerce、Adobe Commerceなどと連携できます。',
+          detail: 'バーチャルストアを独立して運営する場合は、商品、価格、在庫、注文を管理する専用の管理画面を構築できます。',
+          alt: '既存のECサイトとの連携と専用管理画面による運営の二つの方式。',
+        },
+      ] as const,
     },
     company: {
       kicker: 'スタジオについて', title: 'Virtualshop.me', lead: '360tovisitの技術とパノラマ画像にブランドの表現を組み合わせ、店舗空間をオンラインへと広げます。',

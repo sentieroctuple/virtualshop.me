@@ -60,7 +60,7 @@ export const features = {
     },
     closing: {
       title: 'Et pour votre enseigne ?',
-      body: 'Dans la démo, les produits sont fictifs et la commande est simulée, sans paiement ni expédition. Pour votre boutique, nous pouvons relier ce parcours à votre site marchand, notamment Shopify.',
+      body: 'Dans la démo, les produits sont fictifs et la commande est simulée, sans paiement ni expédition. Votre boutique peut utiliser votre site marchand actuel ou disposer de son propre back-office.',
       action: 'Essayer la boutique démo',
     },
   },
@@ -123,7 +123,7 @@ export const features = {
     },
     closing: {
       title: 'What about your store?',
-      body: 'This demo uses fictional products and simulates checkout without payment or shipping. We can connect your virtual store to your existing online shop, including Shopify.',
+      body: 'This demo uses fictional products and simulates checkout without payment or shipping. Your store can use your existing e-commerce platform or a dedicated back office.',
       action: 'Try the demo store',
     },
   },
@@ -186,7 +186,7 @@ export const features = {
     },
     closing: {
       title: '自社の店舗に導入するには',
-      body: 'デモの商品は架空のもので、実際の決済や発送は行いません。導入時には、Shopifyなど、すでにお使いのECサイトと連携できます。',
+      body: 'デモの商品は架空のもので、実際の決済や発送は行いません。導入時には、既存のECサイトと連携するか、専用の管理画面を設けるかを選べます。',
       action: 'デモストアに入る',
     },
   },
